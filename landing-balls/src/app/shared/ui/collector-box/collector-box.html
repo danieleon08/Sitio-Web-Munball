@@ -1,0 +1,27 @@
+<div
+  class="box"
+  [class.box--acrilico]="variant() === 'acrilico'"
+  role="img"
+  [attr.aria-label]="alt()"
+>
+  <div class="case" aria-hidden="true">
+    <div class="case__top"></div>
+    <div class="case__front">
+      <div class="ball">
+        <app-ball-art [ball]="ball()" />
+      </div>
+      @if (variant() === 'acrilico') {
+        <div class="stand"></div>
+      } @else {
+        <div class="floor-shadow"></div>
+      }
+    </div>
+  </div>
+  @if (showLabel()) {
+    <p class="label" aria-hidden="true">
+      <span class="label__ed">Nº {{ edition() }}</span>
+      <span class="label__name">{{ ball().name }}</span>
+      <span class="label__year">{{ ball().worldCup.year }}</span>
+    </p>
+  }
+</div>

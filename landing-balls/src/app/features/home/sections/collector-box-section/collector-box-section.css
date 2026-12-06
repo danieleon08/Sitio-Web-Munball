@@ -1,0 +1,184 @@
+.options {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: clamp(2.5rem, 2rem + 2vw, 3.5rem) 2rem;
+}
+
+@media (min-width: 800px) {
+  .options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.option {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--white);
+}
+
+/* El visual va arriba a todo el ancho: el modelo 3D se ve grande y con aire */
+
+/* Ilustración y visor 3D comparten celda: el 3D la reemplaza cuando carga.
+   Fondo verde de cancha (el mismo de la ficha del balón), solo en esta sección. */
+.option__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0.5rem;
+  border-radius: var(--radius-m);
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgb(255 244 200 / 0.13), transparent 72%), var(--pitch-900);
+  color: var(--on-dark);
+  isolation: isolate;
+}
+
+@media (min-width: 800px) {
+  .option__visual {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+.option__year {
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 3.5rem + 9vw, 11rem);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(238 241 234 / 0.13);
+  user-select: none;
+  pointer-events: none;
+}
+
+.option__visual > * {
+  grid-area: 1 / 1;
+}
+
+/* El acrílico se dibuja un poco más grande que la caja plástica */
+.option__box {
+  inline-size: min(62%, 15rem);
+  justify-self: center;
+}
+
+.option--acrilico .option__box {
+  inline-size: min(72%, 17.5rem);
+}
+
+.option__box.is-hidden {
+  visibility: hidden;
+}
+
+.option__spot {
+  block-size: 100%;
+}
+
+.option__3d {
+  /* Fuera del flujo: el lienzo no puede agrandar el panel (evita bucles de ResizeObserver) */
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.option__3d.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option__3d {
+    transition: none;
+  }
+}
+
+.option__copy {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.option__name {
+  font-size: var(--step-2);
+  text-transform: uppercase;
+}
+
+.option__desc {
+  color: var(--ink-muted);
+}
+
+.option__includes {
+  display: grid;
+  gap: 0.45rem;
+  font-size: var(--step--1);
+}
+
+.option__includes li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: var(--pitch-900);
+  color: var(--card);
+}
+
+.option__price {
+  margin-block-start: 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Ficha técnica que trae cada presentación */
+.datasheet {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--chalk-50);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+.datasheet--nfc {
+  border-color: rgb(11 42 31 / 0.35);
+  background: linear-gradient(135deg, rgb(245 197 24 / 0.14), transparent 60%), var(--chalk-50);
+}
+
+.datasheet__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 50%;
+  background: var(--pitch-900);
+  color: var(--card);
+}
+
+.datasheet__copy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.datasheet__label {
+  font-weight: 700;
+}
+
+.datasheet__detail {
+  color: var(--ink-muted);
+}

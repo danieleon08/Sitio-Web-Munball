@@ -1,0 +1,136 @@
+<section id="contacto" class="section on-dark contact" aria-labelledby="contacto-title">
+  <div class="container grid">
+    <div class="info">
+      <app-section-heading eyebrow="Contacto" heading="Hablemos de tu colección" headingId="contacto-title">
+        Pregúntanos por disponibilidad, envíos o pedidos especiales. Respondemos por WhatsApp.
+      </app-section-heading>
+
+      <a class="btn btn--primary wa" [href]="generalLink" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" />
+        Escribir al {{ site.contact.whatsappDisplay }}
+        <span class="visually-hidden">(abre WhatsApp)</span>
+      </a>
+
+      <address class="store">
+        <span class="store__label">Punto de venta en Bogotá</span>
+        <span class="store__address">{{ site.store.display }}</span>
+        <span class="store__hours">{{ site.contact.hours }}</span>
+        <a class="store__link" [href]="mapsUrl" target="_blank" rel="noopener">
+          <app-icon name="pin" [size]="18" />
+          Cómo llegar
+          <span class="visually-hidden">(abre Google Maps)</span>
+        </a>
+      </address>
+
+      <ul class="channels" role="list">
+        <li>
+          <app-icon name="mail" [size]="18" />
+          <a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a>
+        </li>
+        <li>
+          <app-icon name="instagram" [size]="18" />
+          <a [href]="'https://instagram.com/' + site.contact.instagram" target="_blank" rel="noopener">
+            &#64;{{ site.contact.instagram }}
+          </a>
+        </li>
+        <li><app-icon name="truck" [size]="18" /> {{ site.shipping.coverage }}</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel__title">Arma tu pedido</h3>
+      <p class="panel__hint">
+        Completa los datos y te abrimos WhatsApp con el mensaje listo. Los campos con
+        <span aria-hidden="true">*</span> son obligatorios.
+      </p>
+
+      <form #formEl [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="contact-name">Nombre <span aria-hidden="true">*</span></label>
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            required
+            maxlength="60"
+            [attr.aria-invalid]="showError(form.controls.name)"
+            [attr.aria-describedby]="showError(form.controls.name) ? 'contact-name-error' : null"
+          />
+          @if (showError(form.controls.name)) {
+            <p class="error" id="contact-name-error">Escribe tu nombre para saber cómo llamarte.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="contact-city">Ciudad <span aria-hidden="true">*</span></label>
+          <input
+            id="contact-city"
+            type="text"
+            formControlName="city"
+            autocomplete="address-level2"
+            required
+            maxlength="60"
+            [attr.aria-invalid]="showError(form.controls.city)"
+            [attr.aria-describedby]="showError(form.controls.city) ? 'contact-city-error' : null"
+          />
+          @if (showError(form.controls.city)) {
+            <p class="error" id="contact-city-error">Escribe tu ciudad para calcular el envío.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="contact-ball">Balón que te interesa</label>
+          <select id="contact-ball" formControlName="ball">
+            <option value="">Aún no sé / varios</option>
+            @for (ball of balls; track ball.slug) {
+              <option [value]="ball.slug">{{ ball.worldCup.year }} · {{ ball.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contact-presentation">Presentación</label>
+          <select id="contact-presentation" formControlName="presentation">
+            <option value="">Aún no sé</option>
+            @for (item of presentations; track item.id) {
+              <option [value]="item.id">{{ item.name }} · {{ item.price | cop }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contact-message">Mensaje</label>
+          <textarea
+            id="contact-message"
+            rows="3"
+            formControlName="message"
+            maxlength="500"
+            placeholder="Ej.: es para regalo, ¿lo pueden enviar sin precio?"
+            [attr.aria-invalid]="showError(form.controls.message)"
+            [attr.aria-describedby]="showError(form.controls.message) ? 'contact-message-error' : null"
+          ></textarea>
+          @if (showError(form.controls.message)) {
+            <p class="error" id="contact-message-error">El mensaje puede tener hasta 500 caracteres.</p>
+          }
+        </div>
+
+        <button class="btn btn--primary submit" type="submit">
+          <app-icon name="whatsapp" [size]="18" />
+          Enviar por WhatsApp
+        </button>
+
+        <div class="status" role="status">
+          @if (sentLink(); as link) {
+            <p>
+              Abrimos WhatsApp con tu mensaje. ¿No se abrió?
+              <a [href]="link" target="_blank" rel="noopener">Abrir WhatsApp</a>
+              ·
+              <button type="button" class="link-button" (click)="reset()">Hacer otro pedido</button>
+            </p>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

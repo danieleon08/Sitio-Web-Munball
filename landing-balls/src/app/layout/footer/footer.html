@@ -1,0 +1,53 @@
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="brand">
+      <a routerLink="/" class="logo" aria-label="MundBall, ir al inicio"><app-brand-logo /></a>
+      <p>Cada Mundial, en una caja. Réplicas en miniatura para coleccionistas de fútbol.</p>
+    </div>
+
+    <nav aria-label="Secciones">
+      <h2 class="col-title">Explora</h2>
+      <ul role="list" class="links">
+        @for (item of items; track item.label) {
+          <li><a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="col-title">Contacto</h2>
+      <ul role="list" class="links">
+        <li>
+          <a [href]="orderLink" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" [size]="18" /> {{ site.contact.whatsappDisplay }}
+            <span class="visually-hidden">(WhatsApp)</span>
+          </a>
+        </li>
+        <li>
+          <a [href]="'mailto:' + site.contact.email">
+            <app-icon name="mail" [size]="18" /> {{ site.contact.email }}
+          </a>
+        </li>
+        <li>
+          <a [href]="'https://instagram.com/' + site.contact.instagram" target="_blank" rel="noopener">
+            <app-icon name="instagram" [size]="18" /> &#64;{{ site.contact.instagram }}
+          </a>
+        </li>
+        <li>
+          <a [href]="mapsUrl" target="_blank" rel="noopener">
+            <app-icon name="pin" [size]="18" /> {{ site.store.display }}
+            <span class="visually-hidden">(ver en Google Maps)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container legal">
+    <p>© {{ year }} {{ site.name }}. Todos los derechos reservados.</p>
+    <p>
+      MundBall no está afiliado a la FIFA ni a los fabricantes de los balones originales. Los
+      nombres de balones y torneos se mencionan solo como referencia histórica.
+    </p>
+  </div>
+</footer>

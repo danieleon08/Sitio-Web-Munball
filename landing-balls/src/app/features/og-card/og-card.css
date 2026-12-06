@@ -1,0 +1,152 @@
+/* Lienzo fijo de 1200 × 630 por encima del resto de la app (solo para capturas). */
+.og {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1000;
+  inline-size: 1200px;
+  block-size: 630px;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 70% at 70% 40%, rgb(255 244 200 / 0.14), transparent 70%),
+    radial-gradient(80% 80% at 0% 100%, rgb(26 74 55 / 0.9), transparent 70%),
+    var(--pitch-900);
+  color: var(--on-dark);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 22px;
+}
+
+.domain {
+  color: var(--on-dark-muted);
+}
+
+/* ---------- Logo cuadrado ---------- */
+
+.og--logo {
+  inline-size: 512px;
+  block-size: 512px;
+  display: grid;
+  place-items: center;
+}
+
+.logo-mark {
+  inline-size: 380px;
+  block-size: 380px;
+}
+
+/* ---------- General y regalos ---------- */
+
+.og--wide {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.balls {
+  display: flex;
+  justify-content: center;
+  margin-block-end: 18px;
+}
+
+.balls__item {
+  inline-size: 150px;
+  margin-inline: -10px;
+  filter: drop-shadow(0 20px 18px rgb(0 0 0 / 0.5));
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  max-inline-size: 1000px;
+}
+
+.sub {
+  font-size: 28px;
+  color: var(--on-dark-muted);
+}
+
+.og--wide .foot {
+  margin-block-start: 18px;
+}
+
+/* ---------- Balón ---------- */
+
+.og--ball {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 40px 72px;
+}
+
+.year {
+  position: absolute;
+  inset-inline-end: -20px;
+  inset-block-end: -60px;
+  font-family: var(--font-display);
+  font-size: 330px;
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 3px rgb(238 241 234 / 0.1);
+}
+
+.box {
+  inline-size: 330px;
+}
+
+.price__from {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.copy {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 104px;
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.where {
+  font-size: 30px;
+  color: var(--on-dark-muted);
+}
+
+.price {
+  margin-block: 10px 22px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 900;
+}

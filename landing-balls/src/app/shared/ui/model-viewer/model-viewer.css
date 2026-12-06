@@ -1,0 +1,29 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.canvas.is-ready {
+  opacity: 1;
+}
+
+.canvas.no-intro {
+  transition: none;
+}
+
+.canvas.can-drag {
+  cursor: grab;
+}
+
+.canvas.is-dragging {
+  cursor: grabbing;
+}

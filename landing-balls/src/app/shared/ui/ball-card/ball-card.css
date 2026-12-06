@@ -1,0 +1,191 @@
+:host {
+  display: block;
+  /* Llena la celda de la grilla: todas las tarjetas de una fila miden lo mismo */
+  block-size: 100%;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  block-size: 100%;
+  padding: 0.75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    translate var(--dur) var(--ease-out);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-2);
+  translate: 0 -4px;
+}
+
+.card:has(.title__link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Casilla de álbum */
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 0.9;
+  overflow: hidden;
+  border: 1.5px dashed var(--chalk-200);
+  border-radius: 8px;
+  background: radial-gradient(70% 70% at 50% 45%, var(--white), var(--chalk-50));
+}
+
+.slot__ed {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-start: 0.7rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.slot__badge {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 2;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.slot__year {
+  position: absolute;
+  inset-block-end: -0.12em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.5rem, 3rem + 5vw, 6.5rem);
+  line-height: 1;
+  color: var(--chalk-100);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+.slot__ball {
+  position: relative;
+  z-index: 1;
+  inline-size: 58%;
+  filter: drop-shadow(0 14px 14px rgb(6 26 19 / 0.28));
+  transition:
+    rotate 600ms var(--ease-out),
+    scale var(--dur) var(--ease-out);
+}
+
+.card:hover .slot__ball {
+  rotate: 25deg;
+  scale: 1.04;
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1rem 0.35rem 0.75rem;
+}
+
+.meta {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--leather);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  font-size: var(--step-2);
+  text-transform: uppercase;
+}
+
+.title__link {
+  text-decoration: none;
+}
+
+.title__link:focus-visible {
+  outline: none;
+}
+
+/* Toda la tarjeta es clicable sin anidar elementos interactivos */
+.title__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--radius-m);
+}
+
+.tagline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.35rem 0.25rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.price__from {
+  display: block;
+  margin-block-end: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* El botón queda por encima del enlace estirado */
+.order {
+  position: relative;
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .slot__ball {
+    transition: none;
+  }
+  .card:hover {
+    translate: none;
+  }
+  .card:hover .slot__ball {
+    rotate: none;
+    scale: none;
+  }
+}

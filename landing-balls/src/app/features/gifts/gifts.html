@@ -1,0 +1,139 @@
+<section class="hero on-dark" aria-labelledby="gifts-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+      <ol role="list">
+        <li><a routerLink="/">Inicio</a></li>
+        <li><span aria-current="page">Regalos para hinchas</span></li>
+      </ol>
+    </nav>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <h1 id="gifts-title" class="title">
+          <span class="eyebrow title__kicker">Ideas de regalo futbolero</span>
+          <span class="title__main">Regalos para hinchas de fútbol</span>
+        </h1>
+        <p class="lead">
+          Un balón de un Mundial no es un objeto cualquiera: es la final que vio con su papá, el gol
+          que gritó en el colegio o el año en que nació. Regálale ese recuerdo en su caja de
+          colección, desde {{ lowest | cop }}.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" [href]="giftLink" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" [size]="18" />
+            Ayúdame a elegir
+            <span class="visually-hidden">(abre WhatsApp)</span>
+          </a>
+          <a class="btn btn--ghost" routerLink="/" fragment="catalogo">Ver la colección</a>
+        </div>
+      </div>
+      <div class="hero__balls" aria-hidden="true">
+        @for (ball of heroBalls; track ball.slug) {
+          <app-ball-art class="hero__ball" [ball]="ball" />
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section finder" aria-labelledby="finder-title">
+  <div class="container finder__grid">
+    <app-section-heading eyebrow="El balón de su año" heading="¿En qué año nació?" headingId="finder-title">
+      Escribe su año de nacimiento y te mostramos el primer Mundial de su vida y el primero que
+      seguramente recuerda.
+    </app-section-heading>
+
+    <div class="finder__tool">
+      <label class="finder__label" for="birth-year">Año de nacimiento</label>
+      <input
+        id="birth-year"
+        class="finder__input"
+        type="text"
+        inputmode="numeric"
+        maxlength="4"
+        autocomplete="off"
+        placeholder="Ej.: 1978"
+        [attr.aria-invalid]="yearError() ? 'true' : 'false'"
+        [attr.aria-describedby]="yearError() ? 'birth-year-error' : null"
+        (input)="onYear($event)"
+      />
+      @if (yearError()) {
+        <p class="finder__error" id="birth-year-error">{{ yearError() }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="container" aria-live="polite">
+    @if (suggestion(); as result) {
+      <ul class="finder__results" role="list">
+        @if (result.first; as ball) {
+          <li class="finder__result">
+            <p class="finder__why">El primer Mundial de su vida</p>
+            <app-ball-card [ball]="ball" />
+          </li>
+        }
+        @if (result.memory; as ball) {
+          <li class="finder__result">
+            <p class="finder__why">El primer Mundial que seguramente recuerda</p>
+            <app-ball-card [ball]="ball" />
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>
+
+<section class="section ideas" aria-labelledby="ideas-title">
+  <div class="container">
+    <app-section-heading eyebrow="Ideas por presupuesto" heading="Elige cómo regalar" headingId="ideas-title" />
+    <ul class="ideas__grid" role="list">
+      @for (idea of ideas; track idea.title) {
+        <li class="idea reveal">
+          <h3 class="idea__title">{{ idea.title }}</h3>
+          <p class="idea__text">{{ idea.text }}</p>
+          <p class="idea__price">
+            <span class="idea__label">{{ idea.priceLabel }}</span>
+            {{ idea.price | cop }}
+          </p>
+          <a class="btn btn--dark btn--small" [href]="idea.message" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" [size]="18" />
+            Pedir este regalo
+            <span class="visually-hidden">: {{ idea.title }} (abre WhatsApp)</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section on-dark occasions" aria-labelledby="occasions-title">
+  <div class="container">
+    <app-section-heading eyebrow="Ocasiones" heading="Para cada fecha especial" headingId="occasions-title" />
+    <ul class="occasions__grid" role="list">
+      @for (occasion of occasions; track occasion.title) {
+        <li class="occasion">
+          <h3 class="occasion__title">{{ occasion.title }}</h3>
+          <p>{{ occasion.text }}</p>
+        </li>
+      }
+    </ul>
+    <p class="occasions__store">
+      <app-icon name="pin" [size]="18" />
+      ¿Estás en Bogotá? También puedes recogerlo en {{ store.display }}.
+    </p>
+  </div>
+</section>
+
+<section class="section faq" aria-labelledby="gift-faq-title">
+  <div class="container faq__grid">
+    <app-section-heading eyebrow="Preguntas frecuentes" heading="Antes de regalar" headingId="gift-faq-title" />
+    <div class="accordion">
+      @for (item of faq; track item.question) {
+        <details class="item">
+          <summary class="item__q">{{ item.question }}</summary>
+          <p class="item__a">{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

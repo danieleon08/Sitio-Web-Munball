@@ -1,0 +1,16 @@
+/* El acordeón (.accordion, .item) es global: ver src/styles.css */
+.faq {
+  background: var(--chalk-100);
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+  }
+}

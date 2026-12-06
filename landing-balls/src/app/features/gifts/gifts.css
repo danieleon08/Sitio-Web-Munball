@@ -1,0 +1,264 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-block: 1.5rem clamp(3rem, 2rem + 4vw, 5rem);
+  background:
+    radial-gradient(50% 70% at 80% 40%, rgb(255 244 200 / 0.12), transparent 70%),
+    var(--pitch-900);
+}
+
+.hero__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.hero__copy {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.title {
+  display: grid;
+  gap: 1rem;
+}
+
+.title__kicker {
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+
+.title__main {
+  font-size: var(--step-5);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-inline-size: 36rem;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--on-dark-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero__balls {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__ball {
+  inline-size: clamp(6rem, 4rem + 8vw, 11rem);
+  margin-inline: -1rem;
+  filter: drop-shadow(0 24px 24px rgb(0 0 0 / 0.45));
+}
+
+.hero__ball:nth-child(2) {
+  translate: 0 -20%;
+  z-index: 1;
+}
+
+/* ---------- Buscador por año ---------- */
+
+.finder__grid {
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .finder__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.finder__tool {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.finder__label {
+  font-weight: 600;
+}
+
+.finder__input {
+  inline-size: 100%;
+  min-block-size: 56px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--chalk-200);
+  border-radius: var(--radius-s);
+  background: var(--white);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.finder__input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--ink);
+}
+
+.finder__input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.finder__error {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.finder__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 20rem));
+  gap: 1.25rem;
+  margin-block-start: 2rem;
+}
+
+.finder__result {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.finder__why {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--leather);
+}
+
+/* ---------- Ideas ---------- */
+
+.ideas {
+  background: var(--chalk-100);
+}
+
+.ideas__grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .ideas__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.idea {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 1rem;
+  justify-items: start;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--white);
+}
+
+.idea__title {
+  font-size: var(--step-2);
+  text-transform: uppercase;
+}
+
+.idea__text {
+  color: var(--ink-muted);
+}
+
+.idea__price {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.idea__label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--leather);
+}
+
+/* ---------- Ocasiones ---------- */
+
+.occasions {
+  --heading-intro: var(--on-dark-muted);
+}
+
+.occasions__grid {
+  display: grid;
+  gap: 1px;
+  margin-block: 2.5rem 2rem;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-l);
+  background: var(--line-dark);
+}
+
+@media (min-width: 640px) {
+  .occasions__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .occasions__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.occasion {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--pitch-900);
+  color: var(--on-dark-muted);
+}
+
+.occasion__title {
+  font-size: var(--step-2);
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+
+.occasions__store {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--on-dark-muted);
+}
+
+.occasions__store app-icon {
+  color: var(--card);
+}
+
+/* ---------- Preguntas ---------- */
+
+.faq__grid {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+
+@media (min-width: 1024px) {
+  .faq__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+  }
+}

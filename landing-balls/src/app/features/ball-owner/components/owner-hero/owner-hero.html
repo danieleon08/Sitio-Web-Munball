@@ -1,0 +1,106 @@
+<section class="hero on-dark" aria-labelledby="ball-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+      <ol role="list">
+        <li><a routerLink="/">Inicio</a></li>
+        <li>
+          <span aria-current="page">Mundial {{ ball().worldCup.year }} · {{ ball().name }}</span>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="grid">
+      <div class="visual">
+        <span class="visual__year" aria-hidden="true">{{ ball().worldCup.year }}</span>
+        <!-- Ilustración: se ve en el HTML prerenderizado y sin WebGL; el 3D la reemplaza al cargar -->
+        <app-collector-box
+          class="visual__box visual__box--acrilico"
+          [class.is-hidden]="viewerReady()"
+          [attr.aria-hidden]="viewerReady() ? 'true' : null"
+          [ball]="ball()"
+          [variant]="variant"
+        />
+        @defer (on idle) {
+          <app-presentation-3d
+            class="visual__3d"
+            [class.is-ready]="viewerReady()"
+            [ball]="ball()"
+            [variant]="variant"
+            (ready)="viewerReady.set(true)"
+          />
+        }
+        @if (viewerReady()) {
+          <p class="visual__hint" aria-hidden="true">Arrastra para girar la caja</p>
+        }
+      </div>
+
+      <div class="copy">
+        <p class="owner-badge">
+          <app-icon name="nfc" [size]="16" />
+          Tu réplica · {{ presentation.shortName }}
+        </p>
+        <p class="eyebrow">
+          Mundial {{ roman() }} · {{ ball().worldCup.host }} {{ ball().worldCup.year }}
+        </p>
+        <h1 id="ball-title" class="title">
+          <span class="title__kicker">Réplica del balón</span>
+          {{ ball().name }}
+        </h1>
+        <p class="tagline">{{ ball().tagline }}</p>
+
+        <div class="tags">
+          @if (era(); as era) {
+            <span class="tag">{{ era.label }} · {{ era.range }}</span>
+          }
+          <span class="tag">Fabricante original: {{ ball().manufacturer }}</span>
+        </div>
+
+        <!-- Donde la ficha de compra tiene precio y pedido -->
+        <div class="owner">
+          <dl class="facts" aria-label="El Mundial de {{ ball().worldCup.year }} en cuatro datos">
+            @for (fact of facts(); track fact.label) {
+              <div class="fact">
+                <dt>{{ fact.label }}</dt>
+                <dd>{{ fact.value }}</dd>
+              </div>
+            }
+          </dl>
+
+          <div class="kit">
+            <p class="kit__title">Tu caja incluye</p>
+            <ul class="kit__list" role="list">
+              @for (item of presentation.includes; track item) {
+                <li>
+                  <app-icon name="check" [size]="16" />
+                  {{ item }}
+                </li>
+              }
+            </ul>
+            <p class="kit__note">{{ ballSize }}.</p>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn--primary" routerLink="." fragment="historia">
+              Descubre su historia
+              <app-icon name="chevron-down" [size]="18" />
+            </a>
+            <button class="btn btn--ghost share" type="button" (click)="share()">
+              <app-icon [name]="shareState() === 'copied' ? 'check' : 'share'" [size]="18" />
+              {{ shareState() === 'copied' ? 'Enlace copiado' : 'Compartir' }}
+            </button>
+          </div>
+          <p class="share-status" role="status">
+            @switch (shareState()) {
+              @case ('copied') {
+                Copiamos el enlace del balón. Pégalo donde quieras.
+              }
+              @case ('error') {
+                No pudimos copiar el enlace. Copia la dirección desde el navegador.
+              }
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

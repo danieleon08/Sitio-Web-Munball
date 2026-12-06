@@ -1,0 +1,109 @@
+<section class="hero on-dark" aria-labelledby="hero-title">
+  <svg class="pitch" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="840" y1="-10" x2="840" y2="710" />
+      <circle cx="840" cy="350" r="150" />
+      <circle cx="840" cy="350" r="5" fill="currentColor" />
+      <rect x="1080" y="160" width="140" height="380" />
+      <path d="M1080 270a90 90 0 0 0 0 160" />
+    </g>
+  </svg>
+
+  <div class="container grid">
+    <div class="copy">
+      <h1 id="hero-title" class="title">
+        <span class="eyebrow title__kicker">Réplicas de balones de los Mundiales · 1930 – 2026</span>
+        <span class="title__main">Cada Mundial <span class="title__accent">cabe en tu repisa</span></span>
+      </h1>
+      <p class="lead">
+        Réplicas exactas en miniatura de todos los balones de la Copa del Mundo. Cada una llega en
+        su caja de colección, con la historia que la hizo leyenda.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" routerLink="/" fragment="catalogo">
+          Ver la colección
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+        <a class="btn btn--ghost" [href]="orderLink" target="_blank" rel="noopener">
+          <app-icon name="whatsapp" [size]="18" />
+          Pedir por WhatsApp
+          <span class="visually-hidden">(abre WhatsApp)</span>
+        </a>
+      </div>
+      <ul class="perks" role="list">
+        <li><app-icon name="box" [size]="18" /> En caja plástica o de acrílico</li>
+        <li><app-icon name="truck" [size]="18" /> Envíos a toda Colombia</li>
+      </ul>
+    </div>
+
+    <div class="stage" (focusin)="onInteract()" (pointerenter)="onInteract()">
+      @for (ball of stage(); track ball.slug) {
+        <span class="stage__year" aria-hidden="true">{{ ball.worldCup.year }}</span>
+      }
+      <!-- El enlace es fijo: si tiene el foco, no se destruye al cambiar de balón -->
+      <a class="stage__ball" [routerLink]="ballPath(current())">
+        @for (ball of stage(); track ball.slug) {
+          <app-ball-art
+            class="stage__art"
+            [ball]="ball"
+            [spin]="playing()"
+            [eager]="true"
+            sizes="(min-width: 960px) 23rem, 50vw"
+          />
+        }
+        <span class="visually-hidden">Ver la historia del balón {{ current().name }}</span>
+      </a>
+      @for (ball of stage(); track ball.slug) {
+        <p class="stage__caption" aria-hidden="true">
+          <span class="stage__ed">Nº {{ edition() }}</span>
+          <span class="stage__name">{{ ball.name }}</span>
+          <span class="stage__host">{{ ball.worldCup.host }} {{ ball.worldCup.year }}</span>
+        </p>
+      }
+      <p class="visually-hidden" role="status">
+        @if (!playing()) {
+          Balón {{ current().name }}, {{ current().worldCup.host }} {{ current().worldCup.year }}
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="container timeline" (focusin)="onInteract()" (pointerenter)="onInteract()">
+    <div class="timeline__head">
+      <p class="timeline__label" id="timeline-label">Recorre los 23 balones</p>
+      <div class="timeline__controls">
+        <button class="ctrl" type="button" (click)="step(-1)">
+          <app-icon name="arrow-left" [size]="18" />
+          <span class="visually-hidden">Balón anterior</span>
+        </button>
+        <button class="ctrl" type="button" (click)="togglePlay()" [attr.aria-pressed]="!playing()">
+          <app-icon [name]="playing() ? 'pause' : 'play'" [size]="18" />
+          <span class="visually-hidden">Pausar el recorrido automático</span>
+        </button>
+        <button class="ctrl" type="button" (click)="step(1)">
+          <app-icon name="arrow-right" [size]="18" />
+          <span class="visually-hidden">Balón siguiente</span>
+        </button>
+      </div>
+    </div>
+
+    <ol class="rail" role="list" aria-labelledby="timeline-label" #rail (keydown)="onRailKey($event)">
+      @for (ball of balls; track ball.slug; let i = $index) {
+        <li>
+          <button
+            type="button"
+            class="tick"
+            [class.is-active]="i === index()"
+            [attr.aria-current]="i === index() ? 'true' : null"
+            [attr.tabindex]="i === index() ? 0 : -1"
+            (click)="select(i)"
+          >
+            <span class="tick__mark" aria-hidden="true"></span>
+            <span class="tick__year">{{ ball.worldCup.year }}</span>
+            <span class="visually-hidden">{{ ball.name }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

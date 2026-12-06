@@ -1,0 +1,82 @@
+<section class="hero on-dark" aria-labelledby="ball-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+      <ol role="list">
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/" fragment="catalogo">Colección</a></li>
+        <li><span aria-current="page">{{ ball().name }}</span></li>
+      </ol>
+    </nav>
+
+    <div class="grid">
+      <div class="visual">
+        <span class="visual__year" aria-hidden="true">{{ ball().worldCup.year }}</span>
+        <!-- Ilustración: se ve en el HTML prerenderizado y sin WebGL; el 3D la reemplaza al cargar -->
+        <app-collector-box
+          class="visual__box"
+          [class.visual__box--acrilico]="selected() === 'acrilico'"
+          [class.is-hidden]="viewerReady()"
+          [attr.aria-hidden]="viewerReady() ? 'true' : null"
+          [ball]="ball()"
+          [variant]="selected()"
+        />
+        @defer (on idle) {
+          <app-presentation-3d
+            class="visual__3d"
+            [class.is-ready]="viewerReady()"
+            [ball]="ball()"
+            [variant]="selected()"
+            (ready)="viewerReady.set(true)"
+          />
+        }
+        @if (viewerReady()) {
+          <p class="visual__hint" aria-hidden="true">Arrastra para girar la caja</p>
+        }
+      </div>
+
+      <div class="copy">
+        <p class="eyebrow">
+          Mundial {{ roman() }} · {{ ball().worldCup.host }} {{ ball().worldCup.year }}
+        </p>
+        <h1 id="ball-title" class="title">
+          <span class="title__kicker">Réplica del balón</span>
+          {{ ball().name }}
+        </h1>
+        <p class="tagline">{{ ball().tagline }}</p>
+
+        <div class="tags">
+          @if (era(); as era) {
+            <span class="tag">{{ era.label }} · {{ era.range }}</span>
+          }
+          <span class="tag">Fabricante original: {{ ball().manufacturer }}</span>
+        </div>
+
+        <div class="buy">
+          <app-presentation-picker [(value)]="selected" />
+
+          <p class="price" aria-live="polite">
+            <span class="price__label">Réplica en {{ presentation().shortName.toLowerCase() }}</span>
+            <span class="price__value">{{ presentation().price | cop }}</span>
+            @if (ball().soldOut) {
+              <span class="price__stock">Agotado por ahora</span>
+            }
+          </p>
+          <a class="btn btn--primary" [href]="orderLink()" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" [size]="18" />
+            @if (ball().soldOut) {
+              Preguntar cuándo vuelve el {{ ball().name }}
+            } @else {
+              Pedir en {{ presentation().shortName.toLowerCase() }} por WhatsApp
+            }
+            <span class="visually-hidden">(abre WhatsApp)</span>
+          </a>
+          <p class="shipping">
+            <app-icon name="truck" [size]="18" />
+            {{ shipping.coverage }} · {{ shipping.time }}
+          </p>
+          <p class="shipping">{{ ballSize }}. Mismo balón en las dos presentaciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

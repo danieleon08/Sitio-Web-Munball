@@ -1,0 +1,19 @@
+<section class="story" aria-labelledby="story-title">
+  <p class="eyebrow">La historia</p>
+  <h2 id="story-title" class="title">Por qué el {{ ball().name }} es especial</h2>
+  <div class="text">
+    @for (paragraph of ball().story; track $index) {
+      <p>{{ paragraph }}</p>
+    }
+  </div>
+</section>
+
+<section class="facts" aria-labelledby="facts-title">
+  <p class="eyebrow">Para coleccionistas</p>
+  <h2 id="facts-title" class="title">Datos curiosos</h2>
+  <ul class="facts__list" role="list">
+    @for (fact of ball().facts; track $index) {
+      <li class="fact">{{ fact }}</li>
+    }
+  </ul>
+</section>

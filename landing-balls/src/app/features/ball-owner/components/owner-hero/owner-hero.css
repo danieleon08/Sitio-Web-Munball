@@ -1,0 +1,140 @@
+/*
+ * La base (fondo, rejilla, visor 3D, título, etiquetas) viene de detail-hero.css,
+ * para que la ficha del dueño se vea igual que la de compra.
+ * Aquí solo va lo que ocupa el lugar del precio y del pedido.
+ */
+
+.owner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  border: 1px solid rgb(245 197 24 / 0.45);
+  border-radius: 999px;
+  background: rgb(245 197 24 / 0.1);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Mismo marco que el bloque de compra: separador arriba y ancho completo */
+.owner {
+  display: grid;
+  gap: 1.5rem;
+  inline-size: 100%;
+  margin-block-start: 0.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line-dark);
+}
+
+/* ---------- Datos clave del Mundial ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-m);
+  background: var(--line-dark);
+}
+
+.fact {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  background: var(--pitch-900);
+}
+
+.fact dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.fact dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--on-dark);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ---------- Contenido de la caja ---------- */
+
+.kit {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.kit__title {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.kit__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kit__list app-icon {
+  color: var(--card);
+}
+
+.kit__note {
+  font-size: var(--step--1);
+  color: var(--on-dark-muted);
+}
+
+/* ---------- Acciones ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.share {
+  color: var(--on-dark);
+}
+
+@media (max-width: 479px) {
+  .actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+.share-status {
+  min-block-size: 1.4em;
+  margin-block-start: -0.75rem;
+  font-size: var(--step--1);
+  color: var(--on-dark-muted);
+}
+
+.share-status:empty {
+  margin: 0;
+  min-block-size: 0;
+}

@@ -1,0 +1,97 @@
+/* La base (fondo, rejilla de historia y fichas, bloque final) viene de ball-detail.css. */
+
+#historia {
+  scroll-margin-block-start: calc(var(--header-h) + 1.5rem);
+}
+
+/* ---------- Los 23 Mundiales ---------- */
+
+.journey {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.journey__head {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.journey__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.75rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-block-size: 44px;
+  padding: 0.85rem 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--white);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur) var(--ease-out),
+    translate var(--dur) var(--ease-out);
+}
+
+.year:hover {
+  border-color: var(--ink);
+  box-shadow: var(--shadow-1);
+  translate: 0 -2px;
+}
+
+.year[aria-current='page'] {
+  border-color: var(--pitch-900);
+  background: var(--pitch-900);
+  color: var(--on-dark);
+}
+
+.year__ball {
+  inline-size: 44px;
+  transition: rotate var(--dur) var(--ease-out);
+}
+
+.year:hover .year__ball {
+  rotate: 25deg;
+}
+
+.year__num {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.year__name {
+  font-size: var(--step--1);
+  line-height: 1.2;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.year[aria-current='page'] .year__name {
+  color: var(--on-dark-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year,
+  .year__ball {
+    transition: none;
+  }
+
+  .year:hover {
+    translate: none;
+  }
+
+  .year:hover .year__ball {
+    rotate: none;
+  }
+}

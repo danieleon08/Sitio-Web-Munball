@@ -1,0 +1,35 @@
+@if (ball(); as ball) {
+  <app-detail-hero [ball]="ball" />
+
+  <div class="section body">
+    <div class="container layout">
+      <app-ball-story class="main" [ball]="ball" />
+
+      <aside class="aside" aria-label="Fichas del balón">
+        <app-spec-sheet heading="Ficha técnica" headingId="specs-title" [items]="ballSpecs()" />
+        <app-spec-sheet
+          [heading]="'El Mundial de ' + ball.worldCup.year"
+          headingId="worldcup-title"
+          [items]="worldCupSpecs()"
+        />
+      </aside>
+    </div>
+
+    <div class="container more">
+      <app-timeline-nav [prev]="neighbors().prev" [next]="neighbors().next" />
+
+      @if (related().length) {
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title" class="related__title">Sigue tu colección</h2>
+          <ul class="related__grid" role="list">
+            @for (item of related(); track item.slug) {
+              <li><app-ball-card [ball]="item" /></li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  </div>
+} @else {
+  <app-not-found heading="No encontramos ese balón" />
+}

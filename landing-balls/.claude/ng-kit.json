@@ -1,0 +1,16 @@
+{
+  "formatOnEdit": true,
+  "lintOnEdit": true,
+  "projectPrefix": "mb",
+  "releaseAudit": {
+    "routes": [
+      "/",
+      "/detail/mundial-2014",
+      { "path": "/detail/mundial-2014/info", "skip": ["seo"] },
+      "/regalos-para-hinchas"
+    ],
+    "runs": 3,
+    "minScore": 90
+  },
+  "notes": "Flags del kit para este proyecto. formatOnEdit/lintOnEdit controlan el hook ng-format-lint (sin ESLint instalado, el lint no hace nada). projectPrefix se usa para skills propias del proyecto (.claude/skills/mb-*). releaseAudit: rutas y umbral de `/verify release` (principio 6 de docs/constitution.md)."
+}

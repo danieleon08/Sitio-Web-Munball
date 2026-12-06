@@ -1,0 +1,36 @@
+:host {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+}
+
+.photo,
+.shade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.photo {
+  object-fit: contain;
+  user-select: none;
+}
+
+.shade {
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin {
+    animation: ball-spin 48s linear infinite;
+  }
+}
+
+@keyframes ball-spin {
+  to {
+    rotate: 360deg;
+  }
+}

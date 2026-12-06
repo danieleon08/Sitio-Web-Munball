@@ -1,0 +1,35 @@
+<article class="card">
+  <div class="slot">
+    <span class="slot__ed">Nº {{ edition() }}</span>
+    @if (ball().featured) {
+      <span class="slot__badge">Edición destacada</span>
+    }
+    <span class="slot__year" aria-hidden="true">{{ ball().worldCup.year }}</span>
+    <app-ball-art class="slot__ball" [ball]="ball()" />
+  </div>
+
+  <div class="body">
+    <p class="meta">{{ ball().worldCup.host }} · {{ ball().worldCup.year }}</p>
+    <h3 class="title">
+      <a class="title__link" [routerLink]="path()">{{ ball().name }}</a>
+    </h3>
+    <p class="tagline">{{ ball().tagline }}</p>
+  </div>
+
+  <div class="foot">
+    <p class="price">
+      <span class="price__from">Desde</span>
+      {{ fromPrice | cop }}
+    </p>
+    <a
+      class="btn btn--dark btn--small order"
+      [href]="orderLink()"
+      target="_blank"
+      rel="noopener"
+    >
+      <app-icon name="whatsapp" [size]="18" />
+      Lo quiero
+      <span class="visually-hidden">: {{ ball().name }} (abre WhatsApp)</span>
+    </a>
+  </div>
+</article>

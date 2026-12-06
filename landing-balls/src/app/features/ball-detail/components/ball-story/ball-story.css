@@ -1,0 +1,61 @@
+:host {
+  display: grid;
+  gap: clamp(3rem, 2rem + 3vw, 4.5rem);
+}
+
+.story,
+.facts {
+  display: grid;
+  gap: 1rem;
+}
+
+.title {
+  font-size: var(--step-3);
+  text-transform: uppercase;
+}
+
+.text {
+  display: grid;
+  gap: 1.1rem;
+  max-inline-size: 40rem;
+  font-size: var(--step-1);
+  line-height: 1.65;
+}
+
+.text p:first-child::first-letter {
+  float: inline-start;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--leather);
+}
+
+.facts__list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fact {
+  position: relative;
+  padding: 1.1rem 1.25rem 1.1rem 3.25rem;
+  border-radius: var(--radius-m);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+/* Marcador: un mini balón de tiza */
+.fact::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 1.2rem;
+  inset-block-start: 1.35rem;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--ink) 0 28%, transparent 30%),
+    var(--card);
+  box-shadow: 0 0 0 2px var(--ink);
+}

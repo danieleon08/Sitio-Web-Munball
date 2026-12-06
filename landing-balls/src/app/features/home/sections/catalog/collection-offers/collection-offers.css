@@ -1,0 +1,361 @@
+:host {
+  display: block;
+}
+
+/* ---------- Bloque de la colección completa ---------- */
+
+.collection {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  margin-block-start: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding: clamp(1.25rem, 0.75rem + 3vw, 3rem);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgb(245 197 24 / 0.16), transparent 60%), var(--pitch-900);
+}
+
+.collection__head {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.collection__title {
+  font-size: var(--step-3);
+  text-transform: uppercase;
+}
+
+.collection__text {
+  max-inline-size: 36rem;
+  color: var(--on-dark-muted);
+}
+
+.offers {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .offers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.offer {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 0.9rem;
+  padding: clamp(1.1rem, 0.8rem + 1vw, 1.6rem);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-m);
+  background: rgb(6 26 19 / 0.45);
+}
+
+/* Vitrina de madera: tono cálido, como el MDF del mueble */
+.offer--wood {
+  border-color: rgb(201 163 111 / 0.45);
+  background:
+    linear-gradient(160deg, rgb(201 163 111 / 0.16), transparent 55%), rgb(6 26 19 / 0.45);
+}
+
+.offer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.offer__name {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.offer__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.offer__desc {
+  color: var(--on-dark-muted);
+  font-size: var(--step--1);
+}
+
+.offer__includes {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  font-size: var(--step--1);
+}
+
+.offer__includes li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.offer__includes app-icon {
+  margin-block-start: 0.2em;
+  color: var(--card);
+}
+
+.offer__sheet {
+  display: inline-flex;
+  align-self: start;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--on-dark);
+}
+
+.offer__sheet app-icon {
+  color: var(--card);
+}
+
+.offer__foot {
+  display: grid;
+  gap: 0.9rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line-dark);
+}
+
+.offer__price {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--card);
+}
+
+.offer__price-label {
+  display: block;
+  margin-block-end: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.offer__actions .btn {
+  flex: 1 1 auto;
+  white-space: normal;
+  text-align: center;
+}
+
+/* ---------- Diálogo con la caja de colección en 3D ---------- */
+
+.showcase {
+  --focus-ring: var(--card);
+  inline-size: min(100% - 1.5rem, 68rem);
+  max-inline-size: none;
+  block-size: min(100dvh - 1.5rem, 52rem);
+  max-block-size: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-l);
+  background: var(--pitch-950);
+  color: var(--on-dark);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+}
+
+.showcase::backdrop {
+  background: rgb(6 26 19 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.showcase__panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  block-size: 100%;
+}
+
+.showcase__bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 0.5rem clamp(1rem, 0.5rem + 2vw, 1.75rem);
+}
+
+.showcase__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card);
+}
+
+.showcase__title {
+  margin-block-start: 0.35rem;
+  font-size: var(--step-2);
+  text-transform: uppercase;
+}
+
+.showcase__close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1.5px solid var(--line-dark);
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background-color var(--dur-fast) ease,
+    rotate var(--dur) var(--ease-out);
+}
+
+.showcase__close:hover {
+  background: rgb(255 255 255 / 0.08);
+  rotate: 90deg;
+}
+
+.showcase__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 0;
+  background:
+    radial-gradient(55% 60% at 50% 45%, rgb(255 244 200 / 0.1), transparent 72%), var(--pitch-900);
+}
+
+.showcase__stage > * {
+  grid-area: 1 / 1;
+}
+
+/* Fuera del flujo: el lienzo no puede agrandar el escenario (evita bucles de ResizeObserver) */
+.showcase__3d {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.showcase__3d.is-ready {
+  opacity: 1;
+}
+
+.showcase__loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--on-dark-muted);
+}
+
+.showcase__spinner {
+  inline-size: 20px;
+  block-size: 20px;
+  border: 2px solid var(--line-dark);
+  border-block-start-color: var(--card);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.showcase__foot {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  padding: 1rem clamp(1rem, 0.5rem + 2vw, 1.75rem) 1.25rem;
+  border-block-start: 1px solid var(--line-dark);
+}
+
+@media (min-width: 760px) {
+  .showcase__foot {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+
+.showcase__hint {
+  font-size: var(--step--1);
+  color: var(--on-dark-muted);
+}
+
+.showcase__price {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--card);
+}
+
+.showcase__price-label {
+  display: block;
+  margin-block-end: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showcase,
+  .showcase::backdrop {
+    transition:
+      opacity 320ms var(--ease-out),
+      scale 420ms var(--ease-out),
+      display 420ms allow-discrete,
+      overlay 420ms allow-discrete;
+    opacity: 0;
+  }
+  .showcase {
+    scale: 0.96;
+  }
+  .showcase[open],
+  .showcase[open]::backdrop {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    .showcase[open],
+    .showcase[open]::backdrop {
+      opacity: 0;
+    }
+    .showcase[open] {
+      scale: 0.96;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__3d,
+  .showcase__close {
+    transition: none;
+  }
+  .showcase__spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}

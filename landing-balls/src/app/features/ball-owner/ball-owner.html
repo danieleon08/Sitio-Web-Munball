@@ -1,0 +1,46 @@
+@if (ball(); as ball) {
+  <app-owner-hero [ball]="ball" />
+
+  <div class="section body">
+    <div class="container layout">
+      <app-ball-story id="historia" class="main" [ball]="ball" />
+
+      <aside class="aside" aria-label="Fichas del balón">
+        <app-spec-sheet heading="Ficha técnica" headingId="specs-title" [items]="ballSpecs()" />
+        <app-spec-sheet
+          [heading]="'El Mundial de ' + ball.worldCup.year"
+          headingId="worldcup-title"
+          [items]="worldCupSpecs()"
+        />
+      </aside>
+    </div>
+
+    <div class="container more">
+      <app-timeline-nav mode="owner" [prev]="neighbors().prev" [next]="neighbors().next" />
+
+      <section class="journey" aria-labelledby="journey-title">
+        <div class="journey__head">
+          <p class="eyebrow">De 1930 a 2026</p>
+          <h2 id="journey-title" class="related__title">Recorre los {{ all.length }} Mundiales</h2>
+        </div>
+        <ol class="journey__list" role="list">
+          @for (item of all; track item.slug) {
+            <li>
+              <a
+                class="year"
+                [routerLink]="ownerPath(item)"
+                [attr.aria-current]="item.slug === ball.slug ? 'page' : null"
+              >
+                <app-ball-art class="year__ball" [ball]="item" sizes="44px" />
+                <span class="year__num">{{ item.worldCup.year }}</span>
+                <span class="year__name">{{ item.name }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+      </section>
+    </div>
+  </div>
+} @else {
+  <app-not-found heading="No encontramos ese Mundial" />
+}

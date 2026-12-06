@@ -1,0 +1,126 @@
+<section id="catalogo" class="section catalog" aria-labelledby="catalogo-title" #section>
+  <div class="container">
+    <div class="head">
+      <app-section-heading eyebrow="La colección" heading="Los balones de todos los Mundiales" headingId="catalogo-title">
+        De Montevideo 1930 a Norteamérica 2026: {{ total }} balones, cada uno con su historia, sus
+        datos curiosos y su ficha técnica.
+      </app-section-heading>
+    </div>
+
+    <div class="toolbar" role="search">
+      <div class="eras" role="group" aria-label="Filtrar por época">
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="era() === 'todas'"
+          (click)="setEra('todas')"
+        >
+          Todas
+        </button>
+        @for (item of eras; track item.id) {
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="era() === item.id"
+            (click)="setEra(item.id)"
+          >
+            {{ item.label }} <span class="chip__range">{{ item.range }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="search">
+        <label class="visually-hidden" for="catalog-search">Buscar balón por nombre, año o país</label>
+        <app-icon name="search" [size]="18" />
+        <input
+          #search
+          id="catalog-search"
+          type="search"
+          placeholder="Busca por nombre, año o país"
+          autocomplete="off"
+          enterkeyhint="search"
+          [value]="query()"
+          (input)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    <p class="count" role="status" #top>{{ resultLabel() }}</p>
+
+    @if (results().length) {
+      <ul class="grid" role="list">
+        @for (ball of visible(); track ball.slug; let i = $index) {
+          <li
+            class="grid__item"
+            [style.--vt-name]="'ball-' + ball.slug"
+            [style.--vt-order]="'vt-d' + i"
+          >
+            <app-ball-card [ball]="ball" />
+          </li>
+        }
+      </ul>
+
+      @if (pageCount() > 1) {
+        <nav class="pager" aria-label="Páginas del catálogo">
+          <button
+            type="button"
+            class="pager__step"
+            [attr.aria-disabled]="page() === 0 ? 'true' : null"
+            (click)="goTo(page() - 1)"
+          >
+            <app-icon name="arrow-left" [size]="20" />
+            <span class="pager__step-label">Anterior</span>
+          </button>
+
+          <ol class="pager__pages" role="list">
+            @for (item of pages(); track $index) {
+              @if (item === null) {
+                <li class="pager__gap" aria-hidden="true">…</li>
+              } @else {
+                <li>
+                  <button
+                    type="button"
+                    class="pager__num"
+                    [attr.aria-current]="item === page() ? 'page' : null"
+                    (click)="goTo(item)"
+                  >
+                    <span class="visually-hidden">Página </span>{{ item + 1 }}
+                  </button>
+                </li>
+              }
+            }
+          </ol>
+
+          <div class="pager__compact" aria-hidden="true">
+            <span class="pager__current">{{ page() + 1 }}</span>
+            <span class="pager__of">de {{ pageCount() }}</span>
+          </div>
+
+          <button
+            type="button"
+            class="pager__step pager__step--next"
+            [attr.aria-disabled]="page() === pageCount() - 1 ? 'true' : null"
+            (click)="goTo(page() + 1)"
+          >
+            <span class="pager__step-label">Siguiente</span>
+            <app-icon name="arrow-right" [size]="20" />
+          </button>
+
+          <span class="pager__track" aria-hidden="true">
+            <span class="pager__fill" [style.--progress]="progress()"></span>
+          </span>
+        </nav>
+      }
+    } @else {
+      <div class="empty">
+        <p class="empty__title">Ningún balón coincide con "{{ query() }}".</p>
+        <p>Prueba con un año (1986), un país (México) o el nombre del balón (Tango).</p>
+        <button type="button" class="btn btn--dark btn--small" (click)="clear()">
+          Ver toda la colección
+        </button>
+      </div>
+    }
+
+    <app-collection-offers [total]="total" />
+  </div>
+</section>

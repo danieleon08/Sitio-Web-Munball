@@ -1,0 +1,56 @@
+<header class="site-header">
+  <div class="container inner">
+    <a class="logo" routerLink="/" aria-label="MundBall, ir al inicio">
+      <app-brand-logo />
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <!-- popovertarget expone el estado abierto/cerrado (aria-expanded) al lector de pantalla -->
+      <button class="burger" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <span class="burger__box" aria-hidden="true">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </span>
+        <span class="visually-hidden">Menú</span>
+      </button>
+
+      <ul id="site-menu" class="menu" role="list" #menu [attr.popover]="wide() ? null : 'auto'">
+        @for (item of items; track item.label; let i = $index) {
+          <li class="menu__item" [style.--i]="i">
+            <a
+              class="menu__link"
+              [routerLink]="item.path"
+              [fragment]="item.fragment"
+              (click)="closeMenu()"
+            >
+              <span class="menu__num" aria-hidden="true">{{
+                i + 1 < 10 ? '0' + (i + 1) : i + 1
+              }}</span>
+              <span class="menu__text">{{ item.label }}</span>
+              <app-icon class="menu__arrow" name="arrow-right" [size]="20" />
+            </a>
+          </li>
+        }
+        <li class="menu__cta" [style.--i]="items.length">
+          <a class="btn btn--primary wa-btn" [href]="orderLink" target="_blank" rel="noopener">
+            <app-icon class="wa-btn__icon" name="whatsapp" [size]="20" />
+            Pedir por WhatsApp
+            <span class="visually-hidden">(abre WhatsApp)</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <a
+      class="btn btn--primary btn--small cta wa-btn"
+      [href]="orderLink"
+      target="_blank"
+      rel="noopener"
+    >
+      <app-icon class="wa-btn__icon" name="whatsapp" [size]="18" />
+      Pedir por WhatsApp
+      <span class="visually-hidden">(abre WhatsApp)</span>
+    </a>
+  </div>
+</header>

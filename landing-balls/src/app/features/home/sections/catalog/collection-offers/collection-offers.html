@@ -1,0 +1,112 @@
+<aside class="collection on-dark" aria-labelledby="collection-title">
+  <div class="collection__head">
+    <p class="eyebrow">Para el coleccionista completo</p>
+    <h3 id="collection-title" class="collection__title">Los {{ total() }} balones, de una vez</h3>
+    <p class="collection__text">
+      Dos formas de tener la historia completa de los Mundiales, del primer balón al último.
+    </p>
+  </div>
+
+  <ul class="offers" role="list">
+    @for (item of offers; track item.id) {
+      <li class="offer" [class.offer--wood]="item.id === 'madera'">
+        <div class="offer__top">
+          <h4 class="offer__name">{{ item.shortName }}</h4>
+          @if (item.giftBall) {
+            <span class="offer__badge">
+              <app-icon name="check" [size]="14" />
+              Balón de obsequio
+            </span>
+          }
+        </div>
+        <p class="offer__desc">{{ item.description }}</p>
+
+        <ul class="offer__includes" role="list">
+          @for (include of item.includes; track include) {
+            <li><app-icon name="check" [size]="16" /> {{ include }}</li>
+          }
+        </ul>
+
+        <p class="offer__sheet">
+          <app-icon [name]="item.datasheet.kind === 'avanzada' ? 'nfc' : 'card'" [size]="18" />
+          {{ item.datasheet.label }}
+        </p>
+
+        <div class="offer__foot">
+          <p class="offer__price">
+            <span class="offer__price-label">Colección completa</span>
+            {{ item.total | cop }}
+          </p>
+          <div class="offer__actions">
+            @if (item.id === 'madera') {
+              <button type="button" class="btn btn--ghost" (click)="openShowcase()">
+                <app-icon name="box" [size]="18" />
+                Ver presentación de la colección
+              </button>
+            }
+            <a class="btn btn--primary" [href]="item.link" target="_blank" rel="noopener">
+              <app-icon name="whatsapp" [size]="18" />
+              Pedir esta colección
+              <span class="visually-hidden">: {{ item.name }} (abre WhatsApp)</span>
+            </a>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</aside>
+
+<dialog
+  #showcase
+  class="showcase"
+  aria-labelledby="showcase-title"
+  (close)="onClosed()"
+  (click)="onDialogClick($event)"
+>
+  <div class="showcase__panel">
+    <div class="showcase__bar">
+      <div>
+        <p class="showcase__eyebrow">Presentación de la colección</p>
+        <h3 id="showcase-title" class="showcase__title">{{ wood.name }}</h3>
+      </div>
+      <button type="button" class="showcase__close" (click)="closeShowcase()">
+        <app-icon name="close" [size]="22" />
+        <span class="visually-hidden">Cerrar</span>
+      </button>
+    </div>
+
+    <div class="showcase__stage">
+      @if (showcaseOpen()) {
+        @defer (on immediate) {
+          <app-collection-3d
+            class="showcase__3d"
+            [class.is-ready]="showcaseReady()"
+            [balls]="balls"
+            (ready)="showcaseReady.set(true)"
+          />
+        }
+      }
+      @if (!showcaseReady()) {
+        <p class="showcase__loading" role="status">
+          <span class="showcase__spinner" aria-hidden="true"></span>
+          Armando la caja de colección con los {{ total() }} balones…
+        </p>
+      }
+    </div>
+
+    <div class="showcase__foot">
+      <p class="showcase__hint">
+        Arrastra para girar la caja. Acércate con Ctrl + rueda del ratón o pellizcando la pantalla.
+      </p>
+      <p class="showcase__price">
+        <span class="showcase__price-label">{{ total() }} balones + obsequio</span>
+        {{ wood.total | cop }}
+      </p>
+      <a class="btn btn--primary" [href]="wood.link" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" [size]="18" />
+        Pedir esta colección
+        <span class="visually-hidden">: {{ wood.name }} (abre WhatsApp)</span>
+      </a>
+    </div>
+  </div>
+</dialog>

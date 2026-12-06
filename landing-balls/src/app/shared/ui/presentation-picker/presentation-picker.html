@@ -1,0 +1,25 @@
+<fieldset class="picker">
+  <legend class="picker__legend">{{ legend() }}</legend>
+  <div class="picker__options">
+    @for (option of presentations; track option.id) {
+      <label class="option" [class.is-selected]="value() === option.id">
+        <input
+          class="option__input"
+          type="radio"
+          [name]="name"
+          [value]="option.id"
+          [checked]="value() === option.id"
+          (change)="value.set(option.id)"
+        />
+        <span class="option__body">
+          <span class="option__head">
+            <span class="option__name">{{ option.name }}</span>
+            <span class="option__price">{{ option.price | cop }}</span>
+          </span>
+          <span class="option__desc">{{ option.description }}</span>
+          <span class="option__includes">Incluye: {{ option.includes.join(' · ') }}</span>
+        </span>
+      </label>
+    }
+  </div>
+</fieldset>

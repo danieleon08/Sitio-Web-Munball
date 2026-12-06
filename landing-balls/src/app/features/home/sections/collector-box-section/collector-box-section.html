@@ -1,0 +1,72 @@
+<section id="presentaciones" class="section" aria-labelledby="presentaciones-title">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Presentaciones"
+      heading="El mismo balón, dos formas de exhibirlo"
+      headingId="presentaciones-title"
+    >
+      Cada réplica se vende en caja de plástico transparente, con su ficha técnica básica impresa, o
+      en caja de acrílico con soporte y chip inteligente NFC. Mismo precio para todos los Mundiales.
+      {{ ballSize }}.
+    </app-section-heading>
+
+    <ul class="options" role="list">
+      @for (item of presentations; track item.id) {
+        <li class="option reveal" [class.option--acrilico]="item.id === 'acrilico'">
+          <div class="option__visual">
+            <span class="option__year" aria-hidden="true">{{ ball.worldCup.year }}</span>
+            <app-collector-box
+              class="option__box"
+              [class.is-hidden]="isReady(item.id)"
+              [attr.aria-hidden]="isReady(item.id) ? 'true' : null"
+              [ball]="ball"
+              [variant]="item.id"
+              [showLabel]="false"
+            />
+            @defer (on viewport; prefetch on idle) {
+              <app-presentation-3d
+                class="option__3d"
+                [class.is-ready]="isReady(item.id)"
+                [ball]="ball"
+                [variant]="item.id"
+                (ready)="markReady(item.id)"
+              />
+            } @placeholder {
+              <span class="option__spot" aria-hidden="true"></span>
+            }
+          </div>
+          <div class="option__copy">
+            <h3 class="option__name">{{ item.name }}</h3>
+            <p class="option__desc">{{ item.description }}</p>
+            <ul class="option__includes" role="list">
+              @for (include of item.includes; track include) {
+                <li>
+                  <span class="check"><app-icon name="check" [size]="14" /></span>
+                  {{ include }}
+                </li>
+              }
+            </ul>
+            <p class="datasheet" [class.datasheet--nfc]="item.datasheet.kind === 'avanzada'">
+              <span class="datasheet__icon">
+                <app-icon
+                  [name]="item.datasheet.kind === 'avanzada' ? 'nfc' : 'card'"
+                  [size]="18"
+                />
+              </span>
+              <span class="datasheet__copy">
+                <strong class="datasheet__label">{{ item.datasheet.label }}</strong>
+                <span class="datasheet__detail">{{ item.datasheet.detail }}</span>
+              </span>
+            </p>
+            <p class="option__price">{{ item.price | cop }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <a class="btn btn--dark cta" routerLink="/" fragment="catalogo">
+      Elegir mi balón
+      <app-icon name="arrow-right" [size]="18" />
+    </a>
+  </div>
+</section>

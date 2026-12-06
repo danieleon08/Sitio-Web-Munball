@@ -1,0 +1,43 @@
+<section id="nosotros" class="section" aria-labelledby="nosotros-title">
+  <div class="container">
+    <div class="grid">
+      <app-section-heading eyebrow="Sobre MundBall" heading="Coleccionamos lo que el fútbol nos hizo sentir" headingId="nosotros-title" />
+
+      <div class="story">
+        <p>
+          MundBall nació de una repisa: la de un par de hinchas que querían tener cerca los balones
+          de los Mundiales que vieron con su familia, y también los de los que solo conocían por las
+          historias de sus abuelos.
+        </p>
+        <p>
+          Hoy reproducimos en miniatura cada balón de la Copa del Mundo, del cuero cosido a mano de
+          1930 al Trionda de 2026, para que cualquier coleccionista pueda armar la historia completa
+          del torneo en un solo lugar.
+        </p>
+      </div>
+    </div>
+
+    <figure class="shelf">
+      <ul class="shelf__row" role="list">
+        @for (ball of shelf; track ball.slug) {
+          <li class="shelf__item">
+            <app-ball-art class="shelf__ball" [ball]="ball" />
+            <span class="shelf__year">{{ ball.worldCup.year }}</span>
+          </li>
+        }
+      </ul>
+      <figcaption class="shelf__caption">
+        Casi un siglo de evolución: del cuero con cordón a los paneles termosellados con sensor.
+      </figcaption>
+    </figure>
+
+    <ul class="values" role="list">
+      @for (value of values; track value.title) {
+        <li class="value reveal">
+          <h3 class="value__title">{{ value.title }}</h3>
+          <p>{{ value.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

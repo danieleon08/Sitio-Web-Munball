@@ -1,0 +1,16 @@
+<section id="preguntas" class="section faq" aria-labelledby="preguntas-title">
+  <div class="container grid">
+    <app-section-heading eyebrow="Preguntas frecuentes" heading="Antes de pedir tu balón" headingId="preguntas-title">
+      ¿No encuentras tu respuesta? Escríbenos por WhatsApp y te respondemos en nuestro horario de atención.
+    </app-section-heading>
+
+    <div class="accordion">
+      @for (item of items; track item.question) {
+        <details class="item">
+          <summary class="item__q">{{ item.question }}</summary>
+          <p class="item__a">{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,342 @@
+:host {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  display: block;
+}
+
+.site-header {
+  --focus-ring: var(--card);
+  background: rgb(6 26 19 / 0.92);
+  color: var(--on-dark);
+  border-block-end: 1px solid var(--line-dark);
+  backdrop-filter: blur(10px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: var(--header-h);
+}
+
+.logo {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  margin-inline-end: auto;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Botón hamburguesa: tres líneas que se cruzan en una X ---------- */
+
+.burger {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  border: 1.5px solid var(--line-dark);
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background-color var(--dur) ease,
+    border-color var(--dur) ease;
+}
+
+.burger:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.burger__box {
+  position: relative;
+  display: block;
+  inline-size: 20px;
+  block-size: 14px;
+}
+
+.burger__line {
+  position: absolute;
+  inset-inline-start: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+}
+
+.burger__line:nth-child(1) {
+  inset-block-start: 0;
+}
+
+.burger__line:nth-child(2) {
+  inset-block-start: 6px;
+  inline-size: 70%;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.burger__line:nth-child(3) {
+  inset-block-start: 12px;
+}
+
+/* Abierto: el botón se tiñe con la tarjeta amarilla y las líneas forman la X */
+.nav:has(.menu:popover-open) .burger {
+  border-color: var(--card);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.nav:has(.menu:popover-open) .burger__line:nth-child(1) {
+  translate: 0 6px;
+  rotate: 45deg;
+}
+
+.nav:has(.menu:popover-open) .burger__line:nth-child(2) {
+  opacity: 0;
+  scale: 0 1;
+}
+
+.nav:has(.menu:popover-open) .burger__line:nth-child(3) {
+  translate: 0 -6px;
+  rotate: -45deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .burger__line {
+    transition:
+      translate 320ms var(--ease-out),
+      rotate 320ms var(--ease-out) 60ms,
+      scale 240ms var(--ease-out),
+      opacity 200ms ease;
+  }
+  .burger:hover .burger__line:nth-child(2) {
+    inline-size: 100%;
+  }
+  .burger__line:nth-child(2) {
+    transition:
+      inline-size var(--dur) var(--ease-out),
+      scale 240ms var(--ease-out),
+      opacity 200ms ease;
+  }
+}
+
+/* ---------- Móvil: índice a pantalla completa bajo el header (popover nativo) ---------- */
+
+.menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu[popover] {
+  position: fixed;
+  inset: auto;
+  inset-block: var(--header-h) 0;
+  inset-inline: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  border: 0;
+  border-block-start: 1px solid var(--line-dark);
+  background:
+    radial-gradient(90% 50% at 100% 100%, rgb(245 197 24 / 0.1), transparent 70%), var(--pitch-950);
+  color: var(--on-dark);
+}
+
+.menu__item {
+  border-block-end: 1px solid var(--line-dark);
+}
+
+.menu__link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 60px;
+  padding-inline: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 2vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.menu__num {
+  inline-size: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--card);
+}
+
+.menu__text {
+  flex: 1;
+}
+
+.menu__arrow {
+  color: var(--on-dark-muted);
+  opacity: 0.6;
+  transition:
+    translate var(--dur) var(--ease-out),
+    opacity var(--dur) ease,
+    color var(--dur) ease;
+}
+
+.menu__link:hover,
+.menu__link:focus-visible {
+  color: var(--card);
+}
+
+.menu__link:hover .menu__arrow,
+.menu__link:focus-visible .menu__arrow {
+  translate: 4px 0;
+  opacity: 1;
+  color: var(--card);
+}
+
+.menu__cta {
+  padding-block-start: 1.5rem;
+}
+
+.menu__cta .btn {
+  inline-size: 100%;
+  min-block-size: 54px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* El panel se despliega de arriba hacia abajo; los enlaces entran en cascada */
+  .menu[popover] {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 420ms var(--ease-out),
+      display 420ms allow-discrete,
+      overlay 420ms allow-discrete;
+  }
+  .menu[popover]:popover-open {
+    clip-path: inset(0 0 0 0);
+  }
+  @starting-style {
+    .menu[popover]:popover-open {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  .menu[popover] > li {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity 200ms ease,
+      translate 200ms ease;
+  }
+  .menu[popover]:popover-open > li {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 420ms var(--ease-out),
+      translate 420ms var(--ease-out);
+    transition-delay: calc(110ms + var(--i, 0) * 45ms);
+  }
+  @starting-style {
+    .menu[popover]:popover-open > li {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+}
+
+/* ---------- Botones de WhatsApp: el glifo da un pequeño giro al pasar el cursor ---------- */
+
+.wa-btn__icon {
+  transition:
+    rotate 420ms var(--ease-out),
+    scale 420ms var(--ease-out);
+}
+
+.wa-btn:hover .wa-btn__icon,
+.wa-btn:focus-visible .wa-btn__icon {
+  rotate: -12deg;
+  scale: 1.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-btn__icon {
+    transition: none;
+  }
+}
+
+.cta {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .cta {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Escritorio: navegación en línea ---------- */
+
+@media (min-width: 1024px) {
+  .burger,
+  .menu__cta,
+  .menu__num,
+  .menu__arrow {
+    display: none;
+  }
+
+  /* También cubre el HTML de SSR, que aún trae el atributo popover */
+  .menu,
+  .menu[popover] {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    inset: auto;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    clip-path: none;
+  }
+
+  .menu > li,
+  .menu[popover] > li {
+    border: 0;
+    opacity: 1;
+    translate: none;
+  }
+
+  .menu__link {
+    min-block-size: 44px;
+    padding-inline: 0.8rem;
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: none;
+    border-radius: 999px;
+  }
+
+  .menu__link:hover {
+    background: rgb(255 255 255 / 0.06);
+    color: var(--card);
+  }
+
+  .nav {
+    margin-inline-end: 0.5rem;
+  }
+}

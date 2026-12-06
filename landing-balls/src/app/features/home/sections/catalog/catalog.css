@@ -1,0 +1,371 @@
+.catalog {
+  background: var(--chalk-100);
+}
+
+.head {
+  margin-block-end: 2.5rem;
+}
+
+/* ---------- Filtros ---------- */
+
+.toolbar {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .toolbar {
+    grid-template-columns: 1fr minmax(16rem, 22rem);
+    align-items: center;
+  }
+}
+
+.eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: var(--step--1);
+  font-weight: 600;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--pitch-900);
+  background: var(--pitch-900);
+  color: var(--on-dark);
+}
+
+.chip__range {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search app-icon {
+  position: absolute;
+  inset-inline-start: 1rem;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search input {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0.6rem 1rem 0.6rem 2.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.search input:hover {
+  border-color: var(--ink-muted);
+}
+
+.search input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--ink);
+}
+
+.count {
+  margin-block-end: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+/* ---------- Grilla: mismas columnas que PAGE_LAYOUTS en catalog.ts ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* Todas las filas miden lo mismo: tarjetas uniformes sin importar el texto */
+  grid-auto-rows: 1fr;
+  gap: clamp(0.85rem, 0.5rem + 1vw, 1.25rem);
+}
+
+.grid__item {
+  display: grid;
+}
+
+/* Antes de hidratar se prerenderiza la página de escritorio: se ocultan las tarjetas de más */
+.grid__item:nth-child(n + 4) {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid__item:nth-child(n + 4) {
+    display: grid;
+  }
+  .grid__item:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid__item:nth-child(n + 5) {
+    display: grid;
+  }
+  .grid__item:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (min-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .grid__item:nth-child(n + 7) {
+    display: grid;
+  }
+}
+
+/* Al filtrar o cambiar de página: cada tarjeta es su propia pieza de la View Transition
+   (animaciones en src/styles.css, bloque "Catálogo") */
+.is-morphing .grid__item {
+  view-transition-name: var(--vt-name);
+  view-transition-class: ball-card var(--vt-order);
+}
+
+/* Al hacer scroll: las tarjetas suben al entrar y se desvanecen al salir por arriba */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .grid__item {
+      animation:
+        card-scroll-in linear both,
+        card-scroll-out linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry 85%,
+        exit 35% exit 100%;
+    }
+  }
+}
+
+@keyframes card-scroll-in {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+    scale: 0.94;
+  }
+}
+
+@keyframes card-scroll-out {
+  to {
+    opacity: 0;
+    translate: 0 -24px;
+    scale: 0.96;
+  }
+}
+
+/* ---------- Paginación ---------- */
+
+.pager {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-block-start: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+.pager__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: var(--step--1);
+  font-weight: 600;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    translate var(--dur-fast) var(--ease-out);
+}
+
+.pager__step:not([aria-disabled='true']):hover {
+  border-color: var(--pitch-900);
+  background: var(--pitch-900);
+  color: var(--on-dark);
+}
+
+.pager__step:not([aria-disabled='true']):hover app-icon {
+  translate: -3px 0;
+}
+
+.pager__step--next:not([aria-disabled='true']):hover app-icon {
+  translate: 3px 0;
+}
+
+.pager__step app-icon {
+  transition: translate var(--dur) var(--ease-out);
+}
+
+.pager__step[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.pager__step-label {
+  display: none;
+}
+
+.pager__pages {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pager__num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    scale var(--dur) var(--ease-out);
+}
+
+.pager__num:hover {
+  background: var(--chalk-200);
+  color: var(--ink);
+}
+
+.pager__num[aria-current='page'] {
+  background: var(--pitch-900);
+  color: var(--card);
+  scale: 1.08;
+}
+
+.pager__gap {
+  inline-size: 24px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+/* Celular: "2 de 8" en vez de la fila de números */
+.pager__compact {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.pager__current {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.pager__of {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+/* Barra de avance: cuánto de la colección se ha recorrido */
+.pager__track {
+  grid-column: 1 / -1;
+  display: block;
+  block-size: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--chalk-200);
+}
+
+.pager__fill {
+  display: block;
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--pitch-700), var(--card));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  transition: transform 520ms var(--ease-out);
+}
+
+@media (min-width: 560px) {
+  .pager__step-label {
+    display: inline;
+  }
+  .pager__pages {
+    display: flex;
+  }
+  .pager__compact {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pager__fill,
+  .pager__num,
+  .pager__step app-icon {
+    transition: none;
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 3.5rem 1.5rem;
+  border: 1.5px dashed var(--chalk-200);
+  border-radius: var(--radius-m);
+  background: var(--white);
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.empty__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}

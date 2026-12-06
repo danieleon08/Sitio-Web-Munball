@@ -1,0 +1,40 @@
+<section id="como-comprar" class="section on-dark steps" aria-labelledby="como-comprar-title">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Cómo comprar"
+      heading="De la vitrina a tu repisa en cuatro pasos"
+      headingId="como-comprar-title"
+    />
+
+    <ol class="list" role="list">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="step reveal">
+          <div class="step__top">
+            <span class="step__num" aria-hidden="true">{{ i + 1 }}</span>
+            <span class="step__icon"><app-icon [name]="step.icon" [size]="22" /></span>
+          </div>
+          <h3 class="step__title">
+            <span class="visually-hidden">Paso {{ i + 1 }}: </span>{{ step.title }}
+          </h3>
+          <p class="step__text">{{ step.text }}</p>
+          @if (step.pickup; as pickup) {
+            <a class="pickup" [href]="pickup.mapsUrl" target="_blank" rel="noopener">
+              <span class="pickup__icon"><app-icon name="pin" [size]="18" /></span>
+              <span class="pickup__copy">
+                <span class="pickup__label">{{ pickup.label }}</span>
+                <span class="pickup__address">{{ pickup.address }}</span>
+              </span>
+              <span class="visually-hidden">(abre Google Maps)</span>
+            </a>
+          }
+        </li>
+      }
+    </ol>
+
+    <a class="btn btn--primary cta" [href]="orderLink" target="_blank" rel="noopener">
+      <app-icon name="whatsapp" [size]="18" />
+      Empezar mi pedido
+      <span class="visually-hidden">(abre WhatsApp)</span>
+    </a>
+  </div>
+</section>

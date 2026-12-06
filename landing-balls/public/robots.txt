@@ -1,0 +1,30 @@
+# MundBall — https://mundball.co
+# Política acordada con el cliente (docs/seo-brief.md):
+# las IA pueden buscar y citar el sitio, pero no usarlo para entrenar modelos.
+
+User-agent: *
+Allow: /
+Disallow: /og/
+Disallow: /render/
+
+# Bots de búsqueda y citación de IA: permitidos
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /og/
+Disallow: /render/
+
+# Bots de entrenamiento de IA: bloqueados
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://mundball.co/sitemap.xml
