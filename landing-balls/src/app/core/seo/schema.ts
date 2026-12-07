@@ -122,11 +122,20 @@ export function productSchema(ball: Ball): JsonLd {
     brand: { '@type': 'Brand', name: SITE.name },
     category: 'Coleccionables de fútbol',
     url,
-    additionalProperty: PRESENTATIONS.map((presentation) => ({
-      '@type': 'PropertyValue',
-      name: `Ficha técnica en ${presentation.shortName.toLowerCase()}`,
-      value: presentation.datasheet.detail,
-    })),
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Diámetro aproximado del balón',
+        value: SITE.ballDiameterCm,
+        unitCode: 'CMT',
+        unitText: 'cm',
+      },
+      ...PRESENTATIONS.map((presentation) => ({
+        '@type': 'PropertyValue',
+        name: `Ficha técnica en ${presentation.shortName.toLowerCase()}`,
+        value: presentation.datasheet.detail,
+      })),
+    ],
     // Una oferta por presentación (caja plástica y caja de acrílico).
     offers: PRESENTATIONS.map((presentation) => ({
       '@type': 'Offer',

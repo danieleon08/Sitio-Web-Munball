@@ -9,7 +9,7 @@ import { MOTIF_ATLAS_CELLS, drawMotifAtlas } from './motifs';
  * con el renderer que la va a mostrar y luego se usan en un material físico normal.
  */
 
-/** Radio del balón en unidades de la escena (diámetro 1 = la réplica de ≈ 10 cm). */
+/** Radio del balón en unidades de la escena (diámetro 1 = la réplica de ≈ 8 cm). */
 export const BALL_RADIUS = 0.5;
 
 const MAX_DECALS = 6;

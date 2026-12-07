@@ -13,7 +13,8 @@ import { STICKER_ASPECT, drawSmartSticker } from './stickers';
 
 /**
  * Modelo 3D de una presentación, construido a partir de las fotos del producto.
- * Unidades: el balón mide 1 de diámetro (≈ 10 cm), así que 0,01 ≈ 1 mm.
+ * Unidades: el balón mide 1 de diámetro (≈ 8 cm); las cotas en mm de este archivo
+ * son aproximadas, a razón de 0,01 ≈ 1 mm.
  *
  * - Acrílico: cubo de acrílico de 3 mm con tapa, limpio (sin clips a la vista), sobre una base
  *   negra, con un cuadro de césped sintético, un aro transparente que sostiene el balón y, al

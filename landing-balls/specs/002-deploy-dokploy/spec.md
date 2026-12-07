@@ -12,7 +12,7 @@ Principio 8 de la constitución: el sitio no publica precios, plazos ni disponib
 - [ ] **Tiempo de envío.** Hoy dice: "2 a 5 días hábiles según la ciudad" (placeholder). Campo: `SITE.shipping.time`.
 - [ ] **Plazo de cambios.** Hoy son 5 días desde la entrega (supuesto). Campos: `SITE.returns.days` y `SITE.returns.summary`.
 - [x] **Número de WhatsApp.** Confirmado (2026-11-24): `573182018778` / `+57 318 201 8778`. Correo confirmado: `dflp2005@gmail.com`. Probar un pedido real de punta a punta antes de publicar.
-- [ ] **Tamaño de la réplica.** Hoy dice: "Réplica mini de ≈ 10 cm de diámetro" (placeholder). Campo: `SITE.ballSize`. Lo muestran la ficha de compra y la FAQ.
+- [x] **Tamaño de la réplica.** Confirmado: "Réplica mini de ≈ 8 cm de diámetro" (2026-12-06). Campo: `SITE.ballSize`. Lo muestran la ficha de compra y la FAQ.
 - [ ] **Guía de seguimiento del envío.** La FAQ promete "te compartimos la guía de seguimiento por WhatsApp" (sin confirmar). Si no se confirma, se quita la frase de la FAQ (`features/home/sections/faq/faq.ts`).
 
 Ya confirmados por el negocio (2026-11-23): envío para regalo sin precio a la vista y medios de pago (transferencia, Nequi, Daviplata y tarjeta con link de pago). Falta quitarles la marca `// placeholder` a los medios de pago en `site.config.ts`.

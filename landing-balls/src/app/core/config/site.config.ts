@@ -40,8 +40,10 @@ export const SITE = {
     }, // supuesto
   },
 
-  /** Tamaño de la réplica (igual en las dos presentaciones). Precios: presentations.ts. */
-  ballSize: 'Réplica mini de ≈ 10 cm de diámetro', // placeholder
+  /** Diámetro aproximado de la réplica en cm (igual en las dos presentaciones). Confirmado el 2026-12-06. */
+  ballDiameterCm: 8,
+  /** Tamaño de la réplica en texto. Precios: presentations.ts. */
+  ballSize: 'Réplica mini de ≈ 8 cm de diámetro',
 
   shipping: {
     coverage: 'Envíos a toda Colombia',

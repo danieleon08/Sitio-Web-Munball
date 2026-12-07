@@ -13,7 +13,7 @@ import { slab } from './presentation-model';
  * Los Mundiales van en orden de izquierda a derecha y de arriba abajo; la última casilla
  * es el balón de obsequio.
  *
- * Unidades: el balón mide 1 de diámetro (≈ 10 cm), como en `presentation-model.ts`.
+ * Unidades: el balón mide 1 de diámetro (≈ 8 cm), como en `presentation-model.ts`.
  */
 
 const COLUMNS = 6;

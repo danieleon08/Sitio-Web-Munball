@@ -56,6 +56,13 @@ describe('Metadatos SEO', () => {
     }
   });
 
+  it('el Product publica el diámetro de la réplica (≈ 8 cm)', () => {
+    const schema = productSchema(BALLS[0]) as { additionalProperty: Record<string, unknown>[] };
+    expect(schema.additionalProperty).toContainEqual(
+      expect.objectContaining({ value: 8, unitCode: 'CMT' }),
+    );
+  });
+
   it('la colección completa publica una oferta por presentación con su precio', () => {
     const schema = collectionSchema() as { offers: Record<string, unknown>[] };
     expect(schema.offers.map((offer) => offer['price'])).toEqual([845_000, 1_150_000]);
