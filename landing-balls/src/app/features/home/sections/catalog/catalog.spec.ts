@@ -74,7 +74,7 @@ describe('Catalog', () => {
     const { el } = render();
     const offers = el.querySelectorAll('.offer');
     expect(offers.length).toBe(2);
-    expect(offers[0].textContent).toContain('805.000');
+    expect(offers[0].textContent).toContain('845.000');
     expect(offers[0].textContent).toContain('Ver presentación de la colección');
     expect(offers[1].textContent).toContain('1.150.000');
   });

@@ -4,7 +4,7 @@
 - Oferta principal: réplicas exactas en miniatura de los balones de los 23 Mundiales (1930–2026), en dos presentaciones con el mismo precio para todos los balones:
   - Caja de plástico transparente: $39.500 (actualizado el 2026-12-06)
   - Caja de acrílico (un poco más grande) con soporte de plástico: $55.000
-- Colección completa (23 balones): $805.000 en caja de colección de madera (con balón de obsequio) / $1.150.000 en cajas de acrílico (precios fijos en `presentations.ts`).
+- Colección completa (23 balones): $845.000 en caja de colección de madera (con balón de obsequio) / $1.150.000 en cajas de acrílico (precios fijos en `presentations.ts`).
 - Conversión principal: conversación por WhatsApp (botón "Lo quiero", formulario de pedido, botón flotante).
 - Meta a 6 meses: **[POR CONFIRMAR]** (pedidos por WhatsApp al mes).
 - Diferencial: los 23 balones de la historia en un solo lugar, cada uno con su historia y su caja de colección.

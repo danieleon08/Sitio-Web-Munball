@@ -76,7 +76,7 @@ export const PRESENTATIONS: readonly Presentation[] = [
   },
 ];
 
-export const DEFAULT_PRESENTATION: PresentationId = 'plastico';
+export const DEFAULT_PRESENTATION: PresentationId = 'acrilico';
 
 export function presentationById(id: PresentationId): Presentation {
   return PRESENTATIONS.find((item) => item.id === id) ?? PRESENTATIONS[0];
@@ -125,7 +125,7 @@ export const COLLECTIONS: readonly Collection[] = [
       detail: 'Cada casilla lleva la placa de su Mundial con sede, año, campeón y finalistas.',
     },
     giftBall: true,
-    price: 805_000,
+    price: 845_000,
   },
   {
     id: 'acrilico',

@@ -49,7 +49,7 @@ PRESENTATIONS = [
   { id: 'plastico', name: 'Caja de plástico transparente', shortName: 'Caja plástica', price: 39_500, … },
   { id: 'acrilico', name: 'Caja de acrílico con soporte',  shortName: 'Caja de acrílico', price: 55_000, … },
 ]
-COLLECTIONS = [ { id: 'madera', price: 805_000, … }, { id: 'acrilico', price: 1_150_000, … } ]
+COLLECTIONS = [ { id: 'madera', price: 845_000, … }, { id: 'acrilico', price: 1_150_000, … } ]
 collectionPrice(c) = c.price   // valores fijos confirmados por el negocio, no una suma (RF-2)
 ```
 
@@ -154,7 +154,7 @@ Runner: Vitest con `@angular/build:unit-test`, sobre `jsdom`. Se ejecuta con `np
 | RF | Tests existentes | Falta |
 |---|---|---|
 | RF-1 | `ball-catalog.spec` (orden, época, tildes, combinación), `catalog.spec` (tanda de 8, filtro, vacío) | Búsqueda de varias palabras (CL-2), búsqueda por campeón y fabricante, texto del contador |
-| RF-2 | `seo-content.spec` (ofertas COP), `whatsapp.spec` (precios en mensajes) | `collectionPrice` = 805.000 (madera) / 1.150.000 (acrílico); ningún texto promete "precio especial" (B-1) |
+| RF-2 | `seo-content.spec` (ofertas COP), `whatsapp.spec` (precios en mensajes) | `collectionPrice` = 845.000 (madera) / 1.150.000 (acrílico); ningún texto promete "precio especial" (B-1) |
 | RF-3 | `ball-catalog.spec` (`byDetailKey`) | `ball-detail.spec`: filas omitidas (CL-5), caja plástica por defecto, cambio de precio, 404 con status |
 | RF-4 | — | Ficha agotada: etiqueta, texto del botón, schema `OutOfStock`; tarjeta sigue en el catálogo |
 | RF-5 | `whatsapp.spec` (ficha, sin presentación) | `forFullCollection`, `general`, texto accesible del FAB |

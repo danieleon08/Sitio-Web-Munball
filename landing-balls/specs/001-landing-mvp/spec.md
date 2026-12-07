@@ -38,7 +38,7 @@ El catálogo muestra los 23 balones ordenados del primer al último Mundial.
 
 ### RF-2 — Precios y presentaciones
 - El sistema deberá ofrecer cada balón en dos presentaciones con el mismo precio para todos los balones: **caja de plástico transparente a $39.500** y **caja de acrílico con soporte a $55.000** (COP).
-- El sistema deberá mostrar el precio de la colección completa con los valores fijos confirmados por el negocio: **$805.000** en caja de colección de madera y **$1.150.000** en cajas de acrílico (se editan en `COLLECTIONS`, no se calculan como suma).
+- El sistema deberá mostrar el precio de la colección completa con los valores fijos confirmados por el negocio: **$845.000** en caja de colección de madera y **$1.150.000** en cajas de acrílico (se editan en `COLLECTIONS`, no se calculan como suma).
 - El sistema deberá mostrar todos los precios en pesos colombianos con separador de miles y sin decimales.
 - Si en algún texto del sitio aparece un precio o un descuento distinto de los de este RF, entonces el texto es un defecto (ver B-1).
 
@@ -84,7 +84,7 @@ Cada balón tiene una ficha del dueño en `/detail/mundial-AAAA/info`, a la que 
 ### RF-8 — Página de regalos
 En `/regalos-para-hinchas`.
 - El sistema deberá mostrar ideas de regalo con su precio y un enlace de WhatsApp con un mensaje propio de cada idea.
-- El sistema deberá mostrar preguntas frecuentes de regalo: qué balón elegir, en qué caja viene, cuánto tarda y si se puede regalar la colección completa desde $805.000.
+- El sistema deberá mostrar preguntas frecuentes de regalo: qué balón elegir, en qué caja viene, cuánto tarda y si se puede regalar la colección completa desde $845.000.
 - El sistema deberá ofrecer un enlace de WhatsApp para pedir ayuda al elegir y mencionar la recogida en el punto físico de Bogotá.
 
 ### RF-9 — Contenido de la home y preguntas frecuentes
@@ -158,5 +158,5 @@ Detalle de la brecha de rendimiento (1 corrida de diagnóstico):
 
 ## 10. Dudas abiertas
 - [NECESITA ACLARACIÓN] Datos del Mundial 2026 (campeón, final y goleador): no están cargados. ¿Los completa el negocio o se dejan omitidos? → negocio.
-- [NECESITA ACLARACIÓN] Tamaño de la réplica (≈ 10 cm) y guía de seguimiento del envío: sin confirmar; están en la checklist de la spec 002 → negocio.
+- [NECESITA ACLARACIÓN] Guía de seguimiento del envío: sin confirmar; está en la checklist de la spec 002 → negocio.
 - [NECESITA ACLARACIÓN] Pago en línea con carrito e inventario automático: no están en el sitio y **no** se descartaron. Son candidatos a specs futuras → negocio.

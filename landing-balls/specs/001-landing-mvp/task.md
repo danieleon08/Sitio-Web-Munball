@@ -21,7 +21,7 @@
 ## Fase 2 — Cobertura de tests de la línea base
 
 - [ ] **T3 · Tests de precios y de la colección** · RF-2
-  `collectionPrice` = 805.000 (caja de colección de madera) y 1.150.000 (acrílico); `LOWEST_PRICE` = 39.500; formato COP sin decimales.
+  `collectionPrice` = 845.000 (caja de colección de madera) y 1.150.000 (acrílico); `LOWEST_PRICE` = 39.500; formato COP sin decimales.
   Hecho cuando: los tests pasan sin cambiar código de producción.
 
 - [ ] **T4 · Tests del buscador del catálogo** · RF-1
@@ -49,7 +49,7 @@
   Hecho cuando: los tests pasan.
 
 - [ ] **T10 · Tests de regalos y FAQ de la home** · RF-8, RF-9
-  Regalos: 3 ideas con precio y enlace de WhatsApp propio, FAQ de regalo con "desde $805.000", enlace de ayuda. Home: la FAQ responde "no son oficiales", lista los 4 medios de pago y "sin precio a la vista".
+  Regalos: 3 ideas con precio y enlace de WhatsApp propio, FAQ de regalo con "desde $845.000", enlace de ayuda. Home: la FAQ responde "no son oficiales", lista los 4 medios de pago y "sin precio a la vista".
   Hecho cuando: los tests pasan.
 
 - [ ] **T11 · Tests de robots y de analítica** · RF-10, RF-11

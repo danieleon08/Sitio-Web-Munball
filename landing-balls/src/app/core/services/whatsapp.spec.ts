@@ -55,7 +55,7 @@ describe('WhatsApp', () => {
     const wood = messageOf(whatsapp.forCollection(collectionById('madera')));
     expect(wood).toContain('caja de colección de madera');
     expect(wood).toContain('obsequio');
-    expect(wood).toMatch(/805\.000/);
+    expect(wood).toMatch(/845\.000/);
     const acrylic = messageOf(whatsapp.forCollection(collectionById('acrilico')));
     expect(acrylic).toContain('caja de acrílico');
     expect(acrylic).toMatch(/1\.150\.000/);

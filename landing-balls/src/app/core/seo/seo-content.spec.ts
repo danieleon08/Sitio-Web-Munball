@@ -58,7 +58,7 @@ describe('Metadatos SEO', () => {
 
   it('la colección completa publica una oferta por presentación con su precio', () => {
     const schema = collectionSchema() as { offers: Record<string, unknown>[] };
-    expect(schema.offers.map((offer) => offer['price'])).toEqual([805_000, 1_150_000]);
+    expect(schema.offers.map((offer) => offer['price'])).toEqual([845_000, 1_150_000]);
     expect(schema.offers.map((offer) => offer['price'])).toEqual(COLLECTIONS.map((c) => c.price));
   });
 
