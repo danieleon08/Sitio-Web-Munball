@@ -15,14 +15,22 @@
         <li class="option reveal" [class.option--acrilico]="item.id === 'acrilico'">
           <div class="option__visual">
             <span class="option__year" aria-hidden="true">{{ ball.worldCup.year }}</span>
-            <app-collector-box
-              class="option__box"
-              [class.is-hidden]="isReady(item.id)"
-              [attr.aria-hidden]="isReady(item.id) ? 'true' : null"
-              [ball]="ball"
-              [variant]="item.id"
-              [showLabel]="false"
-            />
+            <!-- Mientras carga el 3D, el balón sube la escalera; sin WebGL, la ilustración -->
+            @if (hasFailed(item.id)) {
+              <app-collector-box
+                class="option__box"
+                [ball]="ball"
+                [variant]="item.id"
+                [showLabel]="false"
+              />
+            } @else if (!isReady(item.id)) {
+              <app-ball-loader
+                class="option__loader"
+                animate.leave="is-leaving"
+                [ball]="ball"
+                [label]="'Cargando la ' + item.shortName.toLowerCase() + ' en 3D'"
+              />
+            }
             @defer (on viewport; prefetch on idle) {
               <app-presentation-3d
                 class="option__3d"
@@ -30,6 +38,7 @@
                 [ball]="ball"
                 [variant]="item.id"
                 (ready)="markReady(item.id)"
+                (failed)="markFailed(item.id)"
               />
             } @placeholder {
               <span class="option__spot" aria-hidden="true"></span>

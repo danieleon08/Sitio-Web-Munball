@@ -16,6 +16,7 @@ import { absoluteUrl } from '../../../../core/seo/seo';
 import { BallCatalog, ballPath } from '../../../../core/services/ball-catalog';
 import { toRoman } from '../../../../core/utils/format';
 import { CollectorBox } from '../../../../shared/ui/collector-box/collector-box';
+import { BallLoader } from '../../../../shared/ui/ball-loader/ball-loader';
 import { Icon } from '../../../../shared/ui/icon/icon';
 import { Presentation3d } from '../../../../shared/ui/presentation-3d/presentation-3d';
 
@@ -34,7 +35,7 @@ type ShareState = 'idle' | 'copied' | 'error';
 @Component({
   selector: 'app-owner-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, CollectorBox, Icon, Presentation3d],
+  imports: [RouterLink, CollectorBox, BallLoader, Icon, Presentation3d],
   templateUrl: './owner-hero.html',
   styleUrls: ['../../../ball-detail/components/detail-hero/detail-hero.css', './owner-hero.css'],
 })
@@ -50,6 +51,8 @@ export class OwnerHero {
   protected readonly presentation = presentationById(this.variant);
   protected readonly ballSize = SITE.ballSize;
   protected readonly viewerReady = signal(false);
+  /** Sin WebGL o con error de carga: se muestra la ilustración de respaldo. */
+  protected readonly viewerFailed = signal(false);
   protected readonly roman = computed(() => toRoman(this.ball().worldCup.edition));
   protected readonly era = computed(() => this.catalog.eraInfo(this.ball().era));
   protected readonly total = this.catalog.all.length;

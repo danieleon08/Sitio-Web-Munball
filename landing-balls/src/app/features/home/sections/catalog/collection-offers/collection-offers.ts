@@ -16,6 +16,7 @@ import {
 import { BallCatalog } from '../../../../../core/services/ball-catalog';
 import { WhatsApp } from '../../../../../core/services/whatsapp';
 import { CopPipe } from '../../../../../shared/pipes/cop.pipe';
+import { BallLoader } from '../../../../../shared/ui/ball-loader/ball-loader';
 import { Icon } from '../../../../../shared/ui/icon/icon';
 import { Collection3d } from '../../../../../shared/ui/presentation-3d/collection-3d';
 
@@ -27,7 +28,7 @@ import { Collection3d } from '../../../../../shared/ui/presentation-3d/collectio
 @Component({
   selector: 'app-collection-offers',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CopPipe, Icon, Collection3d],
+  imports: [CopPipe, Icon, BallLoader, Collection3d],
   templateUrl: './collection-offers.html',
   styleUrl: './collection-offers.css',
 })
@@ -44,6 +45,9 @@ export class CollectionOffers {
 
   protected readonly showcaseOpen = signal(false);
   protected readonly showcaseReady = signal(false);
+  protected readonly showcaseFailed = signal(false);
+  /** Balón del indicador de carga: el del Mundial más reciente. */
+  protected readonly loaderBall = this.balls[this.balls.length - 1];
 
   private toOffer(item: Collection) {
     return { ...item, total: collectionPrice(item), link: this.whatsapp.forCollection(item) };
@@ -51,6 +55,7 @@ export class CollectionOffers {
 
   protected openShowcase(): void {
     this.showcaseReady.set(false);
+    this.showcaseFailed.set(false);
     this.showcaseOpen.set(true);
     this.dialog().nativeElement.showModal();
   }

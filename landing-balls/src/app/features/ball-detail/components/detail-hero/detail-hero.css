@@ -58,14 +58,29 @@
   inline-size: min(96%, 22.5rem);
 }
 
-/* Visor 3D: ocupa la misma celda que la ilustración y la reemplaza al cargar */
+/* Visor 3D: ocupa la misma celda que el indicador de carga (o la ilustración, sin WebGL) */
 .visual > * {
   grid-area: 1 / 1;
 }
 
-.visual__box.is-hidden {
-  visibility: hidden;
-  opacity: 0;
+/* Mismo tamaño que el visor: el cambio de carga a 3D no mueve nada */
+.visual__loader {
+  --u: 1.6px;
+  inline-size: min(100%, 34rem);
+  aspect-ratio: 1;
+  align-content: center;
+  color: var(--on-dark-muted);
+}
+
+.visual__loader.is-leaving {
+  animation: loader-out 0.35s var(--ease-out) forwards;
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    scale: 0.92;
+  }
 }
 
 .visual__3d {
@@ -93,6 +108,10 @@
   .visual__box,
   .visual__3d {
     transition: none;
+  }
+
+  .visual__loader.is-leaving {
+    animation-duration: 0.01s;
   }
 }
 

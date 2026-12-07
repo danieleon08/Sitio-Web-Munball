@@ -1,0 +1,139 @@
+/*
+ * From Uiverse.io by alexruix - https://uiverse.io/alexruix/tame-fly-42
+ * MIT License, Copyright (c) alexruix (Alex Ruiz)
+ *
+ * Mismas medidas y animaciones que el original, multiplicadas por --u para poder escalarlo.
+ * Cambios: la pelota es la foto del balón (con su brillo) y los escalones usan currentColor.
+ */
+
+:host {
+  --u: 1.35px;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.loader {
+  position: relative;
+  width: calc(120 * var(--u));
+  height: calc(90 * var(--u));
+  /* El balón sube hasta 140 sobre la base: se reserva ese espacio para que no se salga */
+  margin: calc(80 * var(--u)) auto 0;
+}
+
+.loader__ball {
+  position: absolute;
+  bottom: calc(30 * var(--u));
+  left: calc(50 * var(--u));
+  height: calc(30 * var(--u));
+  width: calc(30 * var(--u));
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--white);
+  animation: loading-bounce 0.5s ease-in-out infinite alternate;
+}
+
+.loader__ball img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Luz arriba a la izquierda y sombra abajo, como en las fotos del catálogo */
+.loader__ball::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 34% 28%,
+    rgb(255 255 255 / 0.4),
+    transparent 36%,
+    transparent 70%,
+    rgb(0 0 0 / 0.28)
+  );
+}
+
+.loader::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: calc(7 * var(--u));
+  width: calc(45 * var(--u));
+  border-radius: calc(4 * var(--u));
+  box-shadow:
+    0 calc(5 * var(--u)) 0 currentColor,
+    calc(-35 * var(--u)) calc(50 * var(--u)) 0 currentColor,
+    calc(-70 * var(--u)) calc(95 * var(--u)) 0 currentColor;
+  animation: loading-step 1s ease-in-out infinite;
+}
+
+.loader__label {
+  max-inline-size: 22rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* La subida va en `translate` (equivale al `bottom` del original sin recalcular el layout) */
+@keyframes loading-bounce {
+  0% {
+    transform: scale(1, 0.7);
+  }
+
+  40% {
+    transform: scale(0.8, 1.2);
+  }
+
+  60% {
+    transform: scale(1, 1);
+  }
+
+  100% {
+    translate: 0 calc(-110 * var(--u));
+  }
+}
+
+@keyframes loading-step {
+  0% {
+    box-shadow:
+      0 calc(10 * var(--u)) 0 rgba(0, 0, 0, 0),
+      0 calc(10 * var(--u)) 0 currentColor,
+      calc(-35 * var(--u)) calc(50 * var(--u)) 0 currentColor,
+      calc(-70 * var(--u)) calc(90 * var(--u)) 0 currentColor;
+  }
+
+  100% {
+    box-shadow:
+      0 calc(10 * var(--u)) 0 currentColor,
+      calc(-35 * var(--u)) calc(50 * var(--u)) 0 currentColor,
+      calc(-70 * var(--u)) calc(90 * var(--u)) 0 currentColor,
+      calc(-70 * var(--u)) calc(90 * var(--u)) 0 rgba(0, 0, 0, 0);
+  }
+}
+
+/* Movimiento reducido: sin saltos; el balón solo late suavemente */
+@media (prefers-reduced-motion: reduce) {
+  .loader::after {
+    animation: none;
+  }
+
+  .loader__ball {
+    animation: loading-pulse 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes loading-pulse {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

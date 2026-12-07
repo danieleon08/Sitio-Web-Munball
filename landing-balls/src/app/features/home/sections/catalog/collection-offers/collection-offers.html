@@ -83,14 +83,23 @@
             [class.is-ready]="showcaseReady()"
             [balls]="balls"
             (ready)="showcaseReady.set(true)"
+            (failed)="showcaseFailed.set(true)"
           />
         }
       }
-      @if (!showcaseReady()) {
+      @if (showcaseFailed()) {
         <p class="showcase__loading" role="status">
-          <span class="showcase__spinner" aria-hidden="true"></span>
-          Armando la caja de colección con los {{ total() }} balones…
+          Este navegador no puede mostrar la caja en 3D. Puedes pedirla igual con el botón de
+          WhatsApp de abajo.
         </p>
+      } @else if (!showcaseReady()) {
+        <app-ball-loader
+          class="showcase__loader"
+          animate.leave="is-leaving"
+          [ball]="loaderBall"
+          [label]="'Armando la caja de colección con los ' + total() + ' balones…'"
+          [showLabel]="true"
+        />
       }
     </div>
 

@@ -1,0 +1,10 @@
+<!--
+  From Uiverse.io by alexruix - https://uiverse.io/alexruix/tame-fly-42
+  MIT License, Copyright (c) alexruix (Alex Ruiz)
+-->
+<div class="loader" aria-hidden="true">
+  <span class="loader__ball">
+    <img [src]="src()" alt="" width="384" height="384" decoding="async" draggable="false" />
+  </span>
+</div>
+<p class="loader__label" [class.visually-hidden]="!showLabel()">{{ label() }}</p>

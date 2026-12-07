@@ -204,6 +204,11 @@ export class ModelViewer {
 
   /** Se emite cada vez que un modelo termina de cargar y se muestra. */
   readonly modelLoaded = output<void>();
+  /**
+   * Se emite si no hay WebGL o si el primer modelo no se pudo cargar: quien lo use muestra
+   * su imagen de respaldo en lugar de quedarse en el indicador de carga.
+   */
+  readonly loadFailed = output<void>();
 
   protected readonly ready = signal(false);
   protected readonly cssWidth = computed(() => cssSize(this.width()));
@@ -282,7 +287,8 @@ export class ModelViewer {
         alpha: true,
       });
     } catch {
-      // Sin WebGL: el componente que lo use mantiene su imagen de respaldo.
+      // Sin WebGL: el componente que lo use muestra su imagen de respaldo.
+      this.loadFailed.emit();
       return;
     }
     const renderer = this.renderer;
@@ -372,6 +378,8 @@ export class ModelViewer {
     } catch (error) {
       discard();
       console.error('[ModelViewer] No se pudo cargar el modelo', error);
+      // Si ya hay un modelo en pantalla, se queda; si no, se avisa para mostrar el respaldo.
+      if (current() && !this.object) this.loadFailed.emit();
     }
   }
 

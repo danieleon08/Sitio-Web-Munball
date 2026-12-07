@@ -268,13 +268,25 @@
   color: var(--on-dark-muted);
 }
 
-.showcase__spinner {
-  inline-size: 20px;
-  block-size: 20px;
-  border: 2px solid var(--line-dark);
-  border-block-start-color: var(--card);
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
+.showcase__loading {
+  max-inline-size: 28rem;
+  padding-inline: 1.5rem;
+  text-align: center;
+}
+
+.showcase__loader {
+  color: var(--on-dark-muted);
+}
+
+.showcase__loader.is-leaving {
+  animation: loader-out 0.35s var(--ease-out) forwards;
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    scale: 0.92;
+  }
 }
 
 .showcase__foot {
@@ -349,13 +361,8 @@
   .showcase__close {
     transition: none;
   }
-  .showcase__spinner {
-    animation-duration: 2.4s;
+  .showcase__loader.is-leaving {
+    animation-duration: 0.01s;
   }
 }
 
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}

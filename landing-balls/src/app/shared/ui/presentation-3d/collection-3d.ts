@@ -30,6 +30,7 @@ import { buildCollection } from './collection-model';
       [maxZoom]="3"
       [label]="label()"
       (modelLoaded)="ready.emit()"
+      (loadFailed)="failed.emit()"
     />
   `,
   styles: `
@@ -43,6 +44,8 @@ export class Collection3d {
 
   /** Se emite cuando el modelo 3D ya está en pantalla. */
   readonly ready = output<void>();
+  /** Se emite si el 3D no está disponible (sin WebGL o error de carga). */
+  readonly failed = output<void>();
 
   protected readonly label = computed(
     () =>

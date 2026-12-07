@@ -12,6 +12,7 @@ import { WhatsApp } from '../../../../core/services/whatsapp';
 import { toRoman } from '../../../../core/utils/format';
 import { CopPipe } from '../../../../shared/pipes/cop.pipe';
 import { CollectorBox } from '../../../../shared/ui/collector-box/collector-box';
+import { BallLoader } from '../../../../shared/ui/ball-loader/ball-loader';
 import { Icon } from '../../../../shared/ui/icon/icon';
 import { PresentationPicker } from '../../../../shared/ui/presentation-picker/presentation-picker';
 import { Presentation3d } from '../../../../shared/ui/presentation-3d/presentation-3d';
@@ -20,7 +21,15 @@ import { Presentation3d } from '../../../../shared/ui/presentation-3d/presentati
 @Component({
   selector: 'app-detail-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, CollectorBox, Icon, CopPipe, PresentationPicker, Presentation3d],
+  imports: [
+    RouterLink,
+    CollectorBox,
+    BallLoader,
+    Icon,
+    CopPipe,
+    PresentationPicker,
+    Presentation3d,
+  ],
   templateUrl: './detail-hero.html',
   styleUrl: './detail-hero.css',
 })
@@ -34,8 +43,10 @@ export class DetailHero {
   protected readonly ballSize = SITE.ballSize;
   protected readonly selected = signal<PresentationId>(DEFAULT_PRESENTATION);
   protected readonly presentation = computed(() => presentationById(this.selected()));
-  /** El modelo 3D ya está en pantalla: se oculta la ilustración de respaldo. */
+  /** El modelo 3D ya está en pantalla: se retira el indicador de carga. */
   protected readonly viewerReady = signal(false);
+  /** Sin WebGL o con error de carga: se muestra la ilustración de respaldo. */
+  protected readonly viewerFailed = signal(false);
   protected readonly orderLink = computed(() =>
     this.whatsapp.forBall(this.ball(), this.presentation()),
   );

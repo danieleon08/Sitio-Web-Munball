@@ -12,14 +12,21 @@
     <div class="grid">
       <div class="visual">
         <span class="visual__year" aria-hidden="true">{{ ball().worldCup.year }}</span>
-        <!-- Ilustración: se ve en el HTML prerenderizado y sin WebGL; el 3D la reemplaza al cargar -->
-        <app-collector-box
-          class="visual__box visual__box--acrilico"
-          [class.is-hidden]="viewerReady()"
-          [attr.aria-hidden]="viewerReady() ? 'true' : null"
-          [ball]="ball()"
-          [variant]="variant"
-        />
+        <!-- Mientras carga el 3D se ve el balón subiendo la escalera; sin WebGL, la ilustración -->
+        @if (viewerFailed()) {
+          <app-collector-box
+            class="visual__box visual__box--acrilico"
+            [ball]="ball()"
+            [variant]="variant"
+          />
+        } @else if (!viewerReady()) {
+          <app-ball-loader
+            class="visual__loader"
+            animate.leave="is-leaving"
+            [ball]="ball()"
+            label="Cargando tu caja en 3D"
+          />
+        }
         @defer (on idle) {
           <app-presentation-3d
             class="visual__3d"
@@ -27,6 +34,7 @@
             [ball]="ball()"
             [variant]="variant"
             (ready)="viewerReady.set(true)"
+            (failed)="viewerFailed.set(true)"
           />
         }
         @if (viewerReady()) {

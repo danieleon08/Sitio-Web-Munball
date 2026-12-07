@@ -21,4 +21,18 @@ describe('DetailHero (cabecera de la ficha de compra)', () => {
     expect(checked?.value).toBe('acrilico');
     expect(el.querySelector('.price__value')?.textContent).toContain('55.000');
   });
+
+  it('mientras carga el 3D muestra el indicador con la foto del balón, no la ilustración', () => {
+    const fixture = TestBed.createComponent(DetailHero);
+    fixture.componentRef.setInput('ball', BALLS[0]);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const loader = el.querySelector('app-ball-loader');
+    expect(loader?.getAttribute('role')).toBe('status');
+    expect(loader?.querySelector('img')?.getAttribute('src')).toBe(
+      `/balls/${BALLS[0].slug}-384.webp`,
+    );
+    expect(el.querySelector('app-collector-box')).toBeNull();
+  });
 });

@@ -30,6 +30,7 @@ import { buildPresentation } from './presentation-model';
       [maxZoom]="2.4"
       [label]="alt()"
       (modelLoaded)="ready.emit()"
+      (loadFailed)="failed.emit()"
     />
   `,
   styles: `
@@ -46,6 +47,8 @@ export class Presentation3d {
 
   /** Se emite cuando el modelo 3D ya está en pantalla. */
   readonly ready = output<void>();
+  /** Se emite si el 3D no está disponible (sin WebGL o error de carga). */
+  readonly failed = output<void>();
 
   /** El acrílico se gira un poco más para que se vea la cara derecha, con el QR y el NFC. */
   protected readonly startAngle = computed(() => (this.variant() === 'acrilico' ? -40 : -28));

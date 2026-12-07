@@ -71,8 +71,20 @@
   inline-size: min(72%, 17.5rem);
 }
 
-.option__box.is-hidden {
-  visibility: hidden;
+.option__loader {
+  --u: 1.1px;
+  color: var(--on-dark-muted);
+}
+
+.option__loader.is-leaving {
+  animation: loader-out 0.35s var(--ease-out) forwards;
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    scale: 0.92;
+  }
 }
 
 .option__spot {
@@ -94,6 +106,10 @@
 @media (prefers-reduced-motion: reduce) {
   .option__3d {
     transition: none;
+  }
+
+  .option__loader.is-leaving {
+    animation-duration: 0.01s;
   }
 }
 
