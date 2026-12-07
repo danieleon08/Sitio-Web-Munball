@@ -15,6 +15,7 @@ import { Seo } from '../../core/seo/seo';
 import { BallCard } from '../../shared/ui/ball-card/ball-card';
 import { NotFound } from '../not-found/not-found';
 import { BallStory } from './components/ball-story/ball-story';
+import { FactGallery } from './components/fact-gallery/fact-gallery';
 import { DetailHero } from './components/detail-hero/detail-hero';
 import { SpecSheet } from './components/spec-sheet/spec-sheet';
 import { TimelineNav } from './components/timeline-nav/timeline-nav';
@@ -23,7 +24,7 @@ import { TimelineNav } from './components/timeline-nav/timeline-nav';
 @Component({
   selector: 'app-ball-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DetailHero, BallStory, SpecSheet, TimelineNav, BallCard, NotFound],
+  imports: [DetailHero, BallStory, FactGallery, SpecSheet, TimelineNav, BallCard, NotFound],
   templateUrl: './ball-detail.html',
   styleUrl: './ball-detail.css',
 })

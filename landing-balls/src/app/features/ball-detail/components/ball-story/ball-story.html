@@ -7,13 +7,3 @@
     }
   </div>
 </section>
-
-<section class="facts" aria-labelledby="facts-title">
-  <p class="eyebrow">Para coleccionistas</p>
-  <h2 id="facts-title" class="title">Datos curiosos</h2>
-  <ul class="facts__list" role="list">
-    @for (fact of ball().facts; track $index) {
-      <li class="fact">{{ fact }}</li>
-    }
-  </ul>
-</section>

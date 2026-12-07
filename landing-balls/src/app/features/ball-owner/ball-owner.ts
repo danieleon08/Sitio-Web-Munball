@@ -14,6 +14,7 @@ import { BallCatalog, ownerPath } from '../../core/services/ball-catalog';
 import { Seo } from '../../core/seo/seo';
 import { BallArt } from '../../shared/ui/ball-art/ball-art';
 import { BallStory } from '../ball-detail/components/ball-story/ball-story';
+import { FactGallery } from '../ball-detail/components/fact-gallery/fact-gallery';
 import { SpecSheet } from '../ball-detail/components/spec-sheet/spec-sheet';
 import { TimelineNav } from '../ball-detail/components/timeline-nav/timeline-nav';
 import { NotFound } from '../not-found/not-found';
@@ -27,7 +28,16 @@ import { OwnerHero } from './components/owner-hero/owner-hero';
 @Component({
   selector: 'app-ball-owner',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, OwnerHero, BallStory, SpecSheet, TimelineNav, BallArt, NotFound],
+  imports: [
+    RouterLink,
+    OwnerHero,
+    BallStory,
+    FactGallery,
+    SpecSheet,
+    TimelineNav,
+    BallArt,
+    NotFound,
+  ],
   templateUrl: './ball-owner.html',
   styleUrls: ['../ball-detail/ball-detail.css', './ball-owner.css'],
 })

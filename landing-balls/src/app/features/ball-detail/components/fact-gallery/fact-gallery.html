@@ -1,0 +1,86 @@
+<section
+  class="facts on-dark"
+  [class.is-live]="live()"
+  [class.is-ready]="ready()"
+  aria-labelledby="facts-title"
+>
+  <div #track class="track" [style.block-size]="live() ? pinLength() : null">
+    <div #pane class="pane">
+      <!-- Línea media y círculo central: la tarjeta crece justo al cruzar el centro de la cancha -->
+      <div class="pitch" aria-hidden="true"></div>
+
+      <header class="head container">
+        <p class="eyebrow">Para coleccionistas</p>
+        <h2 id="facts-title" class="title">
+          Datos curiosos
+          <span class="title__ball">del {{ ball().name }}</span>
+        </h2>
+      </header>
+
+      <canvas #canvas class="canvas" aria-hidden="true"></canvas>
+
+      @if (live()) {
+        <div class="controls">
+          <button type="button" class="nav" (click)="step(-1)">
+            <app-icon name="arrow-left" [size]="20" />
+            <span class="visually-hidden">Dato anterior</span>
+          </button>
+          <p class="count" aria-live="polite">Dato {{ index() + 1 }} de {{ facts().length }}</p>
+          <button type="button" class="nav" (click)="step(1)">
+            <app-icon name="arrow-right" [size]="20" />
+            <span class="visually-hidden">Dato siguiente</span>
+          </button>
+        </div>
+      }
+
+      <!-- Lo que ven buscadores y lectores de pantalla; sin WebGL, es la galería visible -->
+      <ol
+        class="cards"
+        [class.visually-hidden]="live()"
+        role="list"
+        aria-labelledby="facts-title"
+        [attr.tabindex]="live() ? null : 0"
+      >
+        @for (fact of facts(); track fact.image.src) {
+          <li class="card">
+            <figure class="card__figure">
+              <h3 class="card__title">{{ fact.title }}</h3>
+              <img
+                class="card__img"
+                [src]="fact.image.src"
+                [alt]="fact.image.alt"
+                [width]="fact.image.width"
+                [height]="fact.image.height"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="card__text">{{ fact.text }}</figcaption>
+            </figure>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+
+  <details class="credits container">
+    <summary>Créditos de las fotos</summary>
+    <ul role="list">
+      @for (fact of facts(); track fact.image.src) {
+        <li>
+          {{ fact.title }}: foto de {{ fact.image.credit.author }},
+          @if (fact.image.credit.licenseUrl; as url) {
+            <a [href]="url" target="_blank" rel="noopener license">{{
+              fact.image.credit.license
+            }}</a>,
+          } @else {
+            {{ fact.image.credit.license }},
+          }
+          vía
+          <a [href]="fact.image.credit.sourceUrl" target="_blank" rel="noopener"
+            >Wikimedia Commons</a
+          >.
+        </li>
+      }
+    </ul>
+  </details>
+</section>

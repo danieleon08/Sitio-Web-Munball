@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Ball } from '../../../../core/models/ball.model';
 
-/** Historia del balón y datos curiosos. */
+/** Historia del balón (los datos curiosos van aparte, en `FactGallery`). */
 @Component({
   selector: 'app-ball-story',
   changeDetection: ChangeDetectionStrategy.OnPush,

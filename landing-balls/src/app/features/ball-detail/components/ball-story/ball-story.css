@@ -3,8 +3,7 @@
   gap: clamp(3rem, 2rem + 3vw, 4.5rem);
 }
 
-.story,
-.facts {
+.story {
   display: grid;
   gap: 1rem;
 }
@@ -30,32 +29,4 @@
   font-weight: 900;
   line-height: 0.8;
   color: var(--leather);
-}
-
-.facts__list {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.fact {
-  position: relative;
-  padding: 1.1rem 1.25rem 1.1rem 3.25rem;
-  border-radius: var(--radius-m);
-  background: var(--white);
-  border: 1px solid var(--line);
-}
-
-/* Marcador: un mini balón de tiza */
-.fact::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 1.2rem;
-  inset-block-start: 1.35rem;
-  inline-size: 0.9rem;
-  block-size: 0.9rem;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, var(--ink) 0 28%, transparent 30%),
-    var(--card);
-  box-shadow: 0 0 0 2px var(--ink);
 }

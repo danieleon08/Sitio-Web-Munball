@@ -65,6 +65,38 @@ export interface Ball {
   art: BallArt;
 }
 
+/** Crédito que exige la licencia libre de una foto de Wikimedia Commons. */
+export interface ImageCredit {
+  author: string;
+  /** Nombre corto de la licencia, p. ej. "CC BY-SA 4.0" o "Dominio público". */
+  license: string;
+  licenseUrl?: string;
+  /** Página de la foto en Wikimedia Commons. */
+  sourceUrl: string;
+}
+
+/** Foto que ilustra un dato curioso. */
+export interface FactImage {
+  /** Ruta pública, p. ej. `/facts/brasil-2014-brazuca-0.webp`. */
+  src: string;
+  width: number;
+  height: number;
+  /** Qué se ve en la foto. */
+  alt: string;
+  credit: ImageCredit;
+}
+
+/** Título corto y foto de un dato curioso; el texto del dato vive en `Ball.facts`. */
+export interface FactMedia {
+  title: string;
+  image: FactImage;
+}
+
+/** Dato curioso completo, listo para mostrar. */
+export interface BallFact extends FactMedia {
+  text: string;
+}
+
 export interface EraInfo {
   id: BallEra;
   label: string;
