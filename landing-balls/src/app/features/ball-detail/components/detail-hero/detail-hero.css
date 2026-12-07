@@ -18,6 +18,13 @@
 @media (min-width: 960px) {
   .grid {
     grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+
+  /* En escritorio la caja 3D acompaña el scroll mientras se elige la presentación y se pide */
+  .visual {
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + 1.5rem);
   }
 }
 

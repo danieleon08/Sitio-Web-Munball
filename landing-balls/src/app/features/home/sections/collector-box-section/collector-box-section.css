@@ -12,8 +12,9 @@
 
 .option {
   display: grid;
+  /* El texto ocupa el resto de la tarjeta: así los precios quedan alineados entre las dos */
+  grid-template-rows: auto 1fr;
   gap: 1.5rem;
-  align-content: start;
   padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
@@ -97,7 +98,8 @@
 }
 
 .option__copy {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
 }
 
@@ -134,7 +136,8 @@
 }
 
 .option__price {
-  margin-block-start: 0.25rem;
+  margin-block-start: auto;
+  padding-block-start: 0.25rem;
   font-family: var(--font-display);
   font-size: var(--step-3);
   font-weight: 900;
