@@ -2,6 +2,12 @@ import * as THREE from 'three';
 import { HorizontalBlurShader } from 'three/examples/jsm/shaders/HorizontalBlurShader.js';
 import { VerticalBlurShader } from 'three/examples/jsm/shaders/VerticalBlurShader.js';
 
+/**
+ * Capa para piezas que se ven pero no proyectan sombra de contacto (p. ej., el césped dentro de
+ * la caja). La cámara del visor la incluye; la cámara de sombra solo ve la capa 0.
+ */
+export const SHADOWLESS_LAYER = 1;
+
 export interface ContactShadowsOptions {
   opacity: number;
   /** Ancho y fondo del plano de sombra. */
@@ -81,9 +87,38 @@ export class ContactShadows extends THREE.Group {
     this.shadow.scale.set(1, -1, 1);
     this.shadow.rotation.set(-Math.PI / 2, 0, 0);
 
-    this.camera = new THREE.OrthographicCamera(-scale / 2, scale / 2, scale / 2, -scale / 2, 0, far);
+    this.camera = new THREE.OrthographicCamera(
+      -scale / 2,
+      scale / 2,
+      scale / 2,
+      -scale / 2,
+      0,
+      far,
+    );
 
     this.add(this.shadow, this.camera, this.blurPlane);
+  }
+
+  /**
+   * Compila en paralelo los shaders de la sombra (profundidad, desenfoque y plano), para que el
+   * primer cuadro no se detenga a compilarlos. Las mallas temporales solo sirven de soporte.
+   */
+  async compileAsync(renderer: THREE.WebGLRenderer, scene: THREE.Scene): Promise<void> {
+    const instanced = new THREE.InstancedMesh(this.plane, this.depthMaterial, 1);
+    const offscreen = new THREE.Group().add(
+      new THREE.Mesh(this.plane, this.depthMaterial),
+      instanced,
+      new THREE.Mesh(this.plane, this.horizontalBlur),
+      new THREE.Mesh(this.plane, this.verticalBlur),
+    );
+    // Profundidad y desenfoque se dibujan en el destino de la sombra; el plano, en el lienzo.
+    const previousTarget = renderer.getRenderTarget();
+    renderer.setRenderTarget(this.target);
+    const offscreenReady = renderer.compileAsync(offscreen, this.camera, scene);
+    renderer.setRenderTarget(previousTarget);
+    const shadowReady = renderer.compileAsync(this.shadow, this.camera, scene);
+    await Promise.all([offscreenReady, shadowReady]);
+    instanced.dispose();
   }
 
   /** Vuelve a calcular la sombra. Llamar antes de renderizar el cuadro. */

@@ -16,7 +16,7 @@ import {
 } from '@angular/core';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { ContactShadows } from './contact-shadows';
+import { ContactShadows, SHADOWLESS_LAYER } from './contact-shadows';
 
 /**
  * Visor 3D interactivo: port a Angular + three.js del `<ModelViewer />` de React Bits
@@ -74,9 +74,16 @@ const FOV = 30;
 const INTRO_SECONDS = 1.3;
 const DRAG_SPEED = 0.0065;
 const PITCH_LIMIT = (65 * Math.PI) / 180;
+/** Resolución máxima del lienzo (píxeles físicos por píxel CSS). */
+const MAX_PIXEL_RATIO = 2;
+/** Si el promedio de cuadros pasa de esto (≈ 25 fps), se baja la resolución para recuperar fluidez. */
+const SLOW_FRAME_MS = 40;
+/** Cuadros que se promedian antes de decidir. */
+const FRAME_SAMPLES = 90;
 
 /** Los mismos HDRI que usan los presets de drei. `studio` se genera localmente (sin red). */
-const HDRI_BASE = 'https://raw.githack.com/pmndrs/drei-assets/456060a26bbeb8fdf79326f224b6d99b8bcce736/hdri/';
+const HDRI_BASE =
+  'https://raw.githack.com/pmndrs/drei-assets/456060a26bbeb8fdf79326f224b6d99b8bcce736/hdri/';
 const HDRI_FILES: Record<Exclude<ModelViewerEnvironment, 'studio' | 'none'>, string> = {
   apartment: 'lebombo_1k.hdr',
   city: 'potsdamer_platz_1k.hdr',
@@ -105,7 +112,11 @@ export function disposeObject(object: THREE.Object3D): void {
   object.traverse((child) => {
     const mesh = child as THREE.Mesh;
     mesh.geometry?.dispose();
-    const materials = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+    const materials = Array.isArray(mesh.material)
+      ? mesh.material
+      : mesh.material
+        ? [mesh.material]
+        : [];
     for (const material of materials) {
       for (const value of Object.values(material)) {
         if (value instanceof THREE.Texture) value.dispose();
@@ -131,7 +142,9 @@ async function loadFromUrl(url: string): Promise<THREE.Object3D> {
     import('three/examples/jsm/loaders/DRACOLoader.js'),
     import('three/examples/jsm/libs/meshopt_decoder.module.js'),
   ]);
-  const draco = new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.5/');
+  const draco = new DRACOLoader().setDecoderPath(
+    'https://www.gstatic.com/draco/versioned/decoders/1.5.5/',
+  );
   const loader = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
   try {
     const gltf = await loader.loadAsync(url);
@@ -215,6 +228,11 @@ export class ModelViewer {
   private size = { width: 1, height: 1 };
   private frame = 0;
   private lastTime = 0;
+  private pixelRatio = 1;
+  /** Medición de fluidez: suma y cantidad de intervalos entre cuadros, y cuadros de calentamiento. */
+  private frameTotal = 0;
+  private frameCount = 0;
+  private warmup = 0;
   private visible = true;
   private destroyed = false;
   private loadToken = 0;
@@ -224,7 +242,8 @@ export class ModelViewer {
   private environmentToken = 0;
   private readonly cleanup: (() => void)[] = [];
   private readonly reducedMotion =
-    typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    typeof window !== 'undefined' &&
+    !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   constructor() {
     this.place.add(this.floatGroup);
@@ -235,14 +254,23 @@ export class ModelViewer {
     const light = new THREE.DirectionalLight(0xffffff, 0.6);
     light.position.set(3, 5, 4);
     this.scene.add(light);
+    // La cámara del visor ve también las piezas sin sombra de contacto (ver ContactShadows).
+    this.camera.layers.enable(SHADOWLESS_LAYER);
 
     afterNextRender(() => this.init());
     inject(DestroyRef).onDestroy(() => this.destroy());
   }
 
-  /** Devuelve el cuadro actual como data URL (igual que `ref.capture()` del original). */
+  /**
+   * Devuelve el cuadro actual como data URL (igual que `ref.capture()` del original).
+   * Pinta justo antes de leer: así el lienzo no necesita `preserveDrawingBuffer`, que es más lento.
+   */
   capture(type = 'image/png'): string | null {
-    return this.renderer?.domElement.toDataURL(type) ?? null;
+    const renderer = this.renderer;
+    if (!renderer) return null;
+    this.shadows?.update(renderer, this.scene);
+    renderer.render(this.scene, this.camera);
+    return renderer.domElement.toDataURL(type);
   }
 
   private init(): void {
@@ -252,7 +280,6 @@ export class ModelViewer {
         canvas,
         antialias: true,
         alpha: true,
-        preserveDrawingBuffer: true,
       });
     } catch {
       // Sin WebGL: el componente que lo use mantiene su imagen de respaldo.
@@ -260,7 +287,8 @@ export class ModelViewer {
     }
     const renderer = this.renderer;
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+    renderer.setPixelRatio(this.pixelRatio);
     this.pmrem = new THREE.PMREMGenerator(renderer);
 
     this.observe();
@@ -321,27 +349,39 @@ export class ModelViewer {
     const renderer = this.renderer;
     if (!renderer || (!loader && !url)) return;
     const token = ++this.loadToken;
-    let object: THREE.Object3D;
+    const current = () => token === this.loadToken && !this.destroyed;
+    let object: THREE.Object3D | null = null;
+    let shadows: ContactShadows | null = null;
+    const discard = () => {
+      if (object) disposeObject(object);
+      shadows?.dispose();
+    };
     try {
       object = loader ? await loader(renderer) : await loadFromUrl(url);
+      if (!current()) return discard();
+      // Compila los shaders (modelo y sombra) en paralelo antes de mostrarlo: así el primer
+      // cuadro no congela la página.
+      const bounds = measure(object);
+      shadows = this.shadow() ? this.createShadows(bounds) : null;
+      await Promise.all([
+        renderer.compileAsync(object, this.camera, this.scene),
+        shadows?.compileAsync(renderer, this.scene),
+      ]);
+      if (!current()) return discard();
+      this.mount(object, bounds, shadows);
     } catch (error) {
+      discard();
       console.error('[ModelViewer] No se pudo cargar el modelo', error);
-      return;
     }
-    if (token !== this.loadToken || this.destroyed) {
-      disposeObject(object);
-      return;
-    }
-    this.mount(object);
   }
 
-  private mount(object: THREE.Object3D): void {
+  private mount(object: THREE.Object3D, bounds: Bounds, shadows: ContactShadows | null): void {
     if (this.object) {
       this.fitGroup.remove(this.object);
       disposeObject(this.object);
     }
     this.object = object;
-    this.bounds = measure(object);
+    this.bounds = bounds;
     const { scale, center } = this.bounds;
     this.fitGroup.scale.setScalar(scale);
     this.fitGroup.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
@@ -369,7 +409,9 @@ export class ModelViewer {
     }
     this.motion.intro = this.intro() === 'none' ? 1 : 0;
 
-    this.rebuildShadows();
+    if (shadows) this.placeShadows(shadows);
+    else this.rebuildShadows();
+    this.warmup = 60;
     this.ready.set(true);
     this.modelLoaded.emit();
     this.invalidate();
@@ -383,7 +425,11 @@ export class ModelViewer {
       this.invalidate();
       return;
     }
-    this.shadows = new ContactShadows({
+    this.placeShadows(this.createShadows(bounds));
+  }
+
+  private createShadows(bounds: Bounds): ContactShadows {
+    const shadows = new ContactShadows({
       opacity: this.shadowOpacity(),
       scale: bounds.radius * 4,
       blur: 2.6,
@@ -391,12 +437,21 @@ export class ModelViewer {
       resolution: 512,
       color: '#000000',
     });
-    this.shadows.position.set(0, -bounds.floor - 0.08, 0);
-    this.place.add(this.shadows);
+    shadows.position.set(0, -bounds.floor - 0.08, 0);
+    return shadows;
+  }
+
+  private placeShadows(shadows: ContactShadows): void {
+    this.shadows?.dispose();
+    this.shadows = shadows;
+    this.place.add(shadows);
     this.invalidate();
   }
 
-  private async applyEnvironment(environment: ModelViewerEnvironment, intensity: number): Promise<void> {
+  private async applyEnvironment(
+    environment: ModelViewerEnvironment,
+    intensity: number,
+  ): Promise<void> {
     const token = ++this.environmentToken;
     this.scene.environmentIntensity = intensity;
     if (environment === 'none') {
@@ -439,6 +494,7 @@ export class ModelViewer {
     if (!renderer) return;
     const delta = this.lastTime ? (time - this.lastTime) / 1000 : 0;
     this.lastTime = time;
+    this.adaptResolution(delta * 1000);
     this.update(delta);
     this.shadows?.update(renderer, this.scene);
     renderer.render(this.scene, this.camera);
@@ -464,7 +520,8 @@ export class ModelViewer {
     if (m.reset) {
       m.yaw += (m.reset.yaw - m.yaw) * (1 - Math.exp(-dt * 7));
       m.pitch += (m.reset.pitch - m.pitch) * (1 - Math.exp(-dt * 7));
-      if (Math.abs(m.reset.yaw - m.yaw) < 0.001 && Math.abs(m.reset.pitch - m.pitch) < 0.001) m.reset = null;
+      if (Math.abs(m.reset.yaw - m.yaw) < 0.001 && Math.abs(m.reset.pitch - m.pitch) < 0.001)
+        m.reset = null;
     } else if (!m.dragging) {
       const decay = Math.exp(-dt * 4.5);
       m.yaw += m.yawVelocity * dt;
@@ -474,8 +531,10 @@ export class ModelViewer {
       if (turntable) m.pitch += (toRadians(tilt) - m.pitch) * (1 - Math.exp(-dt * 4));
     }
 
-    const spinning = autoRotate && !reduce && !m.dragging && m.idle > Math.max(0, this.autoRotateDelay());
-    m.spinSpeed += ((spinning ? this.autoRotateSpeed() : 0) - m.spinSpeed) * (1 - Math.exp(-dt * 2));
+    const spinning =
+      autoRotate && !reduce && !m.dragging && m.idle > Math.max(0, this.autoRotateDelay());
+    m.spinSpeed +=
+      ((spinning ? this.autoRotateSpeed() : 0) - m.spinSpeed) * (1 - Math.exp(-dt * 2));
     m.yaw += m.spinSpeed * dt;
 
     m.zoom += (m.zoomGoal - m.zoom) * (1 - Math.exp(-dt * 8));
@@ -485,7 +544,8 @@ export class ModelViewer {
     const camera = this.camera;
     const aspect = this.size.width / Math.max(this.size.height, 1);
     const halfView = Math.tan(toRadians(FOV) / 2);
-    const fitDistance = bounds.radius / (Math.max(this.fit(), 0.05) * halfView * Math.min(1, aspect));
+    const fitDistance =
+      bounds.radius / (Math.max(this.fit(), 0.05) * halfView * Math.min(1, aspect));
     const distance = fitDistance / m.zoom;
     camera.aspect = aspect;
     camera.position.set(0, 0, distance);
@@ -500,7 +560,8 @@ export class ModelViewer {
     const intro = this.intro();
     const rise = intro === 'rise' ? (1 - eased) * -0.45 : 0;
     const grow = intro === 'rise' ? 0.9 + 0.1 * eased : 1;
-    const twist = intro === 'spin' ? (1 - eased) * -Math.PI * 1.2 : intro === 'rise' ? (1 - eased) * -0.5 : 0;
+    const twist =
+      intro === 'spin' ? (1 - eased) * -Math.PI * 1.2 : intro === 'rise' ? (1 - eased) * -0.5 : 0;
     const bob = reduce ? 0 : Math.sin(m.clock * 1.3) * float * 0.06;
     this.floatGroup.position.y = rise + bob;
     this.floatGroup.scale.setScalar(grow);
@@ -519,6 +580,31 @@ export class ModelViewer {
       (autoRotate && !reduce) ||
       (float > 0 && !reduce);
     if (settling && this.visible) this.invalidate();
+  }
+
+  /**
+   * Resolución adaptativa: si el equipo no alcanza ≈ 25 fps de forma sostenida, baja la
+   * resolución del lienzo por pasos (hasta 1×). Nunca la sube de nuevo, para no oscilar.
+   */
+  private adaptResolution(deltaMs: number): void {
+    const renderer = this.renderer;
+    // Solo cuadros seguidos: una pausa (fuera de pantalla, pestaña oculta) no cuenta.
+    if (!renderer || deltaMs <= 0 || deltaMs > 250 || this.pixelRatio <= 1) return;
+    if (this.warmup > 0) {
+      this.warmup--;
+      return;
+    }
+    this.frameTotal += deltaMs;
+    this.frameCount++;
+    if (this.frameCount < FRAME_SAMPLES) return;
+    const average = this.frameTotal / this.frameCount;
+    this.frameTotal = 0;
+    this.frameCount = 0;
+    if (average > SLOW_FRAME_MS) {
+      this.pixelRatio = Math.max(1, this.pixelRatio - 0.25);
+      renderer.setPixelRatio(this.pixelRatio);
+      this.warmup = 30;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -604,7 +690,10 @@ export class ModelViewer {
         if (pointers.size === 2 && this.zoom() && pinchStart > 0) {
           const [a, b] = [...pointers.values()];
           const distance = Math.hypot(a.x - b.x, a.y - b.y);
-          m.zoomGoal = THREE.MathUtils.clamp((zoomStart * distance) / pinchStart, ...this.zoomRange());
+          m.zoomGoal = THREE.MathUtils.clamp(
+            (zoomStart * distance) / pinchStart,
+            ...this.zoomRange(),
+          );
         } else if (m.dragging) {
           m.yaw += dx * DRAG_SPEED;
           m.yawVelocity = m.yawVelocity * 0.4 + ((dx * DRAG_SPEED) / elapsed) * 0.6;
@@ -647,7 +736,10 @@ export class ModelViewer {
       const m = motion();
       if (!m || !this.zoom() || !(event.ctrlKey || event.metaKey)) return;
       event.preventDefault();
-      m.zoomGoal = THREE.MathUtils.clamp(m.zoomGoal * Math.exp(-event.deltaY * 0.01), ...this.zoomRange());
+      m.zoomGoal = THREE.MathUtils.clamp(
+        m.zoomGoal * Math.exp(-event.deltaY * 0.01),
+        ...this.zoomRange(),
+      );
       m.idle = 0;
       this.invalidate();
     };

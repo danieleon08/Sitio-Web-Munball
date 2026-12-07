@@ -240,7 +240,7 @@ export interface BallMesh {
 }
 
 export interface BallMeshOptions {
-  /** Ancho de la textura de color (por defecto 4096 en pantallas grandes, 2048 en el resto). */
+  /** Ancho de la textura de color (por defecto 4096 en lienzos de ≥ 900 px reales, 2048 en el resto). */
   colorWidth?: number;
   /** Ancho de las texturas de relieve y rugosidad (por defecto 2048). */
   detailWidth?: number;
@@ -248,13 +248,92 @@ export interface BallMeshOptions {
   segments?: readonly [number, number];
 }
 
+/**
+ * Crea el balón horneando sus texturas en la GPU de una sola vez (bloquea el hilo principal).
+ * Úsalo en herramientas internas (`/render/balon/:slug`); en el sitio, `createBallMeshAsync`.
+ */
 export function createBallMesh(
   design: BallDesign,
   renderer: THREE.WebGLRenderer,
   options: BallMeshOptions = {},
 ): BallMesh {
+  const bake = prepareBall(design, renderer, options);
+  for (const step of bake.steps) step();
+  return bake.finish();
+}
+
+/**
+ * Igual que `createBallMesh`, pero sin congelar la página: compila el shader de horneado en
+ * paralelo (KHR_parallel_shader_compile) y hornea por franjas, esperando a que la GPU termine cada una
+ * para que el navegador siga pintando y respondiendo al scroll.
+ */
+export async function createBallMeshAsync(
+  design: BallDesign,
+  renderer: THREE.WebGLRenderer,
+  options: BallMeshOptions = {},
+): Promise<BallMesh> {
+  const bake = prepareBall(design, renderer, options);
+  // El programa se compila con el destino de horneado activo, para que coincida con el que se usa al dibujar.
+  const previousTarget = renderer.getRenderTarget();
+  renderer.setRenderTarget(bake.target);
+  const compiled = renderer.compileAsync(bake.quad, bake.camera);
+  renderer.setRenderTarget(previousTarget);
+  await compiled;
+  const gl = renderer.getContext();
+  for (const step of bake.steps) {
+    step();
+    await gpuDone(gl);
+  }
+  return bake.finish();
+}
+
+/** Espera sin bloquear (setTimeout también corre con la pestaña en segundo plano). */
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Espera a que la GPU termine lo pedido hasta ahora, sin bloquear el hilo principal.
+ * Así el horneado no se acumula en la cola de la GPU y no retrasa los cuadros de la página.
+ */
+async function gpuDone(gl: WebGLRenderingContext | WebGL2RenderingContext): Promise<void> {
+  if (!('fenceSync' in gl)) return wait(0);
+  const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  if (!sync) return wait(0);
+  gl.flush();
+  try {
+    // Con un tope, por si el contexto se pierde a mitad de camino.
+    for (let i = 0; i < 500 && !gl.isContextLost(); i++) {
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.SIGNALED) return;
+      await wait(4);
+    }
+  } finally {
+    gl.deleteSync(sync);
+  }
+}
+
+interface BallBake {
+  quad: THREE.Mesh;
+  camera: THREE.OrthographicCamera;
+  /** Primer destino de horneado (para precompilar el programa). */
+  target: THREE.WebGLRenderTarget;
+  /** Cada paso dibuja una franja de una textura y deja el destino como estaba. */
+  steps: (() => void)[];
+  /** Libera lo usado para hornear y arma la malla final. */
+  finish: () => BallMesh;
+}
+
+/** Máximo de píxeles por franja de horneado: dibujos cortos para no acaparar la GPU. */
+const BAKE_TILE_PIXELS = 256 * 1024;
+
+function prepareBall(
+  design: BallDesign,
+  renderer: THREE.WebGLRenderer,
+  options: BallMeshOptions,
+): BallBake {
   const maxTexture = renderer.capabilities.maxTextureSize;
-  const large = typeof window !== 'undefined' && window.innerWidth >= 900;
+  // Textura de color de 4096 solo si el lienzo es grande en píxeles reales (pantallas densas o
+  // visores amplios): en el resto, 2048 ya da más de un texel por píxel incluso con el zoom máximo.
+  const canvas = renderer.domElement;
+  const large = canvas.clientWidth * renderer.getPixelRatio() >= 900;
   const colorWidth = Math.min(options.colorWidth ?? (large ? 4096 : 2048), maxTexture);
   const detailWidth = Math.min(options.detailWidth ?? 2048, maxTexture);
 
@@ -441,57 +520,64 @@ export function createBallMesh(
   const auxTarget = makeTarget(detailWidth, false);
   const normalTarget = makeTarget(detailWidth, false);
 
-  const previousTarget = renderer.getRenderTarget();
-  const run = (target: THREE.WebGLRenderTarget, pass: number, texWidth: number) => {
-    bake.uniforms['uPass'].value = pass;
-    bake.uniforms['uTexWidth'].value = texWidth;
-    // En franjas, para no bloquear la GPU con un único dibujo muy largo.
-    const tiles = 4;
+  // En franjas, para no bloquear la GPU con un único dibujo muy largo (al menos 4 por textura).
+  const steps: (() => void)[] = [];
+  const addPass = (target: THREE.WebGLRenderTarget, pass: number, texWidth: number) => {
+    const tiles = Math.max(4, Math.ceil((target.width * target.height) / BAKE_TILE_PIXELS));
     const tileHeight = target.height / tiles;
-    target.scissorTest = true;
     for (let i = 0; i < tiles; i++) {
-      target.viewport.set(0, i * tileHeight, target.width, tileHeight);
-      target.scissor.copy(target.viewport);
-      bake.uniforms['uTile'].value.set(0, i / tiles, 1, 1 / tiles);
-      renderer.setRenderTarget(target);
-      renderer.render(quad, camera);
+      steps.push(() => {
+        const previousTarget = renderer.getRenderTarget();
+        bake.uniforms['uPass'].value = pass;
+        bake.uniforms['uTexWidth'].value = texWidth;
+        bake.uniforms['uTile'].value.set(0, i / tiles, 1, 1 / tiles);
+        target.viewport.set(0, i * tileHeight, target.width, tileHeight);
+        target.scissor.copy(target.viewport);
+        target.scissorTest = true;
+        renderer.setRenderTarget(target);
+        renderer.render(quad, camera);
+        target.scissorTest = false;
+        renderer.setRenderTarget(previousTarget);
+      });
     }
-    target.scissorTest = false;
   };
-  run(colorTarget, 0, colorWidth);
-  run(auxTarget, 1, detailWidth);
-  run(normalTarget, 2, detailWidth);
-  renderer.setRenderTarget(previousTarget);
+  addPass(colorTarget, 0, colorWidth);
+  addPass(auxTarget, 1, detailWidth);
+  addPass(normalTarget, 2, detailWidth);
 
-  quad.geometry.dispose();
-  bake.dispose();
-  atlasTexture.dispose();
-  motifTexture?.dispose();
+  const finishMesh = (): BallMesh => {
+    quad.geometry.dispose();
+    bake.dispose();
+    atlasTexture.dispose();
+    motifTexture?.dispose();
 
-  // --- Malla final ---
-  const [widthSegments, heightSegments] = options.segments ?? [256, 160];
-  const geometry = new THREE.SphereGeometry(BALL_RADIUS, widthSegments, heightSegments);
-  const material = new THREE.MeshPhysicalMaterial({
-    map: colorTarget.texture,
-    normalMap: normalTarget.texture,
-    roughnessMap: auxTarget.texture,
-    roughness: 1,
-    metalness: 0,
-    displacementMap: auxTarget.texture,
-    displacementScale: finish.pillow * BALL_RADIUS,
-    displacementBias: -finish.pillow * BALL_RADIUS * 0.6,
-    clearcoat: finish.clearcoat,
-    clearcoatRoughness: 0.3,
-  });
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = 'ball';
+    // --- Malla final ---
+    const [widthSegments, heightSegments] = options.segments ?? [256, 160];
+    const geometry = new THREE.SphereGeometry(BALL_RADIUS, widthSegments, heightSegments);
+    const material = new THREE.MeshPhysicalMaterial({
+      map: colorTarget.texture,
+      normalMap: normalTarget.texture,
+      roughnessMap: auxTarget.texture,
+      roughness: 1,
+      metalness: 0,
+      displacementMap: auxTarget.texture,
+      displacementScale: finish.pillow * BALL_RADIUS,
+      displacementBias: -finish.pillow * BALL_RADIUS * 0.6,
+      clearcoat: finish.clearcoat,
+      clearcoatRoughness: 0.3,
+    });
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = 'ball';
 
-  return {
-    mesh,
-    dispose: () => {
-      colorTarget.dispose();
-      auxTarget.dispose();
-      normalTarget.dispose();
-    },
+    return {
+      mesh,
+      dispose: () => {
+        colorTarget.dispose();
+        auxTarget.dispose();
+        normalTarget.dispose();
+      },
+    };
   };
+
+  return { quad, camera, target: colorTarget, steps, finish: finishMesh };
 }

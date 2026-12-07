@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Ball } from '../../../core/models/ball.model';
-import { BALL_RADIUS, createBallMesh } from './ball-model';
+import { BALL_RADIUS, createBallMeshAsync } from './ball-model';
 import { BallDesign, GIFT_BALL_DESIGN, GIFT_BALL_SLUG, designFor } from './ball-designs';
 import { loadBallTextures } from './ball-textures';
 import { drawFlag, parseFinal } from './label-card';
@@ -97,7 +97,7 @@ async function ballMesh(
       }),
     );
   } catch {
-    const baked = createBallMesh(design, renderer, {
+    const baked = await createBallMeshAsync(design, renderer, {
       colorWidth: 512,
       detailWidth: 256,
       segments: [72, 48],

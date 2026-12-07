@@ -4,9 +4,11 @@ import { PresentationId } from '../../../core/config/presentations';
 import { Ball } from '../../../core/models/ball.model';
 import { absoluteUrl } from '../../../core/seo/seo';
 import { ownerPath } from '../../../core/services/ball-catalog';
-import { BALL_RADIUS, createBallMesh } from './ball-model';
+import { SHADOWLESS_LAYER } from '../model-viewer/contact-shadows';
+import { BALL_RADIUS } from './ball-model';
 import { designFor } from './ball-designs';
 import { LABEL_HEIGHT, LABEL_WIDTH, drawLabel } from './label-card';
+import { progressiveBall } from './progressive-ball';
 import { STICKER_ASPECT, drawSmartSticker } from './stickers';
 
 /**
@@ -25,7 +27,7 @@ export async function buildPresentation(
   renderer: THREE.WebGLRenderer,
 ): Promise<THREE.Object3D> {
   const design = designFor(ball);
-  const { mesh, dispose } = createBallMesh(design, renderer);
+  const { mesh, dispose } = await progressiveBall(ball.slug, design, renderer);
   const group = new THREE.Group();
   group.name = `${ball.slug}-${variant}`;
   group.userData['dispose'] = dispose;
@@ -314,6 +316,8 @@ function grass(size: number, y: number): THREE.InstancedMesh {
   if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   mesh.computeBoundingBox();
   mesh.computeBoundingSphere();
+  // El césped queda dentro de la caja: su sombra no se ve, así que no se dibuja en el pase de sombra.
+  mesh.layers.set(SHADOWLESS_LAYER);
   return mesh;
 }
 
