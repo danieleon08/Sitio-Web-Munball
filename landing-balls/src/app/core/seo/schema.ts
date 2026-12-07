@@ -6,7 +6,7 @@ import {
   collectionPrice,
 } from '../config/presentations';
 import { BALLS } from '../data/balls.data';
-import { SITE } from '../config/site.config';
+import { SITE, STORE_MAPS_URL } from '../config/site.config';
 import { Ball } from '../models/ball.model';
 import { ballPath } from '../services/ball-catalog';
 import { formatCop } from '../utils/format';
@@ -43,6 +43,7 @@ export function storeSchema(): JsonLd {
       addressRegion: store.region,
       addressCountry: store.country,
     },
+    hasMap: STORE_MAPS_URL,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: store.openingHours.days,
@@ -115,7 +116,8 @@ export function productSchema(ball: Ball): JsonLd {
     '@id': `${url}#product`,
     name: `Réplica mini del balón ${ball.name} (${host} ${year})`,
     description: `${ball.tagline} ${ball.story[0]}`,
-    image: absoluteUrl(`/og/${ball.slug}.jpg`),
+    // Imagen para compartir (1200 × 630) y foto cuadrada del balón (768 × 768).
+    image: [absoluteUrl(`/og/${ball.slug}.jpg`), absoluteUrl(`/balls/${ball.slug}.webp`)],
     sku: `MB-${year}`,
     brand: { '@type': 'Brand', name: SITE.name },
     category: 'Coleccionables de fútbol',

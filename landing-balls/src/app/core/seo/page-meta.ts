@@ -21,7 +21,7 @@ function fit(options: string[], max: number): string {
 }
 
 export const HOME_META = {
-  title: `Réplicas de balones de los Mundiales${BRAND}`,
+  title: `Réplicas de balones de los Mundiales en Colombia${BRAND}`,
   description: `Réplicas mini de los 23 balones de los Mundiales desde ${FROM}: caja plástica con ficha impresa o acrílica con chip NFC. Envíos a toda Colombia.`,
 };
 
@@ -34,6 +34,7 @@ export function ballTitle(ball: Ball): string {
   const { year } = ball.worldCup;
   return fit(
     [
+      `Réplica balón ${ball.name} Mundial ${year}${BRAND}`,
       `Réplica balón ${ball.name} ${year}${BRAND}`,
       `Balón ${ball.name} ${year}${BRAND}`,
       `${ball.name} ${year}${BRAND}`,

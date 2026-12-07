@@ -13,7 +13,7 @@ export const SITE = {
     'Réplicas exactas en miniatura de los balones de todos los Mundiales, en caja de colección con su historia. Envíos a toda Colombia.',
   locale: 'es_CO',
   /** Fecha de la última edición del catálogo o los textos (lastmod del sitemap). */
-  contentUpdated: '2026-11-21',
+  contentUpdated: '2026-12-06',
 
   contact: {
     /** Número de WhatsApp con indicativo y sin signos: 57 + número. */

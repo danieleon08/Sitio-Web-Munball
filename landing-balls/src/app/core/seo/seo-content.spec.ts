@@ -42,9 +42,14 @@ describe('Metadatos SEO', () => {
   });
 
   it('el Product tiene imagen y una oferta en COP por presentación, con política de cambios', () => {
-    const schema = productSchema(BALLS[0]) as { image: string; offers: Record<string, unknown>[] };
-    expect(schema.image).toMatch(/\/og\/.+\.jpg$/);
+    const schema = productSchema(BALLS[0]) as {
+      image: string[];
+      offers: Record<string, unknown>[];
+    };
+    expect(schema.image[0]).toMatch(/\/og\/.+\.jpg$/);
+    expect(schema.image[1]).toMatch(/\/balls\/.+\.webp$/);
     expect(schema.offers.map((offer) => offer['price'])).toEqual(PRESENTATIONS.map((p) => p.price));
+    expect(schema.offers.map((offer) => offer['price'])).toEqual([39_500, 55_000]);
     for (const offer of schema.offers) {
       expect(offer['priceCurrency']).toBe('COP');
       expect(offer['hasMerchantReturnPolicy']).toBeTruthy();
@@ -64,8 +69,8 @@ describe('Metadatos SEO', () => {
   });
 
   it('las descriptions muestran el precio "desde"', () => {
-    expect(HOME_META.description).toContain('35.000');
-    expect(ballDescription(BALLS[0])).toContain('35.000');
+    expect(HOME_META.description).toContain('39.500');
+    expect(ballDescription(BALLS[0])).toContain('39.500');
   });
 });
 
@@ -77,6 +82,7 @@ describe('Archivos para buscadores e IA', () => {
     expect(xml).toContain('/regalos-para-hinchas</loc>');
     for (const ball of BALLS) expect(xml).toContain(`/detail/mundial-${ball.worldCup.year}</loc>`);
     expect(xml).not.toContain('/info</loc>');
+    expect(xml.match(/<image:loc>/g)?.length).toBe(BALLS.length);
     expect(xml).not.toContain('/og/');
   });
 

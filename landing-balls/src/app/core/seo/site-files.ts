@@ -14,14 +14,23 @@ import { absoluteUrl } from './seo';
 export interface PublicPage {
   path: string;
   priority: string;
+  /** Imágenes del producto (rutas relativas) para el sitemap de imágenes de Google. */
+  images?: string[];
 }
+
+/** Foto del balón generada con `npm run balls` (la misma ruta que usa `app-ball-art`). */
+const ballPhoto = (slug: string) => `/balls/${slug}.webp`;
 
 /** Páginas públicas indexables. */
 export function publicPages(): PublicPage[] {
   return [
     { path: '/', priority: '1.0' },
     { path: '/regalos-para-hinchas', priority: '0.8' },
-    ...BALLS.map((ball) => ({ path: ballPath(ball), priority: '0.7' })),
+    ...BALLS.map((ball) => ({
+      path: ballPath(ball),
+      priority: '0.7',
+      images: [ballPhoto(ball.slug)],
+    })),
   ];
 }
 
@@ -31,12 +40,17 @@ function escapeXml(text: string): string {
 
 export function buildSitemap(): string {
   const urls = publicPages()
-    .map(
-      (page) =>
-        `  <url>\n    <loc>${escapeXml(absoluteUrl(page.path))}</loc>\n    <lastmod>${SITE.contentUpdated}</lastmod>\n    <priority>${page.priority}</priority>\n  </url>`,
-    )
+    .map((page) => {
+      const images = (page.images ?? [])
+        .map(
+          (image) =>
+            `\n    <image:image>\n      <image:loc>${escapeXml(absoluteUrl(image))}</image:loc>\n    </image:image>`,
+        )
+        .join('');
+      return `  <url>\n    <loc>${escapeXml(absoluteUrl(page.path))}</loc>\n    <lastmod>${SITE.contentUpdated}</lastmod>\n    <priority>${page.priority}</priority>${images}\n  </url>`;
+    })
     .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`;
 }
 
 /** llms.txt: resumen en Markdown para asistentes de IA (https://llmstxt.org). */
