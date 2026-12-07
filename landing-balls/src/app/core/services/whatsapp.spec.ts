@@ -34,7 +34,7 @@ describe('WhatsApp', () => {
 
   it('sin presentación, menciona las dos opciones', () => {
     const text = messageOf(whatsapp.forBall(catalog.all[0]));
-    expect(text).toMatch(/35\.000/);
+    expect(text).toMatch(/39\.500/);
     expect(text).toMatch(/55\.000/);
   });
 

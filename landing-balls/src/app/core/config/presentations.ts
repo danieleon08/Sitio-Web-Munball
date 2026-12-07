@@ -52,7 +52,7 @@ export const PRESENTATIONS: readonly Presentation[] = [
       label: 'Ficha técnica básica impresa',
       detail: 'Impresa en la caja: sede, año, campeón y resultado de la final de ese Mundial.',
     },
-    price: 35_000,
+    price: 39_500,
   },
   {
     id: 'acrilico',

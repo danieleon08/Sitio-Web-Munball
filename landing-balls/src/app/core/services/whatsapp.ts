@@ -12,7 +12,7 @@ export interface OrderRequest {
   message?: string;
 }
 
-/** "Caja plástica ($ 35.000) o Caja de acrílico ($ 55.000)" */
+/** "Caja plástica ($ 39.500) o Caja de acrílico ($ 55.000)" */
 function optionsText(): string {
   return PRESENTATIONS.map(
     (item) => `${item.shortName.toLowerCase()} (${formatCop(item.price)})`,

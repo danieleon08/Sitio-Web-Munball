@@ -21,7 +21,7 @@
 ## Fase 2 — Cobertura de tests de la línea base
 
 - [ ] **T3 · Tests de precios y de la colección** · RF-2
-  `collectionPrice` = 805.000 (plástico) y 1.265.000 (acrílico); `LOWEST_PRICE` = 35.000; formato COP sin decimales.
+  `collectionPrice` = 805.000 (caja de colección de madera) y 1.150.000 (acrílico); `LOWEST_PRICE` = 39.500; formato COP sin decimales.
   Hecho cuando: los tests pasan sin cambiar código de producción.
 
 - [ ] **T4 · Tests del buscador del catálogo** · RF-1

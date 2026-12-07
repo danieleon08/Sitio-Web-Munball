@@ -37,8 +37,8 @@ El catálogo muestra los 23 balones ordenados del primer al último Mundial.
 - Si ningún balón coincide, entonces el sistema deberá decir que ninguno coincide con lo escrito, sugerir ejemplos de búsqueda y ofrecer "Ver toda la colección", que limpia los filtros.
 
 ### RF-2 — Precios y presentaciones
-- El sistema deberá ofrecer cada balón en dos presentaciones con el mismo precio para todos los balones: **caja de plástico transparente a $35.000** y **caja de acrílico con soporte a $55.000** (COP).
-- El sistema deberá mostrar el precio de la colección completa como la **suma sin descuento** de los 23 balones: **$805.000** en caja plástica y **$1.265.000** en acrílico.
+- El sistema deberá ofrecer cada balón en dos presentaciones con el mismo precio para todos los balones: **caja de plástico transparente a $39.500** y **caja de acrílico con soporte a $55.000** (COP).
+- El sistema deberá mostrar el precio de la colección completa con los valores fijos confirmados por el negocio: **$805.000** en caja de colección de madera y **$1.150.000** en cajas de acrílico (se editan en `COLLECTIONS`, no se calculan como suma).
 - El sistema deberá mostrar todos los precios en pesos colombianos con separador de miles y sin decimales.
 - Si en algún texto del sitio aparece un precio o un descuento distinto de los de este RF, entonces el texto es un defecto (ver B-1).
 
