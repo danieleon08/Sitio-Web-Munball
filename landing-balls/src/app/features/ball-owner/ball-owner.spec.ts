@@ -25,6 +25,12 @@ describe('BallOwner (ficha del sticker NFC)', () => {
     expect(el.querySelector('#worldcup-title')).not.toBeNull();
   });
 
+  it('destaca el Mundial en la cabecera, sin la etiqueta "Tu réplica"', () => {
+    const el = render('mundial-2014');
+    expect(el.querySelector('.edition')?.textContent).toContain('Brasil 2014');
+    expect(el.querySelector('app-owner-hero')?.textContent).not.toContain('Tu réplica');
+  });
+
   it('no muestra precios ni opciones de compra', () => {
     const el = render('mundial-2014');
     expect(el.textContent).not.toMatch(/\$\s?\d/);

@@ -4,19 +4,13 @@
  * Aquí solo va lo que ocupa el lugar del precio y del pedido.
  */
 
-.owner-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
-  border: 1px solid rgb(245 197 24 / 0.45);
-  border-radius: 999px;
-  background: rgb(245 197 24 / 0.1);
-  color: var(--card);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  font-weight: 500;
+/* El Mundial al que pertenece la réplica: lo primero que lee quien acerca el celular a la caja */
+.edition {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
   letter-spacing: 0.04em;
+  line-height: 1.1;
 }
 
 /* Mismo marco que el bloque de compra: separador arriba y ancho completo */
