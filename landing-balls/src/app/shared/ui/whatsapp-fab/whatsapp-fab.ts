@@ -44,8 +44,8 @@ import { Icon } from '../icon/icon';
       text-decoration: none;
       box-shadow:
         inset 0 1px 0 rgb(255 255 255 / 0.22),
-        0 0 0 1px rgb(6 26 19 / 0.08),
-        0 12px 28px -10px rgb(6 26 19 / 0.7);
+        0 0 0 1px color-mix(in srgb, var(--pitch-950) 8%, transparent),
+        0 12px 28px -10px color-mix(in srgb, var(--pitch-950) 70%, transparent);
       transition:
         translate var(--dur) var(--ease-out),
         box-shadow var(--dur) var(--ease-out),
@@ -86,8 +86,8 @@ import { Icon } from '../icon/icon';
       translate: 0 -3px;
       box-shadow:
         inset 0 1px 0 rgb(255 255 255 / 0.26),
-        0 0 0 1px rgb(6 26 19 / 0.08),
-        0 18px 34px -12px rgb(6 26 19 / 0.75);
+        0 0 0 1px color-mix(in srgb, var(--pitch-950) 8%, transparent),
+        0 18px 34px -12px color-mix(in srgb, var(--pitch-950) 75%, transparent);
     }
 
     .fab:hover .fab__icon,

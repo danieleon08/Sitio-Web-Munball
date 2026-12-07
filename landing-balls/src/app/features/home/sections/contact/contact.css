@@ -1,7 +1,7 @@
 .contact {
   --heading-intro: var(--on-dark-muted);
   background:
-    radial-gradient(70% 60% at 0% 100%, rgb(26 74 55 / 0.9), transparent 70%),
+    radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--pitch-700) 90%, transparent), transparent 70%),
     var(--pitch-900);
 }
 

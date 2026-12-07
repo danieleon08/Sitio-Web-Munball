@@ -26,10 +26,10 @@
 
 - [ ] **T4 · Dockerfile y .dockerignore** · D-1, D-2
   Copiar las plantillas del kit (`Dockerfile.ssr` → `Dockerfile`, `.dockerignore`) con `__APP_NAME__` = `landing-balls`. Agregar `HEALTHCHECK` contra `http://localhost:4000/`.
-  Hecho cuando: `docker build -t mundball-web .` termina sin errores.
+  Hecho cuando: `docker build -t futgallery-web .` termina sin errores.
 
 - [ ] **T5 · Probar el contenedor en local** · D-3, plan §3
-  `docker run --rm -p 4000:4000 mundball-web` y smoke test del plan §3 contra `http://localhost:4000`. Comprobar si el servidor arranca sin `npm ci --omit=dev` en la etapa runtime (D-3) y anotar el tamaño de la imagen antes y después. Revisar el riesgo de caché de 1 año en `public/` (plan §7).
+  `docker run --rm -p 4000:4000 futgallery-web` y smoke test del plan §3 contra `http://localhost:4000`. Comprobar si el servidor arranca sin `npm ci --omit=dev` en la etapa runtime (D-3) y anotar el tamaño de la imagen antes y después. Revisar el riesgo de caché de 1 año en `public/` (plan §7).
   Hecho cuando: todas las comprobaciones del smoke test pasan y la decisión de D-3 y la de caché quedan anotadas aquí con datos.
 
 - [ ] **T6 · Generar robots.txt desde SITE.url** · D-4
@@ -53,7 +53,7 @@
 ## Fase 4 — Publicación
 
 - [ ] **T10 · Dominio y versión canónica** · plan §4 · **manual**
-  DNS de `mundball.co` y `www` apuntando al VPS; redirección 301 de la versión no canónica a la canónica (definida en T1).
+  DNS de `futgallery.com.co` y `www` apuntando al VPS; redirección 301 de la versión no canónica a la canónica (definida en T1).
   Hecho cuando: `curl -I http://www.<dominio>` y `curl -I http://<dominio>` terminan en 200 sobre la URL canónica con HTTPS.
 
 - [ ] **T11 · Smoke test en producción** · plan §3

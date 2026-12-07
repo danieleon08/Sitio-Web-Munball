@@ -1,4 +1,5 @@
 import { LOWEST_PRICE } from '../config/presentations';
+import { SITE } from '../config/site.config';
 import { Ball } from '../models/ball.model';
 import { formatCop } from '../utils/format';
 
@@ -9,7 +10,8 @@ import { formatCop } from '../utils/format';
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 155;
 
-const BRAND = ' | MundBall';
+/** Sufijo de marca de todos los titles (sale de SITE.name). */
+const BRAND = ` | ${SITE.name}`;
 const FROM = formatCop(LOWEST_PRICE);
 
 /** Devuelve la primera opción que cabe en el límite (o la más corta si ninguna cabe). */
@@ -21,7 +23,14 @@ function fit(options: string[], max: number): string {
 }
 
 export const HOME_META = {
-  title: `Réplicas de balones de los Mundiales en Colombia${BRAND}`,
+  title: fit(
+    [
+      `Réplicas de balones de los Mundiales en Colombia${BRAND}`,
+      `Réplicas de balones mundialistas en Colombia${BRAND}`,
+      `Réplicas de balones de los Mundiales${BRAND}`,
+    ],
+    TITLE_MAX,
+  ),
   description: `Réplicas mini de los 23 balones de los Mundiales desde ${FROM}: caja plástica con ficha impresa o acrílica con chip NFC. Envíos a toda Colombia.`,
 };
 

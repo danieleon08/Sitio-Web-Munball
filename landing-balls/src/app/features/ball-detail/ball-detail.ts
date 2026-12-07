@@ -7,6 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { SITE } from '../../core/config/site.config';
 import { Ball, BallSpec } from '../../core/models/ball.model';
 import { BallCatalog, ballPath } from '../../core/services/ball-catalog';
 import { ballDescription, ballTitle } from '../../core/seo/page-meta';
@@ -93,7 +94,7 @@ export class BallDetail {
       path,
       type: 'product',
       image: `/og/${ball.slug}.jpg`,
-      imageAlt: `Réplica del balón ${ball.name} del Mundial ${ball.worldCup.year} en caja de acrílico con soporte, MundBall`,
+      imageAlt: `Réplica del balón ${ball.name} del Mundial ${ball.worldCup.year} en caja de acrílico con soporte, ${SITE.name}`,
       jsonLd: [
         productSchema(ball),
         breadcrumbSchema([

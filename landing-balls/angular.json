@@ -31,7 +31,7 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": ["mundball.co", "www.mundball.co", "localhost"]
+              "allowedHosts": ["futgallery.com.co", "www.futgallery.com.co", "localhost"]
             },
             "ssr": {
               "entry": "src/server.ts"

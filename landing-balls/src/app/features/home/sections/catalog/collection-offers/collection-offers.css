@@ -11,7 +11,7 @@
   padding: clamp(1.25rem, 0.75rem + 3vw, 3rem);
   border-radius: var(--radius-l);
   background:
-    radial-gradient(60% 120% at 100% 0%, rgb(245 197 24 / 0.16), transparent 60%), var(--pitch-900);
+    radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--card) 16%, transparent), transparent 60%), var(--pitch-900);
 }
 
 .collection__head {
@@ -47,14 +47,14 @@
   padding: clamp(1.1rem, 0.8rem + 1vw, 1.6rem);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius-m);
-  background: rgb(6 26 19 / 0.45);
+  background: color-mix(in srgb, var(--pitch-950) 45%, transparent);
 }
 
 /* Vitrina de madera: tono cálido, como el MDF del mueble */
 .offer--wood {
   border-color: rgb(201 163 111 / 0.45);
   background:
-    linear-gradient(160deg, rgb(201 163 111 / 0.16), transparent 55%), rgb(6 26 19 / 0.45);
+    linear-gradient(160deg, rgb(201 163 111 / 0.16), transparent 55%), color-mix(in srgb, var(--pitch-950) 45%, transparent);
 }
 
 .offer__top {
@@ -183,7 +183,7 @@
 }
 
 .showcase::backdrop {
-  background: rgb(6 26 19 / 0.72);
+  background: color-mix(in srgb, var(--pitch-950) 72%, transparent);
   backdrop-filter: blur(6px);
 }
 

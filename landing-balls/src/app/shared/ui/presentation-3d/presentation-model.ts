@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PresentationId } from '../../../core/config/presentations';
+import { BRAND_FONTS } from '../../../core/config/brand';
 import { Ball } from '../../../core/models/ball.model';
 import { absoluteUrl } from '../../../core/seo/seo';
 import { ownerPath } from '../../../core/services/ball-catalog';
@@ -18,7 +19,7 @@ import { STICKER_ASPECT, drawSmartSticker } from './stickers';
  *
  * - Acrílico: cubo de acrílico de 3 mm con tapa, limpio (sin clips a la vista), sobre una base
  *   negra, con un cuadro de césped sintético, un aro transparente que sostiene el balón y, al
- *   frente abajo a la derecha, el sticker inteligente: chip NFC y código QR con el logo de MundBall.
+ *   frente abajo a la derecha, el sticker inteligente: chip NFC y código QR con el logo de FutGallery.
  * - Plástico: caja de PVC delgado, apenas más grande que el balón, con solapa superior,
  *   césped sintético en el piso y la tarjeta impresa de la final al frente.
  */
@@ -170,8 +171,8 @@ async function brandFontsReady(): Promise<void> {
   const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
   if (!fonts) return;
   const load = Promise.all([
-    fonts.load('900 64px "Big Shoulders Display"'),
-    fonts.load('500 26px "IBM Plex Mono"'),
+    fonts.load(`900 64px ${BRAND_FONTS.display}`),
+    fonts.load(`500 26px ${BRAND_FONTS.mono}`),
   ]).catch(() => []);
   await Promise.race([load, new Promise((resolve) => setTimeout(resolve, 800))]);
 }
@@ -211,7 +212,7 @@ function roundedPlane(width: number, height: number, radius: number): THREE.Shap
 
 /**
  * Sticker inteligente (3 × 3,5 cm) pegado por fuera de la cara frontal, abajo a la derecha:
- * el símbolo NFC arriba (ahí va el chip) y el código QR con el logo de MundBall, ambos hacia la
+ * el símbolo NFC arriba (ahí va el chip) y el código QR con el logo de FutGallery, ambos hacia la
  * ficha del dueño. Es opaco y va apenas delante del acrílico; desde dentro de la caja se ve el
  * respaldo blanco del vinilo.
  */

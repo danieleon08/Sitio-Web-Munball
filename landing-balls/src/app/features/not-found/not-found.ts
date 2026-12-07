@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SITE } from '../../core/config/site.config';
 import { BallCatalog } from '../../core/services/ball-catalog';
 import { Seo } from '../../core/seo/seo';
 import { BallArt } from '../../shared/ui/ball-art/ball-art';
@@ -60,8 +61,8 @@ export class NotFound {
 
   constructor() {
     inject(Seo).update({
-      title: 'Página no encontrada · MundBall',
-      description: 'La página que buscas no existe. Explora la colección de balones mundialistas de MundBall.',
+      title: `Página no encontrada · ${SITE.name}`,
+      description: `La página que buscas no existe. Explora la colección de balones mundialistas de ${SITE.name}.`,
       path: '/404',
       noindex: true,
     });

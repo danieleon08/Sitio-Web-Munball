@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import * as THREE from 'three';
+import { SITE } from '../../core/config/site.config';
 import { BallCatalog } from '../../core/services/ball-catalog';
 import { Seo } from '../../core/seo/seo';
 import { BALL_RADIUS, createBallMesh } from '../../shared/ui/presentation-3d/ball-model';
@@ -73,7 +74,7 @@ export class BallSnapshot {
 
   constructor() {
     inject(Seo).update({
-      title: 'Foto del balón · MundBall',
+      title: `Foto del balón · ${SITE.name}`,
       description: 'Ruta interna para generar imágenes.',
       path: '/render',
       noindex: true,

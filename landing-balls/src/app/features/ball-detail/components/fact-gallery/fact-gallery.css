@@ -11,7 +11,8 @@
     repeating-linear-gradient(
       90deg,
       transparent 0 clamp(4rem, 9vw, 8rem),
-      rgb(238 241 234 / 0.025) clamp(4rem, 9vw, 8rem) clamp(8rem, 18vw, 16rem)
+      color-mix(in srgb, var(--chalk-50) 2.5%, transparent) clamp(4rem, 9vw, 8rem)
+        clamp(8rem, 18vw, 16rem)
     ),
     var(--pitch-900);
 }
@@ -134,7 +135,7 @@
   block-size: 3rem;
   border: 1px solid var(--line-dark);
   border-radius: 50%;
-  background: rgb(6 26 19 / 0.72);
+  background: color-mix(in srgb, var(--pitch-950) 72%, transparent);
   color: var(--on-dark);
   cursor: pointer;
   transition:

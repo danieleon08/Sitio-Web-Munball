@@ -56,7 +56,7 @@ import { Icon } from '../../../../shared/ui/icon/icon';
     .ball {
       inline-size: clamp(5.5rem, 4rem + 6vw, 9rem);
       margin-inline: -0.9rem;
-      filter: drop-shadow(0 14px 14px rgb(6 26 19 / 0.3));
+      filter: drop-shadow(0 14px 14px color-mix(in srgb, var(--pitch-950) 30%, transparent));
     }
     .ball:nth-child(2) {
       translate: 0 -18%;

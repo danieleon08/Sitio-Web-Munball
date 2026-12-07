@@ -1,4 +1,5 @@
 import { COLLECTIONS, PRESENTATIONS } from '../config/presentations';
+import { SITE } from '../config/site.config';
 import { BALLS } from '../data/balls.data';
 import {
   DESCRIPTION_MAX,
@@ -25,7 +26,7 @@ describe('Metadatos SEO', () => {
   it(`todos los titles caben en ${TITLE_MAX} caracteres y llevan la marca`, () => {
     for (const page of pages) {
       expect(page.title.length, page.name).toBeLessThanOrEqual(TITLE_MAX);
-      expect(page.title, page.name).toContain('MundBall');
+      expect(page.title, page.name).toContain(SITE.name);
     }
   });
 
@@ -95,7 +96,8 @@ describe('Archivos para buscadores e IA', () => {
 
   it('llms.txt describe el negocio y enlaza cada balón', () => {
     const text = buildLlmsTxt();
-    expect(text.startsWith('# MundBall')).toBe(true);
+    expect(text.startsWith(`# ${SITE.name}`)).toBe(true);
+    expect(text).toContain(SITE.slogan);
     for (const ball of BALLS) expect(text).toContain(`/detail/mundial-${ball.worldCup.year}`);
   });
 });

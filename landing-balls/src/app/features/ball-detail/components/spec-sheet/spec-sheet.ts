@@ -42,7 +42,7 @@ import { BallSpec } from '../../../../core/models/ball.model';
       font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--leather);
+      color: var(--gold-deep);
     }
     dd {
       font-weight: 600;

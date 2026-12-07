@@ -7,7 +7,7 @@
 
 .site-header {
   --focus-ring: var(--card);
-  background: rgb(6 26 19 / 0.92);
+  background: color-mix(in srgb, var(--pitch-950) 92%, transparent);
   color: var(--on-dark);
   border-block-end: 1px solid var(--line-dark);
   backdrop-filter: blur(10px);
@@ -151,7 +151,12 @@
   border: 0;
   border-block-start: 1px solid var(--line-dark);
   background:
-    radial-gradient(90% 50% at 100% 100%, rgb(245 197 24 / 0.1), transparent 70%), var(--pitch-950);
+    radial-gradient(
+      90% 50% at 100% 100%,
+      color-mix(in srgb, var(--card) 10%, transparent),
+      transparent 70%
+    ),
+    var(--pitch-950);
   color: var(--on-dark);
 }
 

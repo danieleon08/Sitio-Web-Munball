@@ -9,7 +9,7 @@
   overflow: hidden;
   background:
     radial-gradient(55% 70% at 70% 40%, rgb(255 244 200 / 0.14), transparent 70%),
-    radial-gradient(80% 80% at 0% 100%, rgb(26 74 55 / 0.9), transparent 70%),
+    radial-gradient(80% 80% at 0% 100%, color-mix(in srgb, var(--pitch-700) 90%, transparent), transparent 70%),
     var(--pitch-900);
   color: var(--on-dark);
 }
@@ -106,7 +106,7 @@
   font-weight: 900;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 3px rgb(238 241 234 / 0.1);
+  -webkit-text-stroke: 3px color-mix(in srgb, var(--chalk-50) 10%, transparent);
 }
 
 .box {

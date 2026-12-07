@@ -81,7 +81,7 @@ const server = spawn(process.execPath, [serverEntry], {
   env: { ...process.env, PORT: String(PORT) },
   stdio: 'ignore',
 });
-const profile = mkdtempSync(join(tmpdir(), 'mundball-balls-'));
+const profile = mkdtempSync(join(tmpdir(), 'futgallery-balls-'));
 const debugPort = 9334;
 // WebGL por software (SwiftShader): funciona igual con o sin tarjeta gráfica.
 const chrome = spawn(

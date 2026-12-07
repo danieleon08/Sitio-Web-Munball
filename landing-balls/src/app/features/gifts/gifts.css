@@ -140,7 +140,7 @@
   font-size: var(--step--1);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--leather);
+  color: var(--gold-deep);
 }
 
 /* ---------- Ideas ---------- */
@@ -193,7 +193,7 @@
   font-family: var(--font-mono);
   font-size: var(--step--1);
   font-weight: 500;
-  color: var(--leather);
+  color: var(--gold-deep);
 }
 
 /* ---------- Ocasiones ---------- */

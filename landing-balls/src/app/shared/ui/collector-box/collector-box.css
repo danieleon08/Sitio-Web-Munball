@@ -16,7 +16,7 @@
 .case {
   position: relative;
   padding-block-start: 9cqi;
-  filter: drop-shadow(0 24px 30px rgb(6 26 19 / 0.28));
+  filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--pitch-950) 28%, transparent));
 }
 
 .case__top {

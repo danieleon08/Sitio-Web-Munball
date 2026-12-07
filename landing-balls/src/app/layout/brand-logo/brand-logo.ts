@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-/** Logotipo de MundBall: balón de tiza + palabra en display condensada. */
+/**
+ * Logotipo provisional de FutGallery: balón de tiza + palabra en display condensada.
+ * La segunda parte del nombre va en el color de acento (--card).
+ */
 @Component({
   selector: 'app-brand-logo',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,7 +19,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       />
       <circle cx="16" cy="16" r="13.5" fill="none" stroke="var(--card)" stroke-width="2" />
     </svg>
-    <span class="word">Mund<span>Ball</span></span>
+    <span class="word">Fut<span>Gallery</span></span>
   `,
   styles: `
     :host {

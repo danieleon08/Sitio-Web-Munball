@@ -2,10 +2,11 @@
  * Sticker inteligente de la caja de acrílico (textura en canvas), en la cara frontal abajo a la
  * derecha. Una sola pieza que une el chip NFC y el código QR:
  * - Arriba, el símbolo de lectura sin contacto con la palabra NFC: ahí va el chip.
- * - Debajo, un código QR real (corrección Q) con los colores de la marca y el logo de MundBall al
+ * - Debajo, un código QR real (corrección Q) con los colores de la marca y el logo de FutGallery al
  *   centro. Ambos abren la ficha del dueño; el QR también se lee desde la pantalla al acercar.
  */
 
+import { BRAND_COLORS, BRAND_FONTS, BRAND_TONES } from '../../../core/config/brand';
 import { encodeQr } from '../../../core/utils/qr-code';
 
 /** Tamaño del lienzo del sticker (proporción ancho / alto = STICKER_ASPECT). */
@@ -13,15 +14,17 @@ export const STICKER_WIDTH = 768;
 export const STICKER_HEIGHT = 900;
 export const STICKER_ASPECT = STICKER_WIDTH / STICKER_HEIGHT;
 
-const FONT_MONO = '"IBM Plex Mono", "Cascadia Mono", monospace';
+const FONT_MONO = BRAND_FONTS.mono;
 
-const PITCH_950 = '#061a13';
-const PITCH_900 = '#0b2a1f';
-const PITCH_700 = '#1a4a37';
-const CHALK = '#eef1ea';
-const GOLD = '#f5c518';
+// Colores del manual de imagen (core/config/brand.ts).
+const PITCH_950 = BRAND_TONES.pitchDeep;
+const PITCH_900 = BRAND_COLORS.pitch;
+const PITCH_700 = BRAND_TONES.pitchLight;
+const CHALK = BRAND_COLORS.chalk;
+const GOLD = BRAND_COLORS.gold;
+const INK = BRAND_COLORS.black;
 
-/** Logo de MundBall (mismo trazo que `layout/brand-logo`, en un lienzo de 32 × 32). */
+/** Logo de FutGallery (mismo trazo que `layout/brand-logo`, en un lienzo de 32 × 32). */
 function drawBrandMark(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number): void {
   ctx.save();
   ctx.translate(cx - size / 2, cy - size / 2);
@@ -30,9 +33,9 @@ function drawBrandMark(ctx: CanvasRenderingContext2D, cx: number, cy: number, si
   ctx.beginPath();
   ctx.arc(16, 16, 13.5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#0e1a15';
+  ctx.fillStyle = INK;
   ctx.fill(new Path2D('M16 9.6l6 4.4-2.3 7h-7.4L10 14z'));
-  ctx.strokeStyle = '#0e1a15';
+  ctx.strokeStyle = INK;
   ctx.lineWidth = 1.6;
   ctx.lineCap = 'round';
   ctx.stroke(new Path2D('M16 2.5v7.1M22 14l6.5-2M19.7 21l4 5.6M12.3 21l-4 5.6M10 14l-6.5-2'));

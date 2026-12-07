@@ -1,8 +1,9 @@
 <footer class="site-footer">
   <div class="container grid">
     <div class="brand">
-      <a routerLink="/" class="logo" aria-label="MundBall, ir al inicio"><app-brand-logo /></a>
-      <p>Cada Mundial, en una caja. Réplicas en miniatura para coleccionistas de fútbol.</p>
+      <a routerLink="/" class="logo" [attr.aria-label]="site.name + ', ir al inicio'"><app-brand-logo /></a>
+      <p class="slogan">{{ site.slogan }}</p>
+      <p>Coleccionables de fútbol: réplicas en miniatura de los balones de todos los Mundiales, cada una en su caja.</p>
     </div>
 
     <nav aria-label="Secciones">
@@ -46,7 +47,7 @@
   <div class="container legal">
     <p>© {{ year }} {{ site.name }}. Todos los derechos reservados.</p>
     <p>
-      MundBall no está afiliado a la FIFA ni a los fabricantes de los balones originales. Los
+      {{ site.name }} no está afiliado a la FIFA ni a los fabricantes de los balones originales. Los
       nombres de balones y torneos se mencionan solo como referencia histórica.
     </p>
   </div>

@@ -1,4 +1,4 @@
-# MundBall — https://mundball.co
+# FutGallery — https://futgallery.com.co
 # Política acordada con el cliente (docs/seo-brief.md):
 # las IA pueden buscar y citar el sitio, pero no usarlo para entrenar modelos.
 
@@ -27,4 +27,4 @@ User-agent: CCBot
 User-agent: meta-externalagent
 Disallow: /
 
-Sitemap: https://mundball.co/sitemap.xml
+Sitemap: https://futgallery.com.co/sitemap.xml

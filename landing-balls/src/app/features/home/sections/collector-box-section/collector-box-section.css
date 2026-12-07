@@ -52,7 +52,7 @@
   font-weight: 900;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(238 241 234 / 0.13);
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--chalk-50) 13%, transparent);
   user-select: none;
   pointer-events: none;
 }
@@ -174,8 +174,10 @@
 }
 
 .datasheet--nfc {
-  border-color: rgb(11 42 31 / 0.35);
-  background: linear-gradient(135deg, rgb(245 197 24 / 0.14), transparent 60%), var(--chalk-50);
+  border-color: color-mix(in srgb, var(--pitch-900) 35%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--card) 14%, transparent), transparent 60%),
+    var(--chalk-50);
 }
 
 .datasheet__icon {

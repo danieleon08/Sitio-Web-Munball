@@ -55,7 +55,7 @@
   inline-size: 44px;
   block-size: 44px;
   border-radius: 50%;
-  background: rgb(245 197 24 / 0.12);
+  background: color-mix(in srgb, var(--card) 12%, transparent);
   color: var(--card);
 }
 
@@ -85,8 +85,8 @@
 }
 
 .pickup:hover {
-  border-color: rgb(245 197 24 / 0.6);
-  background: rgb(245 197 24 / 0.06);
+  border-color: color-mix(in srgb, var(--card) 60%, transparent);
+  background: color-mix(in srgb, var(--card) 6%, transparent);
 }
 
 .pickup__icon {
@@ -96,7 +96,7 @@
   inline-size: 36px;
   block-size: 36px;
   border-radius: 50%;
-  background: rgb(245 197 24 / 0.12);
+  background: color-mix(in srgb, var(--card) 12%, transparent);
   color: var(--card);
 }
 
@@ -116,6 +116,6 @@
 .pickup__address {
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgb(245 197 24 / 0.5);
+  text-decoration-color: color-mix(in srgb, var(--card) 50%, transparent);
   text-underline-offset: 3px;
 }

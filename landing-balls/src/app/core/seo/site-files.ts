@@ -71,7 +71,7 @@ export function buildLlmsTxt(): string {
 
   return `# ${SITE.name}
 
-> ${SITE.name} vende réplicas exactas en miniatura de los balones de los 23 Mundiales de fútbol (de Uruguay 1930 a Norteamérica 2026), en caja de plástico transparente o en caja de acrílico con soporte. La caja plástica trae una ficha técnica básica impresa (resultado de la final); la de acrílico, un sticker con chip NFC inteligente que abre la ficha técnica avanzada del balón en el celular. Tienda online con envíos a toda Colombia y punto de venta en Bogotá.
+> ${SITE.name} ("${SITE.slogan}") es una tienda colombiana de coleccionables de fútbol. Hoy vende réplicas exactas en miniatura de los balones de los 23 Mundiales de fútbol (de Uruguay 1930 a Norteamérica 2026), en caja de plástico transparente o en caja de acrílico con soporte. La caja plástica trae una ficha técnica básica impresa (resultado de la final); la de acrílico, un sticker con chip NFC inteligente que abre la ficha técnica avanzada del balón en el celular. Tienda online con envíos a toda Colombia y punto de venta en Bogotá.
 
 ## Datos clave
 - Producto: réplica mini de cada balón mundialista. Tamaño: ${SITE.ballSize}.

@@ -73,7 +73,7 @@ export class Gifts {
     .map((slug) => this.catalog.bySlug(slug))
     .filter((ball) => ball !== undefined);
   protected readonly giftLink = this.whatsapp.link(
-    '¡Hola, MundBall! Quiero regalar un balón de colección. ¿Me ayudan a elegir?',
+    `¡Hola, ${SITE.name}! Quiero regalar un balón de colección. ¿Me ayudan a elegir?`,
   );
 
   protected readonly ideas: GiftIdea[] = [
@@ -82,22 +82,21 @@ export class Gifts {
       text: `El de su Mundial favorito, el de la final que nunca olvida o el del año en que nació. En caja plástica o en ${presentationById('acrilico').name.toLowerCase()}.`,
       price: LOWEST_PRICE,
       priceLabel: 'Desde',
-      message: '¡Hola, MundBall! Quiero regalar un balón. ¿Me ayudan a elegir cuál?',
+      message: `¡Hola, ${SITE.name}! Quiero regalar un balón. ¿Me ayudan a elegir cuál?`,
     },
     {
       title: 'Los Mundiales de su vida',
       text: 'Tres balones que cuentan su historia de hincha: el primer Mundial que vio, el que más celebró y el más reciente.',
       price: LOWEST_PRICE * 3,
       priceLabel: '3 balones desde',
-      message:
-        '¡Hola, MundBall! Quiero regalar tres balones de distintos Mundiales. ¿Me ayudan a armarlo?',
+      message: `¡Hola, ${SITE.name}! Quiero regalar tres balones de distintos Mundiales. ¿Me ayudan a armarlo?`,
     },
     {
       title: 'La colección completa',
       text: `Los ${this.catalog.all.length} balones de la historia de los Mundiales, en caja de colección de madera o en cajas de acrílico. El regalo definitivo para un coleccionista.`,
       price: LOWEST_COLLECTION_PRICE,
       priceLabel: 'Los 23 desde',
-      message: '¡Hola, MundBall! Quiero regalar la colección completa de los 23 balones.',
+      message: `¡Hola, ${SITE.name}! Quiero regalar la colección completa de los 23 balones.`,
     },
   ].map((idea) => ({ ...idea, message: this.whatsapp.link(idea.message) }));
 

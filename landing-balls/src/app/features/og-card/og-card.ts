@@ -11,7 +11,7 @@ import { BrandLogo } from '../../layout/brand-logo/brand-logo';
 /**
  * Ruta interna (no indexable) que dibuja las imágenes para compartir.
  * `npm run og` la captura y guarda los PNG en public/og/.
- * - /og/mundball → imagen general · /og/regalos → página de regalos
+ * - /og/general → imagen general · /og/regalos → página de regalos
  * - /og/logo → logo cuadrado (512 × 512) · /og/<slug> → cada balón
  */
 @Component({
@@ -37,7 +37,7 @@ export class OgCard {
 
   constructor() {
     inject(Seo).update({
-      title: 'Imagen para compartir · MundBall',
+      title: `Imagen para compartir · ${SITE.name}`,
       description: 'Ruta interna para generar imágenes.',
       path: '/og',
       noindex: true,

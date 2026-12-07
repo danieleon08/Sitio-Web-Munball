@@ -80,7 +80,7 @@
   position: relative;
   z-index: 1;
   inline-size: 58%;
-  filter: drop-shadow(0 14px 14px rgb(6 26 19 / 0.28));
+  filter: drop-shadow(0 14px 14px color-mix(in srgb, var(--pitch-950) 28%, transparent));
   transition:
     rotate 600ms var(--ease-out),
     scale var(--dur) var(--ease-out);
@@ -107,7 +107,7 @@
   font-family: var(--font-mono);
   font-size: var(--step--1);
   font-weight: 500;
-  color: var(--leather);
+  color: var(--gold-deep);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }

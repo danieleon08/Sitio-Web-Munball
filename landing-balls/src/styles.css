@@ -1,36 +1,61 @@
 /* ==========================================================================
-   MundBall — tokens y base global
-   Paleta "cancha de noche": verde de césped profundo, tiza, cuero y tarjeta amarilla.
-   Cambia la identidad editando solo los tokens de :root.
+   FutGallery — manual de imagen (tokens) y base global
+   "Colecciona la historia del fútbol"
+
+   Cómo cambiar la identidad:
+   1. Colores: edita SOLO los 4 colores de marca (--brand-*). Las variantes (tonos, líneas,
+      textos atenuados, sombras) se calculan solas con color-mix().
+      Las texturas 3D en canvas leen los mismos colores desde src/app/core/config/brand.ts:
+      si cambias un --brand-* aquí, cámbialo también allí.
+   2. Tipografías: edita las 3 familias (--font-*) y el <link> de Google Fonts en
+      src/index.html (familias y pesos).
+   3. Nombre, eslogan, dominio y textos SEO: src/app/core/config/site.config.ts.
    ========================================================================== */
 
 :root {
-  /* Color */
-  --pitch-950: #061a13;
-  --pitch-900: #0b2a1f;
-  --pitch-800: #113829;
-  --pitch-700: #1a4a37;
-  --chalk-50: #eef1ea;
-  --chalk-100: #e2e8de;
-  --chalk-200: #cfd8cb;
+  /* ---------- 1. Colores de marca (manual de imagen) ---------- */
+  --brand-gold: #e5bf35; /* Dorado trofeo: acento, botones principales, destacados */
+  --brand-chalk: #eef1ea; /* Tiza: fondo claro y texto sobre fondo oscuro */
+  --brand-pitch: #133024; /* Verde cancha: fondos oscuros y superficies de marca */
+  --brand-black: #080808; /* Negro: texto principal */
+
+  /* ---------- 2. Tonos derivados (no editar: salen de los colores de marca) ---------- */
+  --pitch-950: color-mix(in oklab, var(--brand-pitch), var(--brand-black) 45%);
+  --pitch-900: var(--brand-pitch);
+  --pitch-800: color-mix(in oklab, var(--brand-pitch), var(--brand-chalk) 6%);
+  --pitch-700: color-mix(in oklab, var(--brand-pitch), var(--brand-chalk) 12%);
+  --chalk-50: var(--brand-chalk);
+  --chalk-100: color-mix(in oklab, var(--brand-chalk), var(--brand-pitch) 5%);
+  --chalk-200: color-mix(in oklab, var(--brand-chalk), var(--brand-pitch) 12%);
+  --gold: var(--brand-gold);
+  --gold-strong: color-mix(in oklab, var(--brand-gold), var(--brand-black) 10%);
+  /* Dorado oscuro legible sobre fondo claro (etiquetas). Contraste ≥ 4,5:1 sobre tiza. */
+  --gold-deep: color-mix(in oklab, var(--brand-gold), var(--brand-black) 50%);
+
+  /* ---------- 3. Roles de color (lo que usan los componentes) ---------- */
   --white: #ffffff;
-  --ink: #0e1a15;
-  --ink-muted: #4a5b53;
-  --leather: #8f4f22;
-  --card: #f5c518;
-  --card-strong: #e0b000;
-  --on-dark: #eef1ea;
-  --on-dark-muted: #a9bdb2;
-  --line: rgb(14 26 21 / 0.14);
-  --line-dark: rgb(238 241 234 / 0.16);
-  --danger: #b42318;
+  --ink: var(--brand-black);
+  /* Texto secundario sobre claro. Contraste ≥ 4,5:1 sobre --chalk-50 y --chalk-200. */
+  --ink-muted: color-mix(in oklab, var(--brand-pitch), var(--brand-chalk) 25%);
+  --card: var(--gold); /* Acento ("tarjeta amarilla"): botones, resaltados, foco en oscuro */
+  --card-strong: var(--gold-strong); /* Hover del acento */
+  --on-dark: var(--brand-chalk);
+  /* Texto secundario sobre oscuro. Contraste ≥ 4,5:1 sobre --pitch-900 y --pitch-700. */
+  --on-dark-muted: color-mix(in oklab, var(--brand-chalk), var(--brand-pitch) 25%);
+  --line: color-mix(in srgb, var(--brand-black) 14%, transparent);
+  --line-dark: color-mix(in srgb, var(--brand-chalk) 16%, transparent);
+  --danger: #b42318; /* Estado de error (no es color de marca) */
   --focus-ring: var(--ink);
 
-  /* Tipografía */
+  /* ---------- 4. Tipografía de marca (3 familias) ---------- */
+  /* Títulos y cifras grandes: condensada, de cartel de estadio. Pesos 700, 800 y 900. */
   --font-display: 'Big Shoulders Display', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  /* Texto corrido, botones y formularios. Pesos 400, 500, 600 y 700. */
   --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Etiquetas, años, fichas técnicas y datos. Peso 500. */
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
 
+  /* Escala tipográfica fluida (de 360 px a escritorio) */
   --step--1: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
   --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
   --step-1: clamp(1.18rem, 1.08rem + 0.5vw, 1.4rem);
@@ -39,7 +64,7 @@
   --step-4: clamp(2.6rem, 1.8rem + 4vw, 5rem);
   --step-5: clamp(3.6rem, 2rem + 6.5vw, 7.75rem);
 
-  /* Espacio y forma */
+  /* ---------- 5. Espacio y forma ---------- */
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
   --container: 76rem;
   --section-space: clamp(4.5rem, 3rem + 6vw, 8rem);
@@ -47,10 +72,15 @@
   --radius-s: 6px;
   --radius-m: 12px;
   --radius-l: 22px;
-  --shadow-1: 0 1px 2px rgb(6 26 19 / 0.08), 0 8px 24px -12px rgb(6 26 19 / 0.25);
-  --shadow-2: 0 2px 6px rgb(6 26 19 / 0.1), 0 24px 48px -20px rgb(6 26 19 / 0.45);
+  --shadow-color: var(--pitch-950);
+  --shadow-1:
+    0 1px 2px color-mix(in srgb, var(--shadow-color) 8%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+  --shadow-2:
+    0 2px 6px color-mix(in srgb, var(--shadow-color) 10%, transparent),
+    0 24px 48px -20px color-mix(in srgb, var(--shadow-color) 45%, transparent);
 
-  /* Movimiento */
+  /* ---------- 6. Movimiento ---------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
   --dur: 260ms;
@@ -176,7 +206,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--leather);
+  color: var(--gold-deep);
 }
 
 .on-dark .eyebrow {
@@ -349,7 +379,7 @@ button {
 
 .accordion .item[open] > .item__q::before {
   rotate: 45deg;
-  background-color: var(--leather);
+  background-color: var(--gold-deep);
 }
 
 .accordion .item__q:hover {

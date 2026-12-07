@@ -48,7 +48,7 @@ export async function progressiveBall(
     try {
       full = await createBallMeshAsync(design, renderer);
     } catch (error) {
-      console.error('[MundBall] No se pudo hornear el balón en alta resolución', error);
+      console.error('[FutGallery] No se pudo hornear el balón en alta resolución', error);
       return;
     }
     if (!disposed) {

@@ -1,4 +1,4 @@
-# Constitución — MundBall
+# Constitución — FutGallery
 
 ## Principios
 1. **Stack mínimo.** Angular con SSR/prerender y contenido estático; sin backend ni

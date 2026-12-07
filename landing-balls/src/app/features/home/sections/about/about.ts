@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SITE } from '../../../../core/config/site.config';
 import { Ball } from '../../../../core/models/ball.model';
 import { BallCatalog } from '../../../../core/services/ball-catalog';
 import { BallArt } from '../../../../shared/ui/ball-art/ball-art';
@@ -15,6 +16,7 @@ const SHELF_YEARS = [1930, 1958, 1970, 1986, 2010, 2026];
   styleUrl: './about.css',
 })
 export class About {
+  protected readonly site = SITE;
   protected readonly shelf: Ball[] = inject(BallCatalog).all.filter((ball) =>
     SHELF_YEARS.includes(ball.worldCup.year),
   );

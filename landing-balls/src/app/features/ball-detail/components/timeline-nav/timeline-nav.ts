@@ -82,7 +82,7 @@ import { Icon } from '../../../../shared/ui/icon/icon';
     .label {
       font-family: var(--font-mono);
       font-size: var(--step--1);
-      color: var(--leather);
+      color: var(--gold-deep);
     }
     .name {
       font-family: var(--font-display);

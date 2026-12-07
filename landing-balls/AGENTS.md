@@ -1,15 +1,16 @@
-# AGENTS.md — MundBall (landing)
+# AGENTS.md — FutGallery (landing)
 
 > Contexto para agentes de IA (Claude Code, Codex, Cursor, opencode). `CLAUDE.md` solo importa este archivo.
 > Hechos y reglas, no tutoriales. Los principios innegociables están en `docs/constitution.md`.
 
 ## Proyecto
-- Cliente: MundBall. Vende réplicas en miniatura de los balones de los 23 Mundiales (1930–2026), con su historia y una caja de colección.
-- Sitio: `https://mundball.co` (placeholder, pendiente de confirmar).
+- Cliente: FutGallery (antes MundBall). Tienda de coleccionables de fútbol; por ahora vende réplicas en miniatura de los balones de los 23 Mundiales (1930–2026), con su historia y una caja de colección.
+- Eslogan: "Colecciona la historia del fútbol" (provisional, en `SITE.slogan`).
+- Sitio: `https://futgallery.com.co` (placeholder, pendiente de confirmar).
 - Objetivo: vender. La conversión principal es abrir una conversación por WhatsApp desde el botón "Lo quiero", el formulario de pedido o el botón flotante.
 - Público: hinchas y coleccionistas en Colombia, y personas que buscan un regalo para un hincha.
 - Brief del negocio y SEO: `docs/seo-brief.md`. Ahí están los supuestos marcados como **[POR CONFIRMAR]**.
-- Marca: paleta "cancha de noche" y tipografías definidas como tokens en `src/styles.css` (`:root`). No hay manual de marca aparte.
+- Marca (manual de imagen, ADR 0003): 4 colores de marca `--brand-gold` #e5bf35, `--brand-chalk` #eef1ea, `--brand-pitch` #133024, `--brand-black` #080808, y 3 tipografías `--font-display` (Big Shoulders Display), `--font-body` (Instrument Sans) y `--font-mono` (IBM Plex Mono), en `src/styles.css` (`:root`). Los demás colores se derivan con `color-mix()`. Los canvas 3D usan el espejo `core/config/brand.ts`. Logo provisional (el balón de tiza).
 
 ## Stack
 - Angular 22 · SSR con `@angular/ssr` (servidor Express en `src/server.ts`) · prerender por ruta en `app.routes.server.ts`.

@@ -43,7 +43,7 @@ export class Steps {
       title: 'Recíbelo o recógelo',
       text: `${SITE.shipping.coverage}, en ${SITE.shipping.time}. Llega protegido en su caja. También puedes recogerlo en nuestra tienda.`,
       pickup: {
-        label: 'Tienda MundBall',
+        label: `Tienda ${SITE.name}`,
         address: SITE.store.display,
         mapsUrl: STORE_MAPS_URL,
       },

@@ -1,11 +1,11 @@
 <section id="nosotros" class="section" aria-labelledby="nosotros-title">
   <div class="container">
     <div class="grid">
-      <app-section-heading eyebrow="Sobre MundBall" heading="Coleccionamos lo que el fútbol nos hizo sentir" headingId="nosotros-title" />
+      <app-section-heading [eyebrow]="'Sobre ' + site.name" heading="Coleccionamos lo que el fútbol nos hizo sentir" headingId="nosotros-title" />
 
       <div class="story">
         <p>
-          MundBall nació de una repisa: la de un par de hinchas que querían tener cerca los balones
+          {{ site.name }} nació de una repisa: la de un par de hinchas que querían tener cerca los balones
           de los Mundiales que vieron con su familia, y también los de los que solo conocían por las
           historias de sus abuelos.
         </p>

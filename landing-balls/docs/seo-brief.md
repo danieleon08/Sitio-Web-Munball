@@ -1,4 +1,4 @@
-# SEO brief — MundBall — 2026-11-21
+# SEO brief — FutGallery (antes MundBall) — 2026-11-21, marca actualizada el 2026-12-07
 
 ## Negocio
 - Oferta principal: réplicas exactas en miniatura de los balones de los 23 Mundiales (1930–2026), en dos presentaciones con el mismo precio para todos los balones:
@@ -30,7 +30,7 @@ Prioridad elegida por el cliente: **réplicas de balones** y **regalos para hinc
 - **[POR CONFIRMAR]**: 3 competidores que aparezcan arriba en Google para "réplica balón mundial Colombia".
 
 ## Local
-- NAP: MundBall · Carrera 20A #172-57, Bogotá, Colombia · WhatsApp +57 318 201 8778 · dflp2005@gmail.com
+- NAP: FutGallery · Carrera 20A #172-57, Bogotá, Colombia · WhatsApp +57 318 201 8778 · dflp2005@gmail.com
 - Modalidad: venta online con envíos a toda Colombia + punto físico en Bogotá.
 - Horario: lunes a sábado, 9:00 a. m. – 7:00 p. m. (**supuesto**, confirmar)
 - Google Business Profile: **no existe** → tarea fuera del código.
@@ -54,7 +54,8 @@ Prioridad elegida por el cliente: **réplicas de balones** y **regalos para hinc
 - Idioma: español (Colombia).
 
 ## Supuestos (por confirmar)
-- Dominio `https://mundball.co`.
+- Dominio `https://futgallery.com.co`.
+- Eslogan "Colecciona la historia del fútbol" (provisional).
 - Instagram (placeholder en `site.config.ts`). WhatsApp y correo confirmados el 2026-11-24.
 - Horario del punto físico.
 - Plazo de 5 días para cambios por defecto.

@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { BRAND_COLORS } from '../../../../core/config/brand';
 import { FACT_MEDIA } from '../../../../core/data/fact-media.data';
 import { Ball, BallFact } from '../../../../core/models/ball.model';
 import { Icon } from '../../../../shared/ui/icon/icon';
@@ -111,8 +112,8 @@ export class FactGallery {
             title: fact.title,
             caption: fact.text,
           })),
-          accent: cssVar(view, '--card', '#f5c518'),
-          ink: cssVar(view, '--on-dark', '#eef1ea'),
+          accent: cssVar(view, '--card', BRAND_COLORS.gold),
+          ink: cssVar(view, '--on-dark', BRAND_COLORS.chalk),
           titleFont: cssVar(view, '--font-display', 'sans-serif'),
           captionFont: cssVar(view, '--font-body', 'sans-serif'),
           onIndex: (index) => this.index.set(index),

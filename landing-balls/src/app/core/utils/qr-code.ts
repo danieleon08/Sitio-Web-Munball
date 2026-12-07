@@ -1,7 +1,7 @@
 /**
  * Codificador de códigos QR (modo byte, versiones 1 a 6, corrección de errores M o Q) sin
  * dependencias. Basta para las direcciones de la ficha del dueño
- * (`https://mundball.co/detail/mundial-2014/info`, 44 caracteres → versión 4).
+ * (`https://futgallery.com.co/detail/mundial-2014/info`, 50 caracteres → versión 5 con nivel Q).
  * El nivel Q recupera hasta un 25 % del código: permite poner un logo en el centro.
  *
  * Sigue la norma ISO/IEC 18004: patrones de función, Reed-Solomon sobre GF(256),

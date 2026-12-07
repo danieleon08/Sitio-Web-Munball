@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NAV_ITEMS } from '../../core/config/navigation';
+import { SITE } from '../../core/config/site.config';
 import { WhatsApp } from '../../core/services/whatsapp';
 import { Icon } from '../../shared/ui/icon/icon';
 import { BrandLogo } from '../brand-logo/brand-logo';
@@ -25,6 +26,7 @@ const WIDE_QUERY = '(min-width: 1024px)';
   styleUrl: './header.css',
 })
 export class Header {
+  protected readonly site = SITE;
   protected readonly items = NAV_ITEMS;
   protected readonly orderLink = inject(WhatsApp).general();
   /** En SSR se asume móvil: el menú es un popover nativo hasta que el navegador mide. */

@@ -29,7 +29,7 @@ export class WhatsApp {
   }
 
   general(): string {
-    return this.link('¡Hola, MundBall! Quiero información sobre los balones de colección.');
+    return this.link(`¡Hola, ${SITE.name}! Quiero información sobre los balones de colección.`);
   }
 
   /** Con presentación: pedido concreto. Sin presentación: pregunta por las dos opciones. */
@@ -38,8 +38,8 @@ export class WhatsApp {
     const what = `el balón ${ball.name} (${host} ${year})`;
     return this.link(
       presentation
-        ? `¡Hola, MundBall! Quiero ${what} en ${presentation.name.toLowerCase()}, por ${formatCop(presentation.price)}. ¿Está disponible?`
-        : `¡Hola, MundBall! Quiero ${what}. Me interesa en ${optionsText()}. ¿Está disponible?`,
+        ? `¡Hola, ${SITE.name}! Quiero ${what} en ${presentation.name.toLowerCase()}, por ${formatCop(presentation.price)}. ¿Está disponible?`
+        : `¡Hola, ${SITE.name}! Quiero ${what}. Me interesa en ${optionsText()}. ¿Está disponible?`,
     );
   }
 
@@ -47,13 +47,13 @@ export class WhatsApp {
   forCollection(collection: Collection): string {
     const gift = collection.giftBall ? ', con el balón de obsequio' : '';
     return this.link(
-      `¡Hola, MundBall! Me interesa la ${collection.name.toLowerCase()}${gift}, por ${formatCop(collectionPrice(collection))}. ¿Cómo hago el pedido?`,
+      `¡Hola, ${SITE.name}! Me interesa la ${collection.name.toLowerCase()}${gift}, por ${formatCop(collectionPrice(collection))}. ¿Cómo hago el pedido?`,
     );
   }
 
   forOrder(order: OrderRequest): string {
     const lines = [
-      '¡Hola, MundBall!',
+      `¡Hola, ${SITE.name}!`,
       `Soy ${order.name.trim()}, de ${order.city.trim()}.`,
       order.ball
         ? `Me interesa el balón ${order.ball.name} (${order.ball.worldCup.host} ${order.ball.worldCup.year}).`

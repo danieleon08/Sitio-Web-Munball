@@ -1,7 +1,7 @@
 import type { Ball, EraInfo } from '../models/ball.model';
 
 /**
- * Catálogo de MundBall. Para cambiar un precio, un texto o un dato, edita este archivo.
+ * Catálogo de FutGallery. Para cambiar un precio, un texto o un dato, edita este archivo.
  * Datos históricos verificados el 2026-11-24 contra Wikipedia (fichas de cada balón, lista de balones
  * oficiales, finales y Bota de Oro) y, para 2026, CBS News, NPR y ESPN. Lo que no se pudo
  * confirmar con una fuente se retiró.

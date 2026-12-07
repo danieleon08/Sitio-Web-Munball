@@ -19,7 +19,7 @@ import { Hero } from './sections/hero/hero';
 import { Steps } from './sections/steps/steps';
 
 /**
- * Landing de MundBall. El orden de las secciones se cambia aquí.
+ * Landing de FutGallery. El orden de las secciones se cambia aquí.
  * Las secciones bajo el pliegue se renderizan en el servidor (SEO intacto) y se
  * hidratan al entrar en pantalla, para que el JavaScript inicial sea menor.
  */

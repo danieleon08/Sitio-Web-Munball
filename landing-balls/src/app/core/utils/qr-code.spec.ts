@@ -1,3 +1,4 @@
+import { absoluteUrl } from '../seo/seo';
 import { encodeQr, formatBits } from './qr-code';
 
 describe('encodeQr', () => {
@@ -40,6 +41,11 @@ describe('encodeQr', () => {
   it('es determinista y distingue textos distintos', () => {
     expect(encodeQr(url)).toEqual(encodeQr(url));
     expect(encodeQr(url)).not.toEqual(encodeQr(url.replace('2014', '2018')));
+  });
+
+  it('la URL real del sticker (dominio de site.config) cabe con corrección Q', () => {
+    const size = encodeQr(absoluteUrl('/detail/mundial-2014/info'), 'Q').length;
+    expect(size).toBeLessThanOrEqual(41); // versión 6 como máximo
   });
 
   it('rechaza textos que no caben en la versión 6', () => {

@@ -48,13 +48,13 @@
 
 .shelf__ball {
   inline-size: min(100%, 7.5rem);
-  filter: drop-shadow(0 10px 8px rgb(6 26 19 / 0.3));
+  filter: drop-shadow(0 10px 8px color-mix(in srgb, var(--pitch-950) 30%, transparent));
 }
 
 .shelf__year {
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  color: var(--leather);
+  color: var(--gold-deep);
 }
 
 .shelf__caption {

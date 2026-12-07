@@ -10,7 +10,7 @@ import { SITE, STORE_MAPS_URL } from '../config/site.config';
 import { Ball } from '../models/ball.model';
 import { ballPath } from '../services/ball-catalog';
 import { formatCop } from '../utils/format';
-import { JsonLd, absoluteUrl } from './seo';
+import { DEFAULT_OG_IMAGE, JsonLd, absoluteUrl } from './seo';
 
 /**
  * Constructores de datos estructurados (schema.org). Solo usan datos reales del negocio
@@ -27,10 +27,11 @@ export function storeSchema(): JsonLd {
     '@type': 'Store',
     '@id': STORE_ID,
     name: SITE.name,
+    slogan: SITE.slogan,
     url: `${SITE.url}/`,
     description: SITE.description,
     logo: absoluteUrl('/og/logo.png'),
-    image: absoluteUrl('/og/mundball.jpg'),
+    image: absoluteUrl(DEFAULT_OG_IMAGE),
     email: contact.email,
     telephone: `+${contact.whatsapp}`,
     priceRange: `${formatCop(LOWEST_PRICE)} – ${formatCop(HIGHEST_COLLECTION_PRICE)}`,
@@ -61,6 +62,7 @@ export function websiteSchema(): JsonLd {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: SITE.name,
+    description: SITE.description,
     url: `${SITE.url}/`,
     inLanguage: 'es-CO',
     publisher: { '@id': STORE_ID },
@@ -118,7 +120,7 @@ export function productSchema(ball: Ball): JsonLd {
     description: `${ball.tagline} ${ball.story[0]}`,
     // Imagen para compartir (1200 × 630) y foto cuadrada del balón (768 × 768).
     image: [absoluteUrl(`/og/${ball.slug}.jpg`), absoluteUrl(`/balls/${ball.slug}.webp`)],
-    sku: `MB-${year}`,
+    sku: `${SITE.skuPrefix}-${year}`,
     brand: { '@type': 'Brand', name: SITE.name },
     category: 'Coleccionables de fútbol',
     url,
@@ -141,7 +143,7 @@ export function productSchema(ball: Ball): JsonLd {
       '@type': 'Offer',
       name: presentation.name,
       description: presentation.datasheet.detail,
-      sku: `MB-${year}-${presentation.id.toUpperCase()}`,
+      sku: `${SITE.skuPrefix}-${year}-${presentation.id.toUpperCase()}`,
       url,
       price: presentation.price,
       priceCurrency: 'COP',
@@ -168,8 +170,8 @@ export function collectionSchema(): JsonLd {
     '@id': `${SITE.url}/#coleccion`,
     name: `Colección completa: réplicas mini de los ${BALLS.length} balones de los Mundiales`,
     description: COLLECTIONS.map((collection) => collection.description).join(' '),
-    image: absoluteUrl('/og/mundball.jpg'),
-    sku: 'MB-COLECCION',
+    image: absoluteUrl(DEFAULT_OG_IMAGE),
+    sku: `${SITE.skuPrefix}-COLECCION`,
     brand: { '@type': 'Brand', name: SITE.name },
     category: 'Coleccionables de fútbol',
     url,
@@ -177,7 +179,7 @@ export function collectionSchema(): JsonLd {
       '@type': 'Offer',
       name: collection.name,
       description: collection.includes.join(', '),
-      sku: `MB-COLECCION-${collection.id.toUpperCase()}`,
+      sku: `${SITE.skuPrefix}-COLECCION-${collection.id.toUpperCase()}`,
       url,
       price: collectionPrice(collection),
       priceCurrency: 'COP',

@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { Ball } from '../../../core/models/ball.model';
+import { BRAND_COLORS } from '../../../core/config/brand';
+import { SITE } from '../../../core/config/site.config';
 import { BALL_RADIUS, createBallMeshAsync } from './ball-model';
 import { BallDesign, GIFT_BALL_DESIGN, GIFT_BALL_SLUG, designFor } from './ball-designs';
 import { loadBallTextures } from './ball-textures';
@@ -238,12 +240,12 @@ function drawPlaque(slot: Ball | GiftSlot): HTMLCanvasElement {
   ctx.textBaseline = 'alphabetic';
 
   if (!('slug' in slot)) {
-    ctx.fillStyle = '#0b2a1f';
+    ctx.fillStyle = BRAND_COLORS.pitch;
     ctx.fillRect(10, 10, PLAQUE_W - 20, PLAQUE_H - 20);
-    ctx.fillStyle = '#f5c518';
+    ctx.fillStyle = BRAND_COLORS.gold;
     fit(ctx, 'BALÓN DE OBSEQUIO', PLAQUE_W / 2, 84, PLAQUE_W - 80, 54, '700');
-    ctx.fillStyle = '#eef1ea';
-    fit(ctx, 'Colección MundBall · 1930 – 2026', PLAQUE_W / 2, 132, PLAQUE_W - 80, 30, '400');
+    ctx.fillStyle = BRAND_COLORS.chalk;
+    fit(ctx, `Colección ${SITE.name} · 1930 – 2026`, PLAQUE_W / 2, 132, PLAQUE_W - 80, 30, '400');
     return canvas;
   }
 

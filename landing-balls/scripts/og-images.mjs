@@ -68,7 +68,7 @@ const server = spawn(process.execPath, [serverEntry], {
   env: { ...process.env, PORT: String(PORT) },
   stdio: 'ignore',
 });
-const profile = mkdtempSync(join(tmpdir(), 'mundball-og-'));
+const profile = mkdtempSync(join(tmpdir(), 'futgallery-og-'));
 const debugPort = 9333;
 const chrome = spawn(
   chromePath,
@@ -85,7 +85,7 @@ try {
   const ballSlugs = await ballSlugsFrom(sitemap);
   const jobs = [
     { slug: 'logo', width: 512, height: 512 },
-    { slug: 'mundball', width: 1200, height: 630 },
+    { slug: 'general', width: 1200, height: 630 },
     { slug: 'regalos', width: 1200, height: 630 },
     ...ballSlugs.map((slug) => ({ slug, width: 1200, height: 630 })),
   ];

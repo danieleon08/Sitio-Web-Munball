@@ -1,26 +1,33 @@
 /**
- * Datos del negocio. Todo lo que cambie de MundBall (contacto, envíos, caja)
+ * Datos del negocio. Todo lo que cambie de FutGallery (marca, contacto, envíos, caja)
  * se edita aquí y se refleja en toda la landing, el SEO, el sitemap y el llms.txt.
+ * Colores y tipografías: src/styles.css (tokens) y core/config/brand.ts (canvas).
  *
- * TODO(MundBall): reemplaza los valores marcados como placeholder o supuesto.
+ * TODO(FutGallery): reemplaza los valores marcados como placeholder o supuesto.
  * Ver docs/seo-brief.md.
  */
 export const SITE = {
-  name: 'MundBall',
-  /** Dominio de producción, sin barra final. Se usa para canonical, sitemap y Open Graph. */
-  url: 'https://mundball.co', // placeholder
+  /** Nombre comercial. Aparece en títulos, schema.org, mensajes de WhatsApp y textos legales. */
+  name: 'FutGallery',
+  /** Eslogan: footer, imagen para compartir, llms.txt y schema.org. */
+  slogan: 'Colecciona la historia del fútbol', // supuesto: provisional hasta definir el definitivo
+  /** Prefijo de los SKU del schema.org (FG-2014, FG-COLECCION…). */
+  skuPrefix: 'FG',
+  /** Dominio de producción, sin barra final. Se usa para canonical, sitemap, Open Graph y el QR del sticker. */
+  url: 'https://futgallery.com.co', // placeholder
+  /** Descripción general del negocio (meta description por defecto y schema.org). */
   description:
-    'Réplicas exactas en miniatura de los balones de todos los Mundiales, en caja de colección con su historia. Envíos a toda Colombia.',
+    'Tienda de coleccionables de fútbol: réplicas en miniatura de los balones de todos los Mundiales, en caja de colección con su historia. Envíos a toda Colombia.',
   locale: 'es_CO',
   /** Fecha de la última edición del catálogo o los textos (lastmod del sitemap). */
-  contentUpdated: '2026-12-06',
+  contentUpdated: '2026-12-07',
 
   contact: {
     /** Número de WhatsApp con indicativo y sin signos: 57 + número. */
     whatsapp: '573182018778',
     whatsappDisplay: '+57 318 201 8778',
     email: 'dflp2005@gmail.com',
-    instagram: 'mundball', // placeholder, sin @
+    instagram: 'futgallery', // placeholder, sin @
     city: 'Bogotá, Colombia',
     hours: 'Lunes a sábado, 9:00 a. m. – 7:00 p. m.', // supuesto
   },

@@ -18,7 +18,7 @@ Contenedor node:24-alpine · usuario sin root · PORT=4000
    node dist/landing-balls/server/server.mjs
    │   (Express + Angular SSR: 48 rutas prerenderizadas, 301, 404, sitemap, llms.txt)
    ▼
-Proxy de Dokploy (Traefik) · TLS Let's Encrypt · mundball.co + www.mundball.co
+Proxy de Dokploy (Traefik) · TLS Let's Encrypt · futgallery.com.co + www.futgallery.com.co
    ▼
 Visitantes, Google y bots de IA
 ```
@@ -28,8 +28,8 @@ Visitantes, Google y bots de IA
 | Imagen | `Dockerfile` (nuevo, raíz del repo) | Plantilla del kit `ng-new-project/templates/Dockerfile.ssr`, con `__APP_NAME__` = `landing-balls` |
 | Exclusiones | `.dockerignore` (nuevo) | Plantilla del kit (excluye `node_modules`, `dist`, `.git`, `.env*`, `.claude`, `CLAUDE.md`) |
 | Servidor | `src/server.ts` | Existente: estáticos con caché de 1 año + SSR |
-| Hosts permitidos | `angular.json` → `security.allowedHosts` | Existente: `mundball.co`, `www.mundball.co`, `localhost` |
-| Dominio | `SITE.url`, `public/robots.txt`, `allowedHosts` | Existente (placeholder `https://mundball.co`) |
+| Hosts permitidos | `angular.json` → `security.allowedHosts` | Existente: `futgallery.com.co`, `www.futgallery.com.co`, `localhost` |
+| Dominio | `SITE.url`, `public/robots.txt`, `allowedHosts` | Existente (placeholder `https://futgallery.com.co`) |
 | Servicio | Panel de Dokploy | Manual, documentado en T8 |
 
 ## 2. Datos y configuración
@@ -72,7 +72,7 @@ si el smoke test falla → en Dokploy, volver a desplegar el commit anterior que
 | Elemento | Valor |
 |---|---|
 | Puerto del contenedor | 4000 (`EXPOSE 4000`) |
-| Dominios | `mundball.co` y `www.mundball.co` [NECESITA ACLARACIÓN: dominio real y cuál es el canónico] |
+| Dominios | `futgallery.com.co` y `www.futgallery.com.co` [NECESITA ACLARACIÓN: dominio real y cuál es el canónico] |
 | HTTPS | Obligatorio; HTTP → HTTPS con 301 |
 | Caché | Estáticos `max-age=1y`; `sitemap.xml` y `llms.txt` `max-age=3600`; HTML prerenderizado según Angular SSR |
 | Health check | `GET http://localhost:4000/` → 200 (`localhost` ya está en `allowedHosts`) |
@@ -104,7 +104,7 @@ si el smoke test falla → en Dokploy, volver a desplegar el commit anterior que
 | Riesgo | Mitigación |
 |---|---|
 | Archivos de `public/` sin hash (imágenes OG y fotos de balones) con caché de 1 año: un cambio de imagen no llegaría a los navegadores | Revisar en T5 si hay que bajar el `maxAge` de los archivos sin hash o versionar sus nombres [NECESITA ACLARACIÓN] |
-| Dominio real distinto de `mundball.co` | D-4 reduce los cambios; T3 actualiza `allowedHosts` |
+| Dominio real distinto de `futgallery.com.co` | D-4 reduce los cambios; T3 actualiza `allowedHosts` |
 | Publicar datos sin confirmar | La puerta de publicación (§3) bloquea el deploy |
 | El rendimiento de la spec 001 sigue por debajo de 90 | La puerta exige `/verify release` en verde: la spec 002 depende de cerrar B-2 de la spec 001 |
 

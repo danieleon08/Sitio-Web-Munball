@@ -2,14 +2,14 @@
   @case ('logo') {
     <div class="og og--logo" data-og-ready>
       <svg viewBox="0 0 32 32" class="logo-mark" aria-hidden="true">
-        <circle cx="16" cy="16" r="13.5" fill="#eef1ea" />
-        <path d="M16 9.6l6 4.4-2.3 7h-7.4L10 14z" fill="#0e1a15" />
-        <path d="M16 2.5v7.1M22 14l6.5-2M19.7 21l4 5.6M12.3 21l-4 5.6M10 14l-6.5-2" stroke="#0e1a15" stroke-width="1.6" stroke-linecap="round" />
-        <circle cx="16" cy="16" r="13.5" fill="none" stroke="#f5c518" stroke-width="2" />
+        <circle cx="16" cy="16" r="13.5" fill="var(--chalk-50)" />
+        <path d="M16 9.6l6 4.4-2.3 7h-7.4L10 14z" fill="var(--ink)" />
+        <path d="M16 2.5v7.1M22 14l6.5-2M19.7 21l4 5.6M12.3 21l-4 5.6M10 14l-6.5-2" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="16" cy="16" r="13.5" fill="none" stroke="var(--card)" stroke-width="2" />
       </svg>
     </div>
   }
-  @case ('mundball') {
+  @case ('general') {
     <div class="og og--wide" data-og-ready>
       <div class="balls">
         @for (item of row; track item.slug) {

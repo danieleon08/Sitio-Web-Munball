@@ -19,7 +19,8 @@ export interface PageSeo {
   jsonLd?: JsonLd | JsonLd[];
 }
 
-export const DEFAULT_OG_IMAGE = '/og/mundball.jpg';
+/** Imagen general para compartir (la genera `npm run og` desde /og/general). */
+export const DEFAULT_OG_IMAGE = '/og/general.jpg';
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 /** URL absoluta a partir de una ruta del sitio. */
