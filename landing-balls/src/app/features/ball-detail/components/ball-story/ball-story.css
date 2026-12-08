@@ -30,3 +30,83 @@
   line-height: 0.8;
   color: var(--gold-deep);
 }
+
+/* ---------- Foto del balón original (ficha de museo) ---------- */
+
+.story {
+  container-type: inline-size;
+}
+
+.original {
+  /* Lado de la foto: 24rem como máximo y nunca más que su tamaño real (las de los años 50 son pequeñas) */
+  --frame-max: min(24rem, var(--native-size, 24rem));
+
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  max-inline-size: 40rem;
+}
+
+.original__frame {
+  inline-size: min(100%, var(--frame-max));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--white);
+  box-shadow: var(--shadow-2);
+}
+
+.original__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.original__caption {
+  display: grid;
+  gap: 0.45rem;
+  align-content: end;
+  padding-block-start: 1rem;
+  border-block-start: 2px solid var(--ink);
+}
+
+.original__label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.original__text {
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+.original__credit {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.original__credit a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  text-underline-offset: 3px;
+}
+
+.original__credit a:hover {
+  color: var(--ink);
+}
+
+/* Con espacio suficiente, la foto y su ficha van lado a lado, como en una vitrina */
+@container (min-width: 34rem) {
+  .original {
+    grid-template-columns: var(--frame-max) minmax(12rem, 1fr);
+    align-items: end;
+    gap: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  }
+}

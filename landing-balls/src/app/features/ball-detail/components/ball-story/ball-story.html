@@ -6,4 +6,35 @@
       <p>{{ paragraph }}</p>
     }
   </div>
+
+  @if (photo(); as photo) {
+    <!-- La foto nunca se muestra más grande que su tamaño real: así no se ve borrosa -->
+    <figure class="original" [style.--native-size]="photo.width + 'px'">
+      <div class="original__frame">
+        <img
+          class="original__img"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          [width]="photo.width"
+          [height]="photo.height"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="original__caption">
+        <span class="original__label">El balón original · {{ ball().worldCup.year }}</span>
+        <span class="original__text">{{ photo.caption }}</span>
+        <small class="original__credit">
+          Foto: {{ photo.credit.author }} ·
+          @if (photo.credit.licenseUrl; as url) {
+            <a [href]="url" target="_blank" rel="noopener license">{{ photo.credit.license }}</a>
+          } @else {
+            {{ photo.credit.license }}
+          }
+          ·
+          <a [href]="photo.credit.sourceUrl" target="_blank" rel="noopener">Wikimedia Commons</a>
+        </small>
+      </figcaption>
+    </figure>
+  }
 </section>

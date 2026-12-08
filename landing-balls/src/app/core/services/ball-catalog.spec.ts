@@ -59,6 +59,21 @@ describe('BallCatalog', () => {
     expect(catalog.neighbors(catalog.all[0].slug).prev).toBeUndefined();
   });
 
+  it('cada Mundial tiene la foto de su balón original, cuadrada y con crédito de Commons', () => {
+    for (const ball of catalog.all) {
+      const photo = catalog.originalPhoto(ball.slug);
+      expect(photo, ball.slug).toBeDefined();
+      expect(photo!.src).toBe(`/originals/${ball.slug}.webp`);
+      expect(photo!.width).toBe(photo!.height);
+      expect(photo!.alt.length, ball.slug).toBeGreaterThan(20);
+      expect(photo!.caption.length, ball.slug).toBeGreaterThan(20);
+      expect(photo!.credit.author, ball.slug).toBeTruthy();
+      expect(photo!.credit.license, ball.slug).toBeTruthy();
+      expect(photo!.credit.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    }
+    expect(catalog.originalPhoto('no-existe')).toBeUndefined();
+  });
+
   it('normaliza texto', () => {
     expect(normalize('  Ñandú MÉXICO ')).toBe('nandu mexico');
   });

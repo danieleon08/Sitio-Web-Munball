@@ -92,6 +92,12 @@ export interface FactMedia {
   image: FactImage;
 }
 
+/** Foto del balón original del Mundial; va debajo de la historia en las dos fichas del balón. */
+export interface OriginalBallPhoto extends FactImage {
+  /** Pie de foto: qué balón exacto se ve (y dónde está, si es de un museo). */
+  caption: string;
+}
+
 /** Dato curioso completo, listo para mostrar. */
 export interface BallFact extends FactMedia {
   text: string;
