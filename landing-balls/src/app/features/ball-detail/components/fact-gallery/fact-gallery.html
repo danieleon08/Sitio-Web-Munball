@@ -17,7 +17,10 @@
         </h2>
       </header>
 
-      <canvas #canvas class="canvas" aria-hidden="true"></canvas>
+      <!-- Un lienzo por balón: al cambiar de balón se crea uno nuevo para la tira nueva -->
+      @for (slug of [ball().slug]; track slug) {
+        <canvas #canvas class="canvas" aria-hidden="true"></canvas>
+      }
 
       @if (live()) {
         <div class="controls">
