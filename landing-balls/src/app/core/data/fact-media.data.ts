@@ -55,6 +55,36 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Un estadio para el centenario',
+      image: {
+        src: '/facts/uruguay-1930-tiento-t-model-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Vista aérea en blanco y negro del Estadio Centenario de Montevideo, lleno durante la final de 1930',
+        credit: {
+          author: 'autor desconocido',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Centenario_durante_la_final_del_primer_Campeonato_Mundial_de_F%C3%BAtbol_change.jpg',
+        },
+      },
+    },
+    {
+      title: 'El primer gol',
+      image: {
+        src: '/facts/uruguay-1930-tiento-t-model-4.webp',
+        width: 1037,
+        height: 701,
+        alt: 'Foto de equipo de la selección de Francia en el Mundial de 1930, con Lucien Laurent entre sus jugadores',
+        credit: {
+          author: 'autor desconocido',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:L%27%C3%A9quipe_de_France_de_football_%C3%A0_la_Coupe_du_monde_1930_(face_%C3%A0_l%27Argentine).jpg',
+        },
+      },
+    },
   ],
   'italia-1934-federale-102': [
     {
@@ -103,6 +133,36 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Gol en la prórroga',
+      image: {
+        src: '/facts/italia-1934-federale-102-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'La selección de Italia formada en Roma antes de su debut en el Mundial de 1934',
+        credit: {
+          author: 'AFP',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Calcio_Italia_vs_Cecoslovacchia_WC_1934.jpg',
+        },
+      },
+    },
+    {
+      title: 'El goleador checo',
+      image: {
+        src: '/facts/italia-1934-federale-102-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Retrato en blanco y negro del delantero checoslovaco Oldřich Nejedlý',
+        credit: {
+          author: 'Agence Rol',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Nejedly_(Prague)_(joueur_de_football)_-_btv1b53294303d.jpg',
+        },
+      },
+    },
   ],
   'francia-1938-allen': [
     {
@@ -148,6 +208,35 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Dos veces campeón',
+      image: {
+        src: '/facts/francia-1938-allen-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Vittorio Pozzo, de traje, junto a sus jugadores antes de la prórroga de la final de 1934',
+        credit: {
+          author: 'autor desconocido',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:1934_FIFA_World_Cup_Final_-_Italy_v_Czechoslovakia_-_Pozzo,_Monzeglio,_Bertolini,_Combi,_Monti_and_Carcano.jpg',
+        },
+      },
+    },
+    {
+      title: 'La Copa escondida',
+      image: {
+        src: '/facts/francia-1938-allen-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Réplica dorada de la Copa Jules Rimet en una vitrina del Museo Nacional del Fútbol de Inglaterra',
+        credit: {
+          author: 'autor desconocido',
+          license: 'Dominio público',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jules_Rimet_trophy_replica.jpg',
+        },
+      },
+    },
   ],
   'brasil-1950-duplo-t': [
     {
@@ -190,6 +279,36 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           license: 'Dominio público',
           sourceUrl:
             'https://commons.wikimedia.org/wiki/File:Gol_de_Fria%C3%A7a_na_Copa_do_Mundo_de_1950.tif',
+        },
+      },
+    },
+    {
+      title: 'La gran sorpresa',
+      image: {
+        src: '/facts/brasil-1950-duplo-t-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Jugada frente al arco en el partido Inglaterra-Estados Unidos del Mundial de 1950',
+        credit: {
+          author: 'autor desconocido',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:England_v_USA_-_1950_FIFA_World_Cup_01.jpg',
+        },
+      },
+    },
+    {
+      title: 'Ademir, goleador',
+      image: {
+        src: '/facts/brasil-1950-duplo-t-4.webp',
+        width: 945,
+        height: 639,
+        alt: 'Ilustración de la revista Estadio con Ademir de Menezes, delantero de Brasil, con la camiseta blanca',
+        credit: {
+          author: 'revista Estadio',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Ademir_de_Menezes,_Estadio,_1950-08-05_(377).jpg',
         },
       },
     },
@@ -243,6 +362,38 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'El Milagro de Berna',
+      image: {
+        src: '/facts/suiza-1954-swiss-world-champion-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Helmut Rahn, a la derecha, disputa el balón en un partido de liga en los Países Bajos',
+        credit: {
+          author: 'Wim van Rossem / Anefo',
+          license: 'CC0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:SC_Enschede_tegen_DOS_3-2_Helmuth_Rahn_(rechts)_in_duel_met_Okhuisen_(DOS),_Bestanddeelnr_911-5201.jpg',
+        },
+      },
+    },
+    {
+      title: 'Once goles de Kocsis',
+      image: {
+        src: '/facts/suiza-1954-swiss-world-champion-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Foto de equipo del «Equipo de Oro» de Hungría en los años 50, con Kocsis y Puskás',
+        credit: {
+          author: 'Fortepan / Erky-Nagy Tibor',
+          license: 'CC BY-SA 3.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Az_Aranycsapat._L%C3%B3r%C3%A1nt_Gyula,_Buz%C3%A1nszky_Jen%C5%91,_Hidegk%C3%BAti_N%C3%A1ndor,_Kocsis_S%C3%A1ndor,_Zakari%C3%A1s_J%C3%B3zsef,_Czibor_Zolt%C3%A1n,_Bozsik_J%C3%B3zsef,_Budai_II_L%C3%A1szl%C3%B3,_guggol-_Lantos_Mih%C3%A1ly,_Pusk%C3%A1s_Ferenc,_Grosics_Gyula._Fortepan_6671.jpg',
+        },
+      },
+    },
   ],
   'suecia-1958-top-star': [
     {
@@ -290,6 +441,35 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Pelé y Garrincha',
+      image: {
+        src: '/facts/suecia-1958-top-star-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Portada de la revista El Gráfico con Garrincha y la camiseta amarilla de Brasil',
+        credit: {
+          author: 'revista El Gráfico',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Garrincha_(Brasil)_-_El_Gr%C3%A1fico_2233.jpg',
+        },
+      },
+    },
+    {
+      title: 'La Copa en alto',
+      image: {
+        src: '/facts/suecia-1958-top-star-4.webp',
+        width: 1162,
+        height: 785,
+        alt: 'Vavá, Bellini y Orlando, campeones del mundo en 1958, con la camiseta del Vasco da Gama',
+        credit: {
+          author: 'autor desconocido',
+          license: 'Dominio público',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:VavaBelliniOrlandoVasco.jpg',
+        },
+      },
+    },
   ],
   'chile-1962-crack': [
     {
@@ -332,6 +512,36 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           author: 'autor desconocido',
           license: 'Dominio público',
           sourceUrl: 'https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Dittborn_1962.jpg',
+        },
+      },
+    },
+    {
+      title: 'Bicampeón sin Pelé',
+      image: {
+        src: '/facts/chile-1962-crack-3.webp',
+        width: 945,
+        height: 639,
+        alt: 'Portada de la revista Estadio con el capitán de Brasil levantando la Copa Jules Rimet en 1962',
+        credit: {
+          author: 'revista Estadio',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Brasil_campe%C3%B3n_en_el_Mundial_1962,_Estadio,_1962-07-05_(997).jpg',
+        },
+      },
+    },
+    {
+      title: 'Chile, tercero',
+      image: {
+        src: '/facts/chile-1962-crack-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Portada de la revista Estadio con Leonel Sánchez, delantero de Chile, con la camiseta roja',
+        credit: {
+          author: 'revista Estadio',
+          license: 'Dominio público',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Leonel_S%C3%A1nchez,_Estadio,_1961-04-27_(935).jpg',
         },
       },
     },
@@ -382,6 +592,36 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'El gol fantasma',
+      image: {
+        src: '/facts/inglaterra-1966-challenge-4-star-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'El antiguo estadio de Wembley con las tribunas vacías, antes de su demolición',
+        credit: {
+          author: 'Geni',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Old_Wembley_Stadium_empty2rescan.jpg',
+        },
+      },
+    },
+    {
+      title: 'Moore y la Reina',
+      image: {
+        src: '/facts/inglaterra-1966-challenge-4-star-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Estatua de bronce de Bobby Moore frente al nuevo estadio de Wembley',
+        credit: {
+          author: 'Steve Fair',
+          license: 'CC BY 2.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Bobby_Moore_statue,_Wembley_(5).jpg',
+        },
+      },
+    },
   ],
   'mexico-1970-telstar': [
     {
@@ -426,6 +666,35 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           author: 'autor desconocido',
           license: 'Dominio público',
           sourceUrl: 'https://commons.wikimedia.org/wiki/File:Brazil_1970.JPG',
+        },
+      },
+    },
+    {
+      title: 'El Mundial en color',
+      image: {
+        src: '/facts/mexico-1970-telstar-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Interior del Estadio Azteca de Ciudad de México lleno de gente',
+        credit: {
+          author: 'Carlos Valenzuela',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Estadio_Azteca1706_Intp1.jpg',
+        },
+      },
+    },
+    {
+      title: 'Tres veces Pelé',
+      image: {
+        src: '/facts/mexico-1970-telstar-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Pelé, en hombros de hinchas y compañeros, celebra el título de 1970',
+        credit: {
+          author: 'Associated Press',
+          license: 'Dominio público',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pele_celebrating_1970.jpg',
         },
       },
     },
@@ -477,6 +746,38 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'El giro de Cruyff',
+      image: {
+        src: '/facts/alemania-1974-telstar-durlast-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Johan Cruyff con el balón en el partido Países Bajos-Suecia del Mundial de 1974',
+        credit: {
+          author: 'Rob Mieremet / Anefo',
+          license: 'CC0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:WK_74,_Nederland_tegen_Zweden_0-0,_Johan_Cruijff_in_actie,_Bestanddeelnr_927-2680.jpg',
+        },
+      },
+    },
+    {
+      title: 'El Káiser',
+      image: {
+        src: '/facts/alemania-1974-telstar-durlast-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Franz Beckenbauer, capitán de Alemania Occidental, junto al presidente de la FIFA, Stanley Rous, tras la final de 1974',
+        credit: {
+          author: 'Bert Verhoeff / Anefo',
+          license: 'CC0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Finale_wereldkampioenschap_voetbal_1974_in_Munchen,_West_Duitsland_tegen_Nederla,_Franz_Beckenbauer_Stanley_Rous.jpg',
+        },
+      },
+    },
   ],
   'argentina-1978-tango': [
     {
@@ -521,6 +822,37 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
           sourceUrl:
             'https://commons.wikimedia.org/wiki/File:Extra_vlucht_supporters_naar_WK_finale_in_Argentinie_vanaf_Schiphol_met_sticker,_Bestanddeelnr_929-7858.jpg',
+        },
+      },
+    },
+    {
+      title: 'Campeón en casa',
+      image: {
+        src: '/facts/argentina-1978-tango-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Panorámica nocturna del estadio Monumental de River Plate, en Buenos Aires, lleno',
+        credit: {
+          author: 'Innoverdrive',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:River_Plate_FC_Monumental_Stadium_panorama.jpg',
+        },
+      },
+    },
+    {
+      title: 'A centímetros',
+      image: {
+        src: '/facts/argentina-1978-tango-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Retrato de Rob Rensenbrink, delantero de Países Bajos',
+        credit: {
+          author: 'Hans Peters / Anefo',
+          license: 'CC0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Rob_Rensenbrink_(1978).jpg',
         },
       },
     },
@@ -571,6 +903,37 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Campeón a los 40',
+      image: {
+        src: '/facts/espana-1982-tango-espana-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Retrato en blanco y negro de Dino Zoff, arquero y capitán de Italia, de abrigo y corbata',
+        credit: {
+          author: 'Eric Koch / Anefo',
+          license: 'CC BY-SA 3.0 nl',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dino_Zoff,_1970.jpg',
+        },
+      },
+    },
+    {
+      title: 'Final en el Bernabéu',
+      image: {
+        src: '/facts/espana-1982-tango-espana-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Interior del estadio Santiago Bernabéu de Madrid iluminado durante un partido',
+        credit: {
+          author: 'David Cornejo',
+          license: 'CC BY-SA 2.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_03.jpg',
+        },
+      },
+    },
   ],
   'mexico-1986-azteca': [
     {
@@ -613,6 +976,35 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           author: 'autor desconocido',
           license: 'Dominio público',
           sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mexico_1986_ceremonia_inaugural.jpg',
+        },
+      },
+    },
+    {
+      title: 'El gol del título',
+      image: {
+        src: '/facts/mexico-1986-azteca-3.webp',
+        width: 1140,
+        height: 770,
+        alt: 'Jorge Burruchaga define frente al arquero alemán en la final del Mundial de 1986',
+        credit: {
+          author: 'autor desconocido',
+          license: 'Dominio público',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Burruchaga_goal_germany.jpg',
+        },
+      },
+    },
+    {
+      title: 'Lineker, goleador',
+      image: {
+        src: '/facts/mexico-1986-azteca-4.webp',
+        width: 884,
+        height: 597,
+        alt: 'Retrato de Gary Lineker, exdelantero de Inglaterra, sonriente',
+        credit: {
+          author: 'Liton Ali',
+          license: 'CC BY 2.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gary_Lineker_(cropped).jpg',
         },
       },
     },
@@ -664,6 +1056,37 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Las noches de Totò',
+      image: {
+        src: '/facts/italia-1990-etrusco-unico-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Camiseta azul de la selección italiana que usó Schillaci en 1990, en una vitrina del Museo del Fútbol de Florencia',
+        credit: {
+          author: 'Sailko',
+          license: 'CC BY 3.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Maglia_di_toto_schillaci_indossata_in_italia-svizzera_il_31-03-1990,_01.JPG',
+        },
+      },
+    },
+    {
+      title: 'Penal en Roma',
+      image: {
+        src: '/facts/italia-1990-etrusco-unico-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Interior del Estadio Olímpico de Roma iluminado, con la cancha y sus tribunas',
+        credit: {
+          author: 'Alexdevil',
+          license: 'CC BY-SA 3.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Stadio_Olimpico_Roma.jpg',
+        },
+      },
+    },
   ],
   'estados-unidos-1994-questra': [
     {
@@ -708,6 +1131,38 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           license: 'CC BY-SA 3.0',
           licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
           sourceUrl: 'https://commons.wikimedia.org/wiki/File:WorldCup1994GiantsStadiumQF.jpg',
+        },
+      },
+    },
+    {
+      title: 'Romário, el mejor',
+      image: {
+        src: '/facts/estados-unidos-1994-questra-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Romário, con la camiseta amarilla de Brasil, saluda a los hinchas desde la tribuna',
+        credit: {
+          author: 'Bryan Berlin',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Rom%C3%A1rio_Brazil_V_Morocco_13_June_2026-28.jpg',
+        },
+      },
+    },
+    {
+      title: 'Final en el Rose Bowl',
+      image: {
+        src: '/facts/estados-unidos-1994-questra-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Vista aérea del estadio Rose Bowl de Pasadena, rodeado de árboles',
+        credit: {
+          author: 'Ted Eytan',
+          license: 'CC BY-SA 2.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:2018.06.17_Over_the_Rose_Bowl,_Pasadena,_CA_USA_0046_(42855686701).jpg',
         },
       },
     },
@@ -759,6 +1214,36 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Croacia debutante',
+      image: {
+        src: '/facts/francia-1998-tricolore-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Davor Šuker, a la derecha, de traje en un acto oficial',
+        credit: {
+          author: 'Zureks',
+          license: 'CC BY-SA 3.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Davor_%C5%A0uker.jpg',
+        },
+      },
+    },
+    {
+      title: 'Un estadio para la final',
+      image: {
+        src: '/facts/francia-1998-tricolore-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Interior del Stade de France lleno durante un partido nocturno',
+        credit: {
+          author: 'Darthvadrouw',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:StadeFranceNationsLeague2018.jpg',
+        },
+      },
+    },
   ],
   'corea-japon-2002-fevernova': [
     {
@@ -807,6 +1292,38 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Tres finales seguidas',
+      image: {
+        src: '/facts/corea-japon-2002-fevernova-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Cafu, excapitán de Brasil, habla por un micrófono',
+        credit: {
+          author: 'Valter Campanato / Agência Brasil',
+          license: 'CC BY 3.0 br',
+          licenseUrl: 'https://creativecommons.org/licenses/by/3.0/br/deed.en',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Exposi%C3%A7%C3%A3o_Brasil,_um_pa%C3%ADs,_um_mundo_-_Cafu.jpg',
+        },
+      },
+    },
+    {
+      title: 'Un arquero, Balón de Oro',
+      image: {
+        src: '/facts/corea-japon-2002-fevernova-4.webp',
+        width: 1184,
+        height: 800,
+        alt: 'Oliver Kahn saluda a la tribuna en su partido de despedida con el Bayern de Múnich',
+        credit: {
+          author: 'gowestphoto',
+          license: 'CC BY 2.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Oliver_Kahn_of_Munich,_September_2,_2008.jpg',
+        },
+      },
+    },
   ],
   'alemania-2006-teamgeist': [
     {
@@ -850,6 +1367,38 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           license: 'CC BY 3.0',
           licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
           sourceUrl: 'https://commons.wikimedia.org/wiki/File:Miroslav_Klose_2014.jpg',
+        },
+      },
+    },
+    {
+      title: 'Final en Berlín',
+      image: {
+        src: '/facts/alemania-2006-teamgeist-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Interior del Estadio Olímpico de Berlín visto desde la puerta del maratón, con el pebetero',
+        credit: {
+          author: 'Jan Künzel',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Olympiastadion_Berlin_Innenansicht.jpg',
+        },
+      },
+    },
+    {
+      title: 'Cannavaro',
+      image: {
+        src: '/facts/alemania-2006-teamgeist-4.webp',
+        width: 757,
+        height: 512,
+        alt: 'Fabio Cannavaro, de espaldas, con la camiseta azul de Italia en la final de 2006',
+        credit: {
+          author: 'David Ruddell',
+          license: 'CC BY 2.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Fabio_Cannavaro_in_world_cup_2006.jpg',
         },
       },
     },
@@ -902,6 +1451,37 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'El gol de Iniesta',
+      image: {
+        src: '/facts/sudafrica-2010-jabulani-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Andrés Iniesta, con la camiseta roja de España, conduce el balón ante el chileno Gary Medel',
+        credit: {
+          author: 'Clément Bucco-Lechat',
+          license: 'CC BY-SA 3.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Spain_-_Chile_-_10-09-2013_-_Geneva_-_Gary_Medel_and_Andres_Iniesta.jpg',
+        },
+      },
+    },
+    {
+      title: 'El sonido del Mundial',
+      image: {
+        src: '/facts/sudafrica-2010-jabulani-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Hinchas de Bélgica en la calle, uno de ellos soplando una vuvuzela roja',
+        credit: {
+          author: 'Jamain',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Football_(soccer)_supporter_J3b.jpg',
+        },
+      },
+    },
   ],
   'brasil-2014-brazuca': [
     {
@@ -947,6 +1527,37 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           licenseUrl: 'https://creativecommons.org/licenses/by/3.0/br/deed.en',
           sourceUrl:
             'https://commons.wikimedia.org/wiki/File:Germany_and_Argentina_face_off_in_the_final_of_the_World_Cup_2014_04.jpg',
+        },
+      },
+    },
+    {
+      title: 'El 7-1',
+      image: {
+        src: '/facts/brasil-2014-brazuca-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Vista aérea del estadio Mineirão de Belo Horizonte',
+        credit: {
+          author: 'Rodrigo Lima / Portal da Copa',
+          license: 'CC BY 2.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mineir%C3%A3o_A%C3%A9rea.jpg',
+        },
+      },
+    },
+    {
+      title: 'Götze en la prórroga',
+      image: {
+        src: '/facts/brasil-2014-brazuca-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Mario Götze con la camiseta blanca de Alemania',
+        credit: {
+          author: 'Steindy',
+          license: 'CC BY-SA 3.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Mario_G%C3%B6tze,_Germany_national_football_team_(05).jpg',
         },
       },
     },
@@ -999,6 +1610,37 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
         },
       },
     },
+    {
+      title: 'Modrić, el mejor',
+      image: {
+        src: '/facts/rusia-2018-telstar-18-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Luka Modrić y Kylian Mbappé posan con los premios al mejor jugador y al mejor jugador joven de Rusia 2018',
+        credit: {
+          author: 'Эдгар Брещанов',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_and_Luka_Modri%C4%87_receive_the_award_for_the_best_young_player_and_best_player_in_the_2018_World_Cup_respectively.jpg',
+        },
+      },
+    },
+    {
+      title: 'Final en Luzhniki',
+      image: {
+        src: '/facts/rusia-2018-telstar-18-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'El estadio Luzhniki de Moscú visto desde lo alto, rodeado de árboles',
+        credit: {
+          author: 'Vyacheslav Argenberg',
+          license: 'CC BY 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Luzhniki_Stadium,_Moscow,_Russia.jpg',
+        },
+      },
+    },
   ],
   'catar-2022-al-rihla': [
     {
@@ -1045,6 +1687,38 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
           sourceUrl:
             'https://commons.wikimedia.org/wiki/File:Argentina_3-3_Francia_-_Copa_Mundial_2022_-_Celebraci%C3%B3n_de_victoria.jpg',
+        },
+      },
+    },
+    {
+      title: 'Messi, campeón',
+      image: {
+        src: '/facts/catar-2022-al-rihla-3.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Lionel Messi con la camiseta de Argentina y el brazalete de capitán en Catar 2022',
+        credit: {
+          author: 'Hossein Zohrevand',
+          license: 'CC BY 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Lionel-Messi-Argentina-2022-FIFA-World-Cup_sharpness.jpg',
+        },
+      },
+    },
+    {
+      title: 'El Dibu en los penales',
+      image: {
+        src: '/facts/catar-2022-al-rihla-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Emiliano Martínez, arquero de Argentina, de espaldas con el número 23',
+        credit: {
+          author: 'Bryan Berlin',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Emiliano_Martinez_Argentina_v_Egypt_7_July_2026-120.jpg',
         },
       },
     },
@@ -1110,6 +1784,22 @@ export const FACT_MEDIA: Readonly<Record<string, readonly FactMedia[]>> = {
           licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
           sourceUrl:
             'https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_nocturna_del_Estadio_Azteca.jpg',
+        },
+      },
+    },
+    {
+      title: 'Final en Nueva Jersey',
+      image: {
+        src: '/facts/norteamerica-2026-trionda-4.webp',
+        width: 1200,
+        height: 811,
+        alt: 'Entrada del MetLife Stadium de Nueva Jersey bajo un cielo azul',
+        credit: {
+          author: 'Kenneth C. Zirkel',
+          license: 'CC BY-SA 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:MetLife_Stadium,_East_Rutherford_New_Jersey.jpg',
         },
       },
     },

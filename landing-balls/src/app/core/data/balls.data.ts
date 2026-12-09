@@ -58,6 +58,8 @@ export const BALLS: Ball[] = [
       'Es la única final de un Mundial jugada con dos balones distintos.',
       'Se cerraban con un cordón de cuero: cabecear justo sobre la costura dolía, y mucho.',
       'Con lluvia, el cuero absorbía agua y el balón se volvía notablemente más pesado.',
+      'Uruguay organizó el Mundial para celebrar los 100 años de su primera Constitución, y el Estadio Centenario se inauguró con el torneo ya en marcha.',
+      'El francés Lucien Laurent marcó el primer gol en la historia de los Mundiales, ante México, el 13 de julio de 1930.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero cosido a mano' },
@@ -97,6 +99,8 @@ export const BALLS: Ball[] = [
       'Fue el primer Mundial con eliminatorias previas: hubo que clasificarse para jugarlo.',
       'Uruguay, campeón vigente, no viajó a defender su título.',
       'La final se definió en tiempo extra, la primera en la historia que lo necesitó.',
+      'Angelo Schiavio marcó el 2-1 ante Checoslovaquia en el tiempo extra y le dio a Italia su primer título.',
+      'Oldřich Nejedlý, de Checoslovaquia, fue el goleador del torneo con 5 goles.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -136,6 +140,8 @@ export const BALLS: Ball[] = [
       'Tras este Mundial no hubo Copa hasta 1950: las ediciones de 1942 y 1946 se cancelaron.',
       'Leônidas da Silva, goleador del torneo, popularizó la chilena en Europa.',
       'Las Indias Orientales Neerlandesas (hoy Indonesia) fueron el primer equipo asiático en un Mundial.',
+      'Vittorio Pozzo es el único entrenador que ha ganado dos Mundiales: 1934 y 1938.',
+      'Durante la Segunda Guerra Mundial, el italiano Ottorino Barassi escondió la Copa Jules Rimet en una caja de zapatos debajo de su cama.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -175,6 +181,8 @@ export const BALLS: Ball[] = [
       'Es el primer balón de Mundial con válvula de inflado.',
       'Ese Mundial no tuvo final: se definió en un cuadrangular, y el Uruguay-Brasil fue el partido decisivo.',
       'La asistencia al Maracanazo sigue entre las más altas de la historia del fútbol.',
+      'Estados Unidos le ganó 1-0 a Inglaterra en Belo Horizonte: uno de los resultados más inesperados de la historia de los Mundiales.',
+      'El brasileño Ademir fue el goleador del torneo con 8 goles.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -208,6 +216,8 @@ export const BALLS: Ball[] = [
       'Fue el primer Mundial transmitido por televisión.',
       'Austria venció 7-5 a Suiza: sigue siendo el partido con más goles en la historia de los Mundiales.',
       'Hungría llegaba con más de 30 partidos invicta y perdió justo la final.',
+      'Alemania Occidental perdía 0-2 con Hungría en la final y la ganó 3-2: Helmut Rahn marcó el gol del título.',
+      'Sándor Kocsis, de Hungría, marcó 11 goles: fue el primero en pasar de diez en un solo Mundial.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -240,6 +250,8 @@ export const BALLS: Ball[] = [
       'Pelé marcó dos goles en la final con solo 17 años.',
       'Just Fontaine anotó 13 goles en un solo Mundial: récord que sigue vigente.',
       'Fue el único Mundial en que clasificaron las cuatro selecciones británicas.',
+      'Pelé y Garrincha jugaron juntos por primera vez en el tercer partido, ante la Unión Soviética; desde ahí, Brasil ganó todos sus partidos.',
+      'Vavá marcó dos goles en la final y el capitán Bellini levantó la Copa sobre su cabeza, un gesto que se volvió tradición.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -273,6 +285,8 @@ export const BALLS: Ball[] = [
       'Chile organizó el Mundial apenas dos años después del terremoto de Valdivia de 1960.',
       'Seis jugadores compartieron el título de goleador, con 4 goles cada uno.',
       'Colombia jugó su primer Mundial y le empató 4-4 a la Unión Soviética, con el único gol olímpico en la historia de los Mundiales, obra de Marcos Coll.',
+      'Pelé se lesionó en el segundo partido; Amarildo, su reemplazo, marcó en la final y Brasil ganó su segundo título.',
+      'Chile terminó tercero, su mejor resultado en un Mundial, y Leonel Sánchez fue uno de los goleadores del torneo.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -306,6 +320,8 @@ export const BALLS: Ball[] = [
       'La Copa Jules Rimet fue robada en Londres meses antes del torneo y la encontró un perro llamado Pickles.',
       'Geoff Hurst fue el primer jugador con triplete en una final de Mundial; Kylian Mbappé lo igualó en 2022.',
       'Eusébio marcó 4 goles en un solo partido ante Corea del Norte.',
+      'El 3-2 de Geoff Hurst en la final, en Wembley, pegó en el travesaño y picó sobre la línea: todavía se discute si entró.',
+      'Bobby Moore, capitán de Inglaterra, recibió la Copa de manos de la reina Isabel II.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -340,6 +356,8 @@ export const BALLS: Ball[] = [
       'Su patrón de pentágonos y hexágonos se convirtió en el dibujo universal de un balón de fútbol.',
       'México 1970 fue el primer Mundial con tarjetas amarillas y rojas.',
       'Jairzinho marcó en todos los partidos de Brasil en el torneo.',
+      'Fue el primer Mundial transmitido en color por televisión, y la final se jugó en el Estadio Azteca.',
+      'Pelé ganó su tercer Mundial y sigue siendo el único jugador con tres títulos.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero' },
@@ -373,6 +391,8 @@ export const BALLS: Ball[] = [
       'En la final, Países Bajos marcó de penal antes de que un alemán tocara el balón.',
       'Fue el estreno del trofeo actual de la Copa del Mundo.',
       'Fue el primer balón de Mundial con recubrimiento de poliuretano.',
+      'Ante Suecia, Johan Cruyff dejó atrás a su marcador con un amague que hoy lleva su nombre: el «giro de Cruyff».',
+      'Franz Beckenbauer fue el primer capitán en levantar el trofeo actual; en 1990 ganaría el Mundial también como entrenador.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero con recubrimiento de poliuretano' },
@@ -406,6 +426,8 @@ export const BALLS: Ball[] = [
       'Su diseño de tríadas se mantuvo, con variaciones, hasta Francia 1998.',
       'Mario Kempes marcó dos goles en la final y fue el goleador del torneo.',
       'Países Bajos perdió su segunda final consecutiva.',
+      'Argentina ganó su primer título en el Monumental de Buenos Aires, con Daniel Passarella como capitán.',
+      'En el último minuto de la final, con 1-1, el neerlandés Rob Rensenbrink estrelló un remate en el palo.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero con recubrimiento impermeable' },
@@ -438,6 +460,8 @@ export const BALLS: Ball[] = [
       'Es el último balón de cuero natural de la historia de los Mundiales.',
       'Fue el primer Mundial con 24 selecciones.',
       'Paolo Rossi le hizo un triplete a Brasil en uno de los partidos más recordados de la historia.',
+      'Dino Zoff fue campeón con 40 años: es el jugador de más edad en ganar un Mundial.',
+      'La final se jugó en el Santiago Bernabéu de Madrid: Italia le ganó 3-1 a Alemania Occidental.',
     ],
     specs: [
       { label: 'Material', value: 'Cuero natural' },
@@ -471,6 +495,8 @@ export const BALLS: Ball[] = [
       'Es el primer balón de Mundial hecho completamente de material sintético.',
       'En el "Gol del Siglo", Maradona salió desde su propio campo y eludió a cuatro ingleses —a Butcher dos veces— y al arquero Peter Shilton.',
       'México se convirtió en el primer país en organizar dos Mundiales.',
+      'Jorge Burruchaga marcó el 3-2 ante Alemania Occidental a seis minutos del final y le dio a Argentina su segundo Mundial.',
+      'El inglés Gary Lineker fue el goleador del torneo con 6 goles.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -503,6 +529,8 @@ export const BALLS: Ball[] = [
       'Italia 90 tiene el promedio de goles por partido más bajo de la historia de los Mundiales.',
       'Colombia volvió a un Mundial y el gol de Freddy Rincón ante Alemania es parte de la memoria del país.',
       'Roger Milla, con 38 años, fue figura de Camerún, el primer africano en llegar a cuartos de final.',
+      'Salvatore «Totò» Schillaci empezó en el banco y terminó como goleador y mejor jugador del torneo, con 6 goles.',
+      'La final se jugó en el Olímpico de Roma y la definió un penal de Andreas Brehme: Alemania Occidental fue campeón.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -535,6 +563,8 @@ export const BALLS: Ball[] = [
       'Es la primera final de un Mundial definida en tanda de penales.',
       'Oleg Salenko marcó 5 goles en un solo partido ante Camerún: récord en Mundiales.',
       'Es uno de los Mundiales con mayor asistencia total de la historia.',
+      'Romário marcó 5 goles y fue elegido el mejor jugador del Mundial que le dio a Brasil su cuarto título.',
+      'La final se jugó en el Rose Bowl de Pasadena, California, ante más de 94.000 espectadores.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -567,6 +597,8 @@ export const BALLS: Ball[] = [
       'Es el último balón mundialista con el diseño de tríadas del Tango.',
       'Fue el primer Mundial con 32 selecciones.',
       'Zidane marcó dos goles de cabeza en la final.',
+      'Croacia terminó tercera en su primer Mundial y Davor Šuker fue el goleador, con 6 goles.',
+      'El Stade de France se construyó para este Mundial, y en él Francia ganó su primera Copa.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -599,6 +631,8 @@ export const BALLS: Ball[] = [
       'Fue el primer Mundial en Asia y el primero con dos países anfitriones.',
       'Ronaldo marcó 8 goles, la cifra más alta para un goleador desde 1970.',
       'Turquía y Corea del Sur sorprendieron llegando a semifinales.',
+      'Cafu es el único jugador que ha jugado tres finales seguidas de un Mundial: 1994, 1998 y 2002.',
+      'Oliver Kahn es el único arquero que ha ganado el Balón de Oro de un Mundial.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -632,6 +666,8 @@ export const BALLS: Ball[] = [
       'Pasó de 32 a 14 paneles: el mayor cambio de construcción en décadas.',
       'La final se jugó con una edición dorada especial.',
       'Miroslav Klose fue el goleador; en 2014 se convertiría en el máximo artillero de la historia de los Mundiales.',
+      'La final se jugó en el Estadio Olímpico de Berlín: Italia le ganó a Francia por penales y sumó su cuarta Copa.',
+      'Fabio Cannavaro, capitán de Italia, ganó ese año el Balón de Oro: es el último defensor en lograrlo.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -665,6 +701,8 @@ export const BALLS: Ball[] = [
       'Fue el primer Mundial disputado en África.',
       "Para la final se usó una versión dorada llamada Jo'bulani, en honor a Johannesburgo.",
       'Su textura "Grip\'n\'Groove" buscaba mejorar la aerodinámica del balón.',
+      'Andrés Iniesta marcó en el minuto 116 de la final ante Países Bajos y le dio a España su primer Mundial.',
+      'Las vuvuzelas, las cornetas de plástico de los hinchas sudafricanos, se volvieron el sonido del torneo.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -699,6 +737,8 @@ export const BALLS: Ball[] = [
       'James Rodríguez fue el goleador del Mundial con 6 goles, el primero en la historia de Colombia.',
       'Su volea ante Uruguay ganó el premio Puskás al mejor gol del año.',
       'Para la final se usó una edición especial, el Brazuca Final Rio.',
+      'En la semifinal, en el Mineirão de Belo Horizonte, Alemania le ganó 7-1 a Brasil, el anfitrión.',
+      'Mario Götze entró desde el banco y marcó el único gol de la final ante Argentina, en el tiempo extra.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -736,6 +776,8 @@ export const BALLS: Ball[] = [
       'Fue el primer balón de Mundial con un chip NFC.',
       'Rusia 2018 fue el primer Mundial con VAR.',
       'Kylian Mbappé marcó en la final con 19 años, como Pelé en 1958.',
+      'Luka Modrić fue elegido el mejor jugador del torneo y llevó a Croacia a su primera final.',
+      'La final se jugó en el estadio Luzhniki de Moscú: Francia le ganó 4-2 a Croacia.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -769,6 +811,8 @@ export const BALLS: Ball[] = [
       'Fue el primer balón de Mundial con un sensor de movimiento para el arbitraje.',
       'Catar 2022 fue el primer Mundial disputado en noviembre y diciembre.',
       'Mbappé marcó un triplete en la final y aun así no fue campeón.',
+      'Lionel Messi ganó su primer Mundial y es el único jugador con dos Balones de Oro del torneo: 2014 y 2022.',
+      'Emiliano «Dibu» Martínez atajó un penal en la tanda de la final y ganó el Guante de Oro al mejor arquero.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },
@@ -804,6 +848,7 @@ export const BALLS: Ball[] = [
       'Sus 4 paneles son la menor cantidad de cualquier balón mundialista.',
       'Kylian Mbappé fue el goleador con 10 goles y ganó su segunda Bota de Oro seguida.',
       'México se convirtió en el primer país en recibir tres Mundiales.',
+      'La final se jugó en el MetLife Stadium de East Rutherford, Nueva Jersey, a las afueras de Nueva York.',
     ],
     specs: [
       { label: 'Material', value: 'Sintético' },

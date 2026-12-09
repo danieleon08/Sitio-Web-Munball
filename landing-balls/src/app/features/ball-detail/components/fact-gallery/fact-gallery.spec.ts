@@ -36,7 +36,7 @@ describe('FactGallery (datos curiosos en carrusel)', () => {
   it('acredita cada foto con su autor, su licencia y el enlace a Wikimedia Commons', () => {
     const el = render('francia-1998-tricolore');
     const credits = [...el.querySelectorAll('.credits li')];
-    expect(credits.length).toBe(3);
+    expect(credits.length).toBe(FACT_MEDIA['francia-1998-tricolore'].length);
     for (const credit of credits) {
       const source = credit.querySelector<HTMLAnchorElement>(
         'a[href^="https://commons.wikimedia.org/"]',
@@ -44,6 +44,21 @@ describe('FactGallery (datos curiosos en carrusel)', () => {
       expect(source?.textContent).toContain('Wikimedia Commons');
       expect(credit.textContent).toMatch(/foto de .+,/);
     }
+  });
+
+  it('al pasar a otro balón (la ruta reutiliza el componente) cambian los datos y sus fotos', () => {
+    const catalog = TestBed.inject(BallCatalog);
+    const fixture = TestBed.createComponent(FactGallery);
+    fixture.componentRef.setInput('ball', catalog.bySlug('francia-1998-tricolore'));
+    fixture.detectChanges();
+    const next = catalog.bySlug('brasil-2014-brazuca')!;
+    fixture.componentRef.setInput('ball', next);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const sources = [...el.querySelectorAll('.cards img')].map((img) => img.getAttribute('src'));
+    expect(sources).toEqual(next.facts.map((_, i) => `/facts/${next.slug}-${i}.webp`));
+    expect(el.querySelector('h2')?.textContent).toContain(next.name);
+    expect(el.querySelectorAll('canvas').length).toBe(1);
   });
 
   it('sin WebGL ni navegador, la galería en HTML queda visible y desplazable con teclado', () => {
