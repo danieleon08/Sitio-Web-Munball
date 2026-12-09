@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ORIGINAL_BALL_PHOTOS } from '../../../../core/data/original-photos.data';
 import { Ball } from '../../../../core/models/ball.model';
-import { BallCatalog } from '../../../../core/services/ball-catalog';
 
 /**
  * Historia del balón y, debajo, la foto del balón original de ese Mundial con su crédito.
@@ -13,9 +13,8 @@ import { BallCatalog } from '../../../../core/services/ball-catalog';
   styleUrl: './ball-story.css',
 })
 export class BallStory {
-  private readonly catalog = inject(BallCatalog);
-
   readonly ball = input.required<Ball>();
 
-  protected readonly photo = computed(() => this.catalog.originalPhoto(this.ball().slug));
+  /** Las fotos se importan aquí (y no en `BallCatalog`) para que solo viajen con la ficha. */
+  protected readonly photo = computed(() => ORIGINAL_BALL_PHOTOS[this.ball().slug]);
 }

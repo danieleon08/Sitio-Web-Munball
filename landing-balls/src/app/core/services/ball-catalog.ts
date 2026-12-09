@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BALLS, ERAS } from '../data/balls.data';
-import { ORIGINAL_BALL_PHOTOS } from '../data/original-photos.data';
-import { Ball, BallEra, EraInfo, OriginalBallPhoto } from '../models/ball.model';
+import { Ball, BallEra, EraInfo } from '../models/ball.model';
 
 /** Quita tildes y pasa a minúsculas para comparar búsquedas. */
 export function normalize(text: string): string {
@@ -50,11 +49,6 @@ export class BallCatalog {
   byDetailKey(key: string): Ball | undefined {
     const match = /^mundial-(\d{4})$/.exec(key);
     return match ? this.byYear(Number(match[1])) : undefined;
-  }
-
-  /** Foto del balón original de ese Mundial (Wikimedia Commons), si la hay. */
-  originalPhoto(slug: string): OriginalBallPhoto | undefined {
-    return ORIGINAL_BALL_PHOTOS[slug];
   }
 
   eraInfo(era: BallEra): EraInfo | undefined {
