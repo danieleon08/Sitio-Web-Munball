@@ -262,28 +262,29 @@ export const ORIGINAL_BALL_PHOTOS: Readonly<Record<string, OriginalBallPhoto>> =
     src: '/originals/sudafrica-2010-jabulani.webp',
     width: 1000,
     height: 1000,
-    alt: 'Balón adidas Jo’bulani dorado y blanco, la versión del Jabulani para la final de 2010',
+    alt: 'Balón adidas Jabulani blanco con bordes rojos y negros y el logo del Mundial de Sudáfrica 2010, sostenido por un maniquí',
     caption:
-      'El Jo’bulani, la versión dorada del Jabulani que se jugó en la final de Sudáfrica 2010.',
+      'El Jabulani, el balón de Sudáfrica 2010: 8 paneles unidos con calor y una textura en relieve para mejorar su vuelo.',
     credit: {
-      author: 'warrenski',
-      license: 'CC BY-SA 2.0',
-      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jo%27bulani.jpg',
+      author: 'BrokenSphere',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Adidas_2010_FIFA_World_Cup_Germany_gear.JPG',
     },
   },
   'brasil-2014-brazuca': {
     src: '/originals/brasil-2014-brazuca.webp',
-    width: 1000,
-    height: 1000,
-    alt: 'Balón adidas Brazuca con paneles de colores, firmado por Zinedine Zidane',
+    width: 796,
+    height: 796,
+    alt: 'Balón adidas Brazuca con aspas azules, naranjas y verdes, sobre un soporte en el césped',
     caption:
-      'Un Brazuca firmado por Zinedine Zidane. Sus 6 paneles en forma de hélice lo hicieron mucho más estable que el Jabulani.',
+      'El Brazuca, balón de Brasil 2014: sus 6 paneles en forma de hélice lo hicieron mucho más estable que el Jabulani.',
     credit: {
-      author: 'Zakarie Faibis',
-      license: 'CC BY-SA 4.0',
-      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Brazuca.jpg',
+      author: 'Robo Michalec',
+      license: 'CC0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Adidas_brazuca.jpg',
     },
   },
   'rusia-2018-telstar-18': {
