@@ -27,10 +27,17 @@ export class OgCard {
   readonly slug = input.required<string>();
 
   protected readonly domain = SITE.url.replace(/^https?:\/\//, '');
+  protected readonly slogan = SITE.slogan;
   protected readonly total = this.catalog.all.length;
   protected readonly lowest = LOWEST_PRICE;
   protected readonly ball = computed(() => this.catalog.bySlug(this.slug()));
-  protected readonly row = ['uruguay-1930-tiento-t-model', 'mexico-1970-telstar', 'argentina-1978-tango', 'brasil-2014-brazuca', 'norteamerica-2026-trionda']
+  protected readonly row = [
+    'uruguay-1930-tiento-t-model',
+    'mexico-1970-telstar',
+    'argentina-1978-tango',
+    'brasil-2014-brazuca',
+    'norteamerica-2026-trionda',
+  ]
     .map((slug) => this.catalog.bySlug(slug))
     .filter((ball) => ball !== undefined);
   protected readonly giftRow = this.row.slice(1, 4);

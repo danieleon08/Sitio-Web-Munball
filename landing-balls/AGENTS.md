@@ -5,12 +5,12 @@
 
 ## Proyecto
 - Cliente: FutGallery (antes MundBall). Tienda de coleccionables de fútbol; por ahora vende réplicas en miniatura de los balones de los 23 Mundiales (1930–2026), con su historia y una caja de colección.
-- Eslogan: "Colecciona la historia del fútbol" (provisional, en `SITE.slogan`).
+- Eslogan: "Convierte el fútbol en tu galería personal" (en `SITE.slogan`).
 - Sitio: `https://futgallery.com.co` (placeholder, pendiente de confirmar).
 - Objetivo: vender. La conversión principal es abrir una conversación por WhatsApp desde el botón "Lo quiero", el formulario de pedido o el botón flotante.
 - Público: hinchas y coleccionistas en Colombia, y personas que buscan un regalo para un hincha.
 - Brief del negocio y SEO: `docs/seo-brief.md`. Ahí están los supuestos marcados como **[POR CONFIRMAR]**.
-- Marca (manual de imagen, ADR 0003): 4 colores de marca `--brand-gold` #e5bf35, `--brand-chalk` #eef1ea, `--brand-pitch` #133024, `--brand-black` #080808, y 3 tipografías `--font-display` (Big Shoulders Display), `--font-body` (Instrument Sans) y `--font-mono` (IBM Plex Mono), en `src/styles.css` (`:root`). Los demás colores se derivan con `color-mix()`. Los canvas 3D usan el espejo `core/config/brand.ts`. Logo provisional (el balón de tiza).
+- Marca (manual de imagen, ADR 0003): 4 colores de marca `--brand-gold` #e5bf35, `--brand-chalk` #eef1ea, `--brand-pitch` #133024, `--brand-black` #080808, y 3 tipografías `--font-display` (Big Shoulders Display), `--font-body` (Instrument Sans) y `--font-mono` (IBM Plex Mono), en `src/styles.css` (`:root`). Los demás colores se derivan con `color-mix()`. Los canvas 3D usan el espejo `core/config/brand.ts`. Logo: vitrina con balón + palabra FUTGALLERY, en vector en `layout/brand-logo/` (`row` en el header, `stack` en el footer); versiones descargables (con fondo, transparente, negro y blanco) en `public/brand/`.
 
 ## Stack
 - Angular 22 · SSR con `@angular/ssr` (servidor Express en `src/server.ts`) · prerender por ruta en `app.routes.server.ts`.

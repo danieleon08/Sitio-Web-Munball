@@ -1,16 +1,23 @@
 <footer class="site-footer">
   <div class="container grid">
     <div class="brand">
-      <a routerLink="/" class="logo" [attr.aria-label]="site.name + ', ir al inicio'"><app-brand-logo /></a>
+      <a routerLink="/" class="logo" [attr.aria-label]="site.name + ', ir al inicio'">
+        <app-brand-logo layout="stack" />
+      </a>
       <p class="slogan">{{ site.slogan }}</p>
-      <p>Coleccionables de fútbol: réplicas en miniatura de los balones de todos los Mundiales, cada una en su caja.</p>
+      <p>
+        Coleccionables de fútbol: réplicas en miniatura de los balones de todos los Mundiales, cada
+        una en su caja.
+      </p>
     </div>
 
     <nav aria-label="Secciones">
       <h2 class="col-title">Explora</h2>
       <ul role="list" class="links">
         @for (item of items; track item.label) {
-          <li><a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a></li>
+          <li>
+            <a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+          </li>
         }
       </ul>
     </nav>
@@ -30,7 +37,11 @@
           </a>
         </li>
         <li>
-          <a [href]="'https://instagram.com/' + site.contact.instagram" target="_blank" rel="noopener">
+          <a
+            [href]="'https://instagram.com/' + site.contact.instagram"
+            target="_blank"
+            rel="noopener"
+          >
             <app-icon name="instagram" [size]="18" /> &#64;{{ site.contact.instagram }}
           </a>
         </li>

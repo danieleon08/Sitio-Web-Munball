@@ -10,7 +10,7 @@ export const SITE = {
   /** Nombre comercial. Aparece en títulos, schema.org, mensajes de WhatsApp y textos legales. */
   name: 'FutGallery',
   /** Eslogan: footer, imagen para compartir, llms.txt y schema.org. */
-  slogan: 'Colecciona la historia del fútbol', // supuesto: provisional hasta definir el definitivo
+  slogan: 'Convierte el fútbol en tu galería personal',
   /** Prefijo de los SKU del schema.org (FG-2014, FG-COLECCION…). */
   skuPrefix: 'FG',
   /** Dominio de producción, sin barra final. Se usa para canonical, sitemap, Open Graph y el QR del sticker. */

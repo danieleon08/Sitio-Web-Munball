@@ -55,7 +55,7 @@ Prioridad elegida por el cliente: **réplicas de balones** y **regalos para hinc
 
 ## Supuestos (por confirmar)
 - Dominio `https://futgallery.com.co`.
-- Eslogan "Colecciona la historia del fútbol" (provisional).
+- Eslogan "Convierte el fútbol en tu galería personal".
 - Instagram (placeholder en `site.config.ts`). WhatsApp y correo confirmados el 2026-11-24.
 - Horario del punto físico.
 - Plazo de 5 días para cambios por defecto.
