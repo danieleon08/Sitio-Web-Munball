@@ -26,6 +26,13 @@ export type BallLayout =
       zigFreq?: number;
       /** Curvatura de las costuras internas: ensancha el gajo central. */
       bow?: number;
+      /**
+       * Puntas redondeadas: cuánto se mete el extremo de cada gajo en la cara vecina
+       * (la "T" de los balones de cuero de 1930 a 1960). 0 = extremos rectos.
+       */
+      tongue?: number;
+      /** Parte en dos el gajo central de cada cara (24 paneles del Top Star de 1958). */
+      split?: boolean;
     }
   /**
    * +Teamgeist: 6 hélices en forma de reloj de arena (una por cara del cubo, alargadas hacia
@@ -52,7 +59,9 @@ export type SeedSet =
   /** 8 triángulos + 12 paneles largos (Al Rihla). */
   | 'cube-vertices-edges'
   /** 4 paneles (Trionda). */
-  | 'tetrahedron';
+  | 'tetrahedron'
+  /** 18 paneles: 6 caras y 12 aristas de un cubo (Crack de 1962). */
+  | 'cube-faces-edges';
 
 export type BallDecor =
   | 'leather'
@@ -74,16 +83,29 @@ export type BallDecor =
 
 /** Paneles (o puntos de simetría) que se usan para orientar el balón. */
 export type PanelKind =
-  'pentagon' | 'hexagon' | 'tetra' | 'anti-tetra' | 'cube-face' | 'cube-vertex' | 'icosa-vertex';
+  | 'pentagon'
+  | 'hexagon'
+  | 'tetra'
+  | 'anti-tetra'
+  | 'cube-face'
+  | 'cube-edge'
+  | 'cube-vertex'
+  | 'icosa-vertex';
 
 /**
  * Qué panel queda de frente y cuál de sus vecinos queda arriba; `roll` gira después
  * el balón alrededor del eje de la vista (radianes, antihorario).
+ *
+ * Con `at` y `toward` se calca la foto del original: el panel `front` va a la dirección `at`
+ * (vista desde la cámara: x a la derecha, y arriba, z hacia la cámara) y, de sus vecinos
+ * `up`, el que mejor encaja va hacia `toward`.
  */
 export interface BallOrient {
   front: PanelKind;
   up: PanelKind;
   roll?: number;
+  at?: readonly [number, number, number];
+  toward?: readonly [number, number, number];
 }
 
 /** Sitios donde se estampa un motivo. */
@@ -102,7 +124,7 @@ export type StampSite =
 
 /** Motivos dibujados en `motifs.ts`. */
 export type MotifName =
-  'azteca' | 'etrusco' | 'questra' | 'tricolore' | 'fevernova' | 'jabulani' | 'telstar18';
+  'tango' | 'azteca' | 'etrusco' | 'questra' | 'tricolore' | 'fevernova' | 'jabulani' | 'telstar18';
 
 /** Motivo dibujado una vez y estampado en varios puntos simétricos del balón. */
 export interface BallStamp {
@@ -140,16 +162,36 @@ export type DecalFont =
   | 'italic'
   | 'script'
   | 'pixel'
-  | 'rounded';
+  | 'rounded'
+  /** Grotesca muy condensada (Impact): letras del Allen de 1938. */
+  | 'impact'
+  /** Palo seco negrita / normal (Arial). */
+  | 'grotesk'
+  | 'light';
 
 /** Texto o sello impreso en el balón. */
 export interface BallDecal {
   /**
    * - `text`: una o varias líneas (separadas por `\n`).
-   * - `crack`, `zamora`, `privilegiado`: sellos del Crack (1962).
+   * - `crack`, `zamora`, `privilegiado`, `jules-rimet`, `chilena`: sellos del Crack (1962).
+   * - `swiss`: escudo "SUISSE" con la cruz (Swiss World Champion, 1954).
+   * - `ecas`: sello "E.C.A.S. · Roma" con el atleta (Federale 102, 1934).
+   * - `superball`: "Superball" en cursiva con su arco (Duplo T, 1950).
+   * - `teamgeist`: emblema circular con "+TEAMGEIST" (2006).
    * - `signatures`: firmas a mano (balones firmados por los jugadores).
    */
-  kind: 'text' | 'crack' | 'zamora' | 'privilegiado' | 'signatures';
+  kind:
+    | 'text'
+    | 'crack'
+    | 'zamora'
+    | 'privilegiado'
+    | 'jules-rimet'
+    | 'chilena'
+    | 'swiss'
+    | 'ecas'
+    | 'superball'
+    | 'teamgeist'
+    | 'signatures';
   text?: string;
   font?: DecalFont;
   /** Tamaño de las líneas siguientes respecto a la primera. */
@@ -165,6 +207,17 @@ export interface BallDecal {
   /** Medio ancho angular del texto. */
   width: number;
   color: string;
+  /**
+   * Curvado: el texto sigue el paralelo del balón (como impreso a lo largo de un gajo) en vez
+   * de proyectarse plano. Para textos anchos que abarcan medio balón.
+   */
+  curve?: boolean;
+  /** Opacidad de la tinta (0 a 1): tinta gastada en los balones viejos. */
+  opacity?: number;
+  /** Ancho de trazo de las letras huecas, en fracción del tamaño (por defecto 0,11). */
+  stroke?: number;
+  /** Espaciado extra entre letras, en fracción del tamaño. */
+  tracking?: number;
 }
 
 export interface BallDesign {
@@ -188,6 +241,11 @@ export interface BallDesign {
   valve?: boolean;
   /** Giro del balón para mostrar su mejor cara: [x, y] en radianes. */
   view?: readonly [number, number];
+  /**
+   * Textura impresa en toda la superficie: `honeycomb`, la malla de hexágonos en relieve de
+   * los balones sintéticos de 1998 y 2002.
+   */
+  pattern?: 'honeycomb';
   decals: BallDecal[];
 }
 
@@ -223,42 +281,58 @@ const BONDED: BallFinish = {
 
 const TI = { kind: 'cells', seeds: 'truncated-icosahedron' } as const;
 
-/** Textos de los Tango y sus herederos: nombre arriba, leyenda oficial abajo a la izquierda. */
-const tangoTexts = (
-  name: string,
-  legend: string,
-  color: string,
-  font: DecalFont = 'serif',
-): BallDecal[] => [
+/** Nombre de los Tango: "Tango®" en negrita y el modelo debajo, en el pentágono de arriba a la derecha. */
+const tangoName = (model: string, color: string): BallDecal[] => [
   {
     kind: 'text',
-    text: name,
-    font,
-    sub: 0.62,
-    dir: [0, 0.78, 0.62],
-    snap: 'pentagon',
-    width: 0.24,
+    text: 'Tango®',
+    font: 'heavy',
+    dir: [0.55, 0.36, 0.76],
+    width: 0.2,
     color,
   },
   {
     kind: 'text',
-    text: legend,
-    font: 'serif',
-    dir: [-0.62, -0.5, 0.6],
-    snap: 'pentagon',
-    width: 0.2,
-    tilt: 0.25,
+    text: model,
+    font: 'book',
+    dir: [0.56, 0.22, 0.8],
+    width: 0.16,
     color,
   },
 ];
 
 /**
- * Herederos del Tango (1986–1998), como en la foto del original: el nombre en un pentágono
- * de frente (algo alto), otro pentágono arriba y la leyenda en el pentágono de abajo a la izquierda.
+ * Tango y sus herederos (1978–1990), calcados de la foto del original: una tríada de frente, el
+ * nombre en el pentágono de arriba a la derecha y la leyenda en el pentágono de abajo.
  */
-const TANGO_HEIRS: BallOrient = { front: 'pentagon', up: 'pentagon' };
-const TANGO_VIEW = [-0.33, 0] as const;
-const LOWER_LEFT = [-0.526, -0.724, 0.447] as const;
+const TANGO_FRONT: BallOrient = {
+  front: 'hexagon',
+  up: 'pentagon',
+  at: [-0.03, 0.02, 1],
+  toward: [0.55, 0.3, 0.78],
+};
+const NAME_PENTAGON = [0.55, 0.3, 0.78] as const;
+const LEGEND_PENTAGON = [-0.04, -0.68, 0.73] as const;
+/** Questra y Tricolore: el nombre en el pentágono de arriba y la leyenda abajo a la izquierda. */
+const NAME_ON_TOP: BallOrient = {
+  front: 'pentagon',
+  up: 'pentagon',
+  at: [-0.02, 0.46, 0.89],
+  toward: [-0.67, -0.54, 0.51],
+};
+const LOWER_LEFT = [-0.67, -0.54, 0.51] as const;
+/** Telstar (1970, 1974): pentágono negro de frente y el hexágono con el nombre arriba. */
+const TELSTAR_FRONT: BallOrient = {
+  front: 'pentagon',
+  up: 'hexagon',
+  at: [0.12, -0.06, 0.99],
+  toward: [0.08, 0.68, 0.73],
+};
+const GOLD = '#c39a32';
+/** Azteca (1986): encuadre anterior, con el nombre en el pentágono del frente. */
+const AZTECA_ORIENT: BallOrient = { front: 'pentagon', up: 'pentagon' };
+const AZTECA_VIEW = [-0.33, 0] as const;
+const AZTECA_LEGEND = [-0.526, -0.724, 0.447] as const;
 /** Medio ancho de las tríadas estampadas en cada hexágono. */
 const TRIAD_SIZE = 0.4;
 
@@ -276,128 +350,321 @@ const DESIGNS: Record<string, BallDesign> = {
     view: [-0.5, 0],
     decals: [],
   },
-  // Cuero rojizo, cordón en escalera de algodón claro al frente.
+  // Cuero tostado de 12 gajos con las puntas redondeadas, cordón arriba, "FEDERALE 102" en
+  // letras huecas a lo largo del gajo de abajo del frente y el sello E.C.A.S. de Roma.
   'italia-1934-federale-102': {
-    layout: { kind: 'strips', perFace: 2 },
+    layout: { kind: 'strips', perFace: 2, bow: 0.04, tongue: 0.2 },
     decor: 'leather',
-    base: '#8f5236',
-    seam: '#3f1e0f',
-    colors: ['#e9d29c'],
-    finish: LEATHER,
-    wear: 0.55,
-    laces: { style: 'ladder', face: 'front' },
-    view: [0.08, 0],
-    decals: [],
-  },
-  // Cuero casi negro, muy oscurecido por el uso.
-  'francia-1938-allen': {
-    layout: { kind: 'strips', perFace: 2, bow: 0.08 },
-    decor: 'leather',
-    base: '#4b463e',
-    seam: '#161412',
-    colors: ['#6b6153'],
-    finish: { ...LEATHER, roughness: 0.72 },
-    wear: 0.6,
+    base: '#a96f40',
+    seam: '#5a2c14',
+    colors: ['#b98a5c'],
+    finish: { ...LEATHER, pillow: 0.03 },
+    wear: 0.38,
     laces: { style: 'ladder', face: 'top' },
-    view: [-0.1, 0.3],
-    decals: [],
-  },
-  // Dorado claro con el centro de los gajos gastado y "Superball" en relieve.
-  'brasil-1950-duplo-t': {
-    layout: { kind: 'strips', perFace: 2 },
-    decor: 'leather',
-    base: '#bf9050',
-    seam: '#5a3b18',
-    colors: ['#e2c08a'],
-    finish: LEATHER,
-    wear: 0.75,
-    valve: true,
-    view: [0.15, 0],
+    view: [0.26, 0],
     decals: [
       {
         kind: 'text',
-        text: 'Superball',
-        font: 'script',
-        dir: [0, 0.55, 1],
-        width: 0.3,
-        color: '#8c6532',
+        text: 'FEDERALE 102',
+        font: 'light',
+        outline: true,
+        fill: 'none',
+        stroke: 0.055,
+        tracking: 0.06,
+        curve: true,
+        dir: [0, -0.36, 1],
+        width: 0.86,
+        color: '#2b1a10',
+        opacity: 0.9,
+      },
+      { kind: 'ecas', dir: [0, -0.8, 1], width: 0.52, color: '#24160d', opacity: 0.9 },
+    ],
+  },
+  // Cuero castaño rojizo oscuro, cordón arriba y, a todo lo ancho del frente, "COUPE du MONDE"
+  // y "ALLEN OFFICIEL" en letras condensadas oscuras, una en cada gajo.
+  'francia-1938-allen': {
+    layout: { kind: 'strips', perFace: 2, bow: 0.05, tongue: 0.2 },
+    decor: 'leather',
+    base: '#5f2d1f',
+    seam: '#26110a',
+    colors: ['#3b1a10'],
+    finish: { ...LEATHER, roughness: 0.55, clearcoat: 0.2 },
+    wear: 0.32,
+    laces: { style: 'ladder', face: 'top' },
+    view: [0.2, 0],
+    decals: [
+      {
+        kind: 'text',
+        text: 'COUPE du MONDE',
+        font: 'impact',
+        curve: true,
+        dir: [0, 0.4, 1],
+        width: 1.0,
+        color: '#221310',
+        opacity: 0.82,
+      },
+      {
+        kind: 'text',
+        text: 'ALLEN OFFICIEL',
+        font: 'impact',
+        curve: true,
+        dir: [0, -0.42, 1],
+        width: 1.0,
+        color: '#221310',
+        opacity: 0.82,
       },
     ],
   },
-  // Ámbar, firmado por los campeones.
-  'suiza-1954-swiss-world-champion': {
-    layout: { kind: 'strips', perFace: 3, bow: 0.1 },
+  // Cuero tostado claro, sin cordón (válvula): "Superball" en cursiva con su arco, "DUPLO T"
+  // y "INDUSTRIA BRASILEIRA" en negro.
+  'brasil-1950-duplo-t': {
+    layout: { kind: 'strips', perFace: 2, bow: 0.05, tongue: 0.2 },
     decor: 'leather',
-    base: '#c48b2e',
-    seam: '#6a4413',
-    colors: ['#ecd39a'],
+    base: '#c19a62',
+    seam: '#6a4824',
+    colors: ['#dcbb86'],
     finish: LEATHER,
-    wear: 0.55,
-    view: [0.1, 0],
+    wear: 0.42,
+    valve: true,
+    view: [0.18, 0],
     decals: [
-      { kind: 'signatures', dir: [0, 0.1, 1], width: 0.62, color: '#3b2610' },
-      { kind: 'signatures', dir: [0.9, 0.2, -0.3], width: 0.62, color: '#3b2610' },
+      { kind: 'superball', dir: [0, 0.36, 1], width: 0.46, color: '#17110b' },
+      {
+        kind: 'text',
+        text: 'DUPLO T',
+        font: 'grotesk',
+        tracking: 0.03,
+        dir: [0, -0.2, 1],
+        width: 0.4,
+        color: '#17110b',
+      },
+      {
+        kind: 'text',
+        text: 'INDUSTRIA  BRASILEIRA',
+        font: 'light',
+        tracking: 0.08,
+        dir: [0, -0.42, 1],
+        width: 0.34,
+        color: '#2a1f14',
+      },
     ],
   },
-  // Tostado claro, 24 gajos rectos.
-  'suecia-1958-top-star': {
-    layout: { kind: 'strips', perFace: 4 },
+  // Cuero amarillo mostaza muy abombado, 18 gajos (3 por cara), "SWISS WORLD", "CHAMPION" y
+  // "MATCH-BALL" en los tres gajos del frente, el escudo "SUISSE" arriba y firmas.
+  'suiza-1954-swiss-world-champion': {
+    layout: { kind: 'strips', perFace: 3, bow: 0.05, tongue: 0.22 },
     decor: 'leather',
-    base: '#d3a564',
-    seam: '#7a5222',
-    colors: ['#f1d29f'],
-    finish: LEATHER,
-    wear: 0.6,
-    view: [0.05, 0],
+    base: '#c4a236',
+    seam: '#5b4710',
+    colors: ['#e2c45a'],
+    finish: { ...LEATHER, roughness: 0.5, clearcoat: 0.25, pillow: 0.04, pillowWidth: 0.2 },
+    wear: 0.62,
+    view: [0.3, 0],
+    decals: [
+      {
+        kind: 'text',
+        text: 'SWISS WORLD',
+        font: 'serif',
+        curve: true,
+        tracking: 0.04,
+        dir: [0, 0.6, 1],
+        width: 0.62,
+        color: '#4a3912',
+        opacity: 0.85,
+      },
+      {
+        kind: 'text',
+        text: 'CHAMPION',
+        font: 'serif',
+        curve: true,
+        tracking: 0.05,
+        dir: [0, 0, 1],
+        width: 0.56,
+        color: '#4a3912',
+        opacity: 0.85,
+      },
+      {
+        kind: 'text',
+        text: 'MATCH-BALL',
+        font: 'serif',
+        curve: true,
+        tracking: 0.04,
+        dir: [0, -0.62, 1],
+        width: 0.48,
+        color: '#4a3912',
+        opacity: 0.8,
+      },
+      {
+        kind: 'swiss',
+        fill: '#c4a236',
+        dir: [0, 1, 0.5],
+        width: 0.11,
+        color: '#4a3912',
+        opacity: 0.85,
+      },
+      { kind: 'signatures', dir: [0.25, 1, 0.3], width: 0.4, color: '#3b2a0c', opacity: 0.6 },
+      { kind: 'signatures', dir: [0.95, 0.15, 0.3], width: 0.5, color: '#3b2a0c', opacity: 0.6 },
+    ],
+  },
+  // Cuero blanco de 24 paneles: 3 gajos por cara con el del centro partido en dos.
+  'suecia-1958-top-star': {
+    layout: { kind: 'strips', perFace: 3, bow: 0.03, tongue: 0.16, split: true },
+    decor: 'leather',
+    base: '#f0eee7',
+    seam: '#9d968a',
+    colors: ['#fbfaf6'],
+    finish: { ...LEATHER, roughness: 0.55, clearcoat: 0.22, pillow: 0.032 },
+    wear: 0.06,
+    view: [0.2, 0],
     decals: [],
   },
-  // Fiel a las fotos de la réplica: cuero mostaza, gajos abombados, "FABRICANTE ZAMORA",
-  // "CRACK" y el sello "PRIVILEGIADO · MODELO Nº 607 · INDUSTRIAL" del original.
+  // Cuero amarillo anaranjado de 18 paneles (6 caras y 12 aristas): "CRACK" con "MR" en el
+  // panel del frente, el dibujo del balón con "CAMPEONATO MUNDIAL DE FUTBOL · COPA JULES RIMET
+  // 1962" arriba, el sello "PRIVILEGIADO · MODELO Nº607 · INDUSTRIAL" abajo y "CHILENA" en la cima.
   'chile-1962-crack': {
-    layout: { kind: 'strips', perFace: 3, bow: 0.17 },
+    layout: { kind: 'cells', seeds: 'cube-faces-edges' },
     decor: 'leather',
-    base: '#b98518',
-    seam: '#4f3406',
-    colors: ['#f0c75a'],
+    orient: { front: 'cube-face', up: 'cube-edge' },
+    base: '#dc9c25',
+    seam: '#93540f',
+    colors: ['#f4c34c'],
     finish: {
       ...LEATHER,
-      roughness: 0.5,
-      clearcoat: 0.32,
-      pillow: 0.034,
-      pillowWidth: 0.26,
-      groove: 0.013,
-      grooveWidth: 0.021,
+      roughness: 0.46,
+      clearcoat: 0.36,
+      pillow: 0.028,
+      pillowWidth: 0.2,
+      groove: 0.011,
+      grooveWidth: 0.016,
     },
-    wear: 0.3,
-    view: [0.12, 0],
+    wear: 0.16,
+    view: [0.06, 0],
     decals: [
-      { kind: 'crack', dir: [0, -0.06, 1], width: 0.56, color: '#1a1205' },
-      { kind: 'zamora', dir: [0, 0.62, 1], width: 0.44, color: '#1a1205' },
-      { kind: 'privilegiado', dir: [0, -0.72, 1], width: 0.34, color: '#2a1d08' },
+      { kind: 'crack', dir: [0, -0.02, 1], width: 0.56, color: '#1b1307' },
+      { kind: 'jules-rimet', dir: [0, 0.74, 0.67], width: 0.48, color: '#1b1307' },
+      { kind: 'privilegiado', dir: [0, -0.72, 0.69], width: 0.44, color: '#1b1307' },
+      { kind: 'chilena', dir: [0, 1, 0.06], width: 0.17, color: '#1b1307' },
+      { kind: 'zamora', dir: [0, -0.05, -1], width: 0.4, color: '#1b1307' },
     ],
   },
-  // Rojo anaranjado brillante, 25 gajos.
+  // Cuero naranja brillante, 3 gajos por cara: "25" y "CHALLENGE" con cuatro estrellas, en
+  // letras huecas. (No se reproduce el nombre del fabricante del gajo de arriba.)
   'inglaterra-1966-challenge-4-star': {
-    layout: { kind: 'strips', perFace: 4 },
+    layout: { kind: 'strips', perFace: 3, bow: 0.04, tongue: 0.14 },
     decor: 'leather',
-    base: '#bb4a28',
-    seam: '#5a1d0d',
+    base: '#d9581d',
+    seam: '#7a2b0d',
     colors: ['#f08a5a'],
-    finish: { ...LEATHER, roughness: 0.38, clearcoat: 0.55, grain: 0.0008 },
-    wear: 0.25,
-    view: [0.05, 0],
-    decals: [],
+    finish: { ...LEATHER, roughness: 0.38, clearcoat: 0.55, grain: 0.0008, pillow: 0.032 },
+    wear: 0.12,
+    view: [0.22, 0],
+    decals: [
+      {
+        kind: 'text',
+        text: '25',
+        font: 'book',
+        outline: true,
+        fill: 'none',
+        stroke: 0.05,
+        dir: [0, 0.04, 1],
+        width: 0.56,
+        color: '#2a0f05',
+      },
+      {
+        kind: 'text',
+        text: 'CHALLENGE',
+        font: 'book',
+        outline: true,
+        fill: 'none',
+        stroke: 0.06,
+        tracking: 0.02,
+        curve: true,
+        dir: [0, -0.44, 1],
+        width: 0.62,
+        color: '#2a0f05',
+      },
+      {
+        kind: 'text',
+        text: '★★★★',
+        font: 'book',
+        outline: true,
+        fill: 'none',
+        stroke: 0.05,
+        tracking: 0.15,
+        curve: true,
+        dir: [0, -0.68, 1],
+        width: 0.34,
+        color: '#2a0f05',
+      },
+    ],
   },
-  // Pentágono negro al frente, "TELSTAR" hueco arriba y la leyenda oficial a los lados.
+  // Pentágono negro de frente con "DURLAST" en dorado, "TELSTAR" dorado con filete oscuro en el
+  // hexágono de arriba y "OFFICIAL WORLDCUP MEXICO 1970" en dorado a cada lado.
   'mexico-1970-telstar': {
     layout: TI,
     decor: 'telstar',
-    orient: { front: 'pentagon', up: 'hexagon' },
-    base: '#f3f2ec',
+    orient: TELSTAR_FRONT,
+    base: '#f4f3ee',
+    seam: '#8d8b84',
+    colors: ['#121212'],
+    finish: STITCHED,
+    view: [0, 0],
+    decals: [
+      {
+        kind: 'text',
+        text: 'TELSTAR',
+        font: 'heavy',
+        outline: true,
+        fill: GOLD,
+        stroke: 0.07,
+        dir: [0.08, 0.68, 0.73],
+        snap: 'hexagon',
+        width: 0.42,
+        color: '#5a4310',
+      },
+      {
+        kind: 'text',
+        text: 'OFFICIAL\nWORLDCUP\nMEXICO\n1970',
+        font: 'condensed',
+        dir: [-0.56, 0.24, 0.79],
+        snap: 'hexagon',
+        width: 0.44,
+        color: GOLD,
+      },
+      {
+        kind: 'text',
+        text: 'OFFICIAL\nWORLDCUP\nMEXICO\n1970',
+        font: 'condensed',
+        dir: [0.72, 0.24, 0.65],
+        snap: 'hexagon',
+        width: 0.44,
+        color: GOLD,
+      },
+      {
+        kind: 'text',
+        text: 'DURLAST',
+        font: 'heavy',
+        outline: true,
+        fill: GOLD,
+        stroke: 0.05,
+        dir: [0.12, -0.06, 0.99],
+        snap: 'pentagon',
+        width: 0.3,
+        color: '#5a4310',
+      },
+    ],
+  },
+  // Igual corte; "TELSTAR" hueco con "durlast" negro debajo y, a cada lado, "official world cup
+  // 1974" en negras condensadas grandes.
+  'alemania-1974-telstar-durlast': {
+    layout: TI,
+    decor: 'telstar',
+    orient: TELSTAR_FRONT,
+    base: '#f7f6f1',
     seam: '#8d8b84',
     colors: ['#141414'],
     finish: STITCHED,
-    view: [0.18, 0],
+    view: [0, 0],
     decals: [
       {
         kind: 'text',
@@ -405,131 +672,97 @@ const DESIGNS: Record<string, BallDesign> = {
         font: 'heavy',
         outline: true,
         fill: '#ffffff',
-        dir: [0, 0.8, 0.6],
-        snap: 'hexagon',
-        width: 0.27,
+        stroke: 0.12,
+        dir: [0.06, 0.74, 0.67],
+        width: 0.34,
         color: '#141414',
       },
       {
         kind: 'text',
-        text: 'OFFICIAL\nWORLDCUP\nMEXICO\n1970',
-        font: 'condensed',
-        dir: [-0.7, 0.4, 0.6],
-        snap: 'hexagon',
-        width: 0.15,
-        tilt: 0.35,
-        color: '#141414',
-      },
-      {
-        kind: 'text',
-        text: 'OFFICIAL\nWORLDCUP\nMEXICO\n1970',
-        font: 'condensed',
-        dir: [0.7, 0.4, 0.6],
-        snap: 'hexagon',
-        width: 0.15,
-        tilt: -0.35,
-        color: '#141414',
-      },
-      {
-        kind: 'text',
-        text: 'DURLAST',
+        text: 'durlast®',
         font: 'heavy',
-        dir: [0, 0, 1],
-        snap: 'pentagon',
-        width: 0.2,
-        color: '#4a3f2a',
-      },
-    ],
-  },
-  'alemania-1974-telstar-durlast': {
-    layout: TI,
-    decor: 'telstar',
-    orient: { front: 'pentagon', up: 'hexagon' },
-    base: '#f7f6f1',
-    seam: '#8d8b84',
-    colors: ['#161616'],
-    finish: STITCHED,
-    view: [0.18, 0],
-    decals: [
-      {
-        kind: 'text',
-        text: 'TELSTAR\ndurlast',
-        font: 'heavy',
-        sub: 0.55,
-        outline: true,
-        fill: '#ffffff',
-        dir: [0, 0.8, 0.6],
-        snap: 'hexagon',
-        width: 0.25,
-        color: '#161616',
+        dir: [0.07, 0.6, 0.8],
+        width: 0.26,
+        color: '#141414',
       },
       {
         kind: 'text',
         text: 'official\nworld cup\n1974',
-        font: 'italic',
-        dir: [-0.7, 0.4, 0.6],
+        font: 'impact',
+        dir: [-0.62, 0.18, 0.76],
         snap: 'hexagon',
-        width: 0.17,
-        tilt: 0.3,
-        color: '#161616',
+        width: 0.5,
+        color: '#141414',
       },
       {
         kind: 'text',
         text: 'official\nworld cup\n1974',
-        font: 'italic',
-        dir: [0.7, 0.4, 0.6],
+        font: 'impact',
+        dir: [0.67, 0.18, 0.72],
         snap: 'hexagon',
-        width: 0.17,
-        tilt: -0.3,
-        color: '#161616',
+        width: 0.5,
+        color: '#141414',
       },
     ],
   },
+  // Tríadas negras gruesas que dejan 12 círculos blancos, cada uno con una línea fina por dentro.
   'argentina-1978-tango': {
     layout: TI,
     decor: 'tango',
-    orient: { front: 'hexagon', up: 'pentagon' },
+    orient: TANGO_FRONT,
+    stamps: [{ on: 'hexagons', motif: 'tango', size: TRIAD_SIZE }],
     base: '#f8f7f2',
     seam: '#a3a29c',
-    colors: ['#141414'],
+    colors: ['#121212'],
     finish: STITCHED,
-    view: [0.1, 0],
+    view: [0, 0],
     decals: [
-      ...tangoTexts('Tango\nRosario', 'Official\nWorld Cup\n1978', '#141414'),
+      ...tangoName('River Plate', '#121212'),
       {
         kind: 'text',
-        text: 'Durlast',
-        font: 'serif',
-        dir: [0.65, -0.4, 0.6],
+        text: 'Official\nWorld Cup\n1978',
+        font: 'book',
+        dir: LEGEND_PENTAGON,
         snap: 'pentagon',
-        width: 0.15,
-        tilt: -0.25,
-        color: '#141414',
+        width: 0.25,
+        color: '#121212',
       },
     ],
   },
   'espana-1982-tango-espana': {
     layout: TI,
     decor: 'tango',
-    orient: { front: 'hexagon', up: 'pentagon' },
+    orient: TANGO_FRONT,
+    stamps: [{ on: 'hexagons', motif: 'tango', size: TRIAD_SIZE }],
     base: '#fafaf6',
     seam: '#a3a29c',
-    colors: ['#1a1a2a'],
+    colors: ['#121212'],
     finish: STITCHED,
-    view: [0.1, 0],
-    decals: tangoTexts('Tango\nEspaña', 'Official\nWorld Cup Ball\n1982', '#1a1a2a'),
+    view: [0, 0],
+    decals: [
+      ...tangoName('España', '#121212'),
+      {
+        kind: 'text',
+        text: 'Official\nWorld Cup Ball\n1982\n---\nBallon Officiel\nCoupe du Monde\n1982',
+        font: 'grotesk',
+        dir: LEGEND_PENTAGON,
+        snap: 'pentagon',
+        width: 0.25,
+        color: '#121212',
+      },
+    ],
   },
   // Tríadas negras con grecas escalonadas y pirámides blancas; "azteca" en el pentágono del frente.
   'mexico-1986-azteca': {
     layout: TI,
     decor: 'azteca',
-    orient: TANGO_HEIRS,
+    orient: AZTECA_ORIENT,
     stamps: [{ on: 'hexagons', motif: 'azteca', size: TRIAD_SIZE }],
     base: '#f7f7f3',
     seam: '#a9a8a2',
     colors: ['#151515', '#f7f7f3'],
     finish: STITCHED,
-    view: TANGO_VIEW,
+    view: AZTECA_VIEW,
     decals: [
       {
         kind: 'text',
@@ -551,49 +784,50 @@ const DESIGNS: Record<string, BallDesign> = {
         kind: 'text',
         text: 'Official\nWorld Cup Ball\n1986\n---\nBallon Officiel\nCoupe du Monde\n1986',
         font: 'serif',
-        dir: LOWER_LEFT,
+        dir: AZTECA_LEGEND,
         snap: 'pentagon',
         width: 0.2,
         color: '#262626',
       },
     ],
   },
-  // Tríadas negras con friso gris y una cabeza de león etrusca en cada una.
+  // Tríadas negras con un friso de espirales blanco a lo largo de los lados y tres cabezas de
+  // león etruscas, una en cada brazo; el nombre arriba a la derecha y la leyenda abajo.
   'italia-1990-etrusco-unico': {
     layout: TI,
     decor: 'etrusco',
-    orient: TANGO_HEIRS,
+    orient: TANGO_FRONT,
     stamps: [{ on: 'hexagons', motif: 'etrusco', size: TRIAD_SIZE }],
     base: '#f8f8f5',
     seam: '#a9a8a2',
     colors: ['#151619', '#f8f8f5', '#c9c9c6'],
     finish: STITCHED,
-    view: TANGO_VIEW,
+    view: [0, 0],
     decals: [
       {
         kind: 'text',
-        text: 'ETRVSCO',
-        font: 'serif',
-        dir: [0, 0.095, 1],
-        width: 0.16,
+        text: 'ETRVSCO™',
+        font: 'etruscan',
+        dir: [0.5, 0.36, 0.79],
+        width: 0.19,
         color: '#16171a',
       },
       {
         kind: 'text',
         text: 'UNICO',
         font: 'roman',
-        dir: [0, -0.045, 1],
-        width: 0.21,
+        dir: [0.53, 0.22, 0.82],
+        width: 0.24,
         color: '#16171a',
       },
       {
         kind: 'text',
-        text: 'Official Ball\nWorld Cup 1990\n---\nOfficial Ball of the\nEuropean Championship\n1992',
-        font: 'serif',
-        dir: LOWER_LEFT,
+        text: 'Official\nWorld Cup Ball\n1990\n---\nBallon Officiel\nCoupe du Monde\n1990',
+        font: 'grotesk',
+        dir: LEGEND_PENTAGON,
         snap: 'pentagon',
-        width: 0.2,
-        color: '#1d1e22',
+        width: 0.25,
+        color: '#16171a',
       },
     ],
   },
@@ -601,13 +835,13 @@ const DESIGNS: Record<string, BallDesign> = {
   'estados-unidos-1994-questra': {
     layout: TI,
     decor: 'questra',
-    orient: TANGO_HEIRS,
+    orient: NAME_ON_TOP,
     stamps: [{ on: 'hexagons', motif: 'questra', size: TRIAD_SIZE }],
     base: '#fbfbf8',
     seam: '#a9a8a2',
     colors: ['#141414', '#fbfbf8', '#8b8b8b'],
     finish: { ...STITCHED, roughness: 0.36, clearcoat: 0.6 },
-    view: TANGO_VIEW,
+    view: [0, 0],
     decals: [
       {
         kind: 'text',
@@ -615,8 +849,8 @@ const DESIGNS: Record<string, BallDesign> = {
         font: 'italic',
         outline: true,
         fill: '#d6d6d6',
-        dir: [0, 0.03, 1],
-        width: 0.2,
+        dir: [-0.02, 0.46, 0.89],
+        width: 0.3,
         color: '#1b1b1b',
       },
       {
@@ -625,7 +859,7 @@ const DESIGNS: Record<string, BallDesign> = {
         font: 'condensed',
         dir: LOWER_LEFT,
         snap: 'pentagon',
-        width: 0.2,
+        width: 0.27,
         color: '#151515',
       },
     ],
@@ -634,20 +868,21 @@ const DESIGNS: Record<string, BallDesign> = {
   'francia-1998-tricolore': {
     layout: TI,
     decor: 'tricolore',
-    orient: TANGO_HEIRS,
+    orient: NAME_ON_TOP,
     stamps: [{ on: 'hexagons', motif: 'tricolore', size: TRIAD_SIZE }],
+    pattern: 'honeycomb',
     base: '#f6f7f6',
     seam: '#a9a8a2',
     colors: ['#3b3a96', '#f6f7f6', '#c8283f', '#a9a6e0'],
     finish: { ...STITCHED, roughness: 0.34, clearcoat: 0.65 },
-    view: TANGO_VIEW,
+    view: [0, 0],
     decals: [
       {
         kind: 'text',
         text: 'Tricolore',
         font: 'italic',
-        dir: [0, 0.03, 1],
-        width: 0.2,
+        dir: [-0.02, 0.5, 0.87],
+        width: 0.3,
         color: '#26263a',
       },
       {
@@ -656,59 +891,69 @@ const DESIGNS: Record<string, BallDesign> = {
         font: 'condensed',
         dir: LOWER_LEFT,
         snap: 'pentagon',
-        width: 0.19,
+        width: 0.27,
         color: '#3b3a96',
       },
     ],
   },
-  // Cuatro triángulos dorados con garras, interior gris verdoso y una turbina de llamas rojas.
+  // Blanco perla con malla de hexágonos en relieve y cuatro triángulos con garras: interior verde,
+  // borde dorado ancho con filete verde y llamas rojas. De frente, el blanco entre dos de ellos,
+  // uno a cada lado.
   'corea-japon-2002-fevernova': {
     layout: TI,
     decor: 'fevernova',
-    // Un triángulo de frente con las garras a la izquierda, arriba a la derecha y abajo a la derecha.
-    orient: { front: 'tetra', up: 'tetra', roll: Math.PI / 6 },
-    stamps: [{ on: 'tetra', motif: 'fevernova', size: 0.92 }],
-    base: '#efeee6',
+    orient: { front: 'cube-face', up: 'tetra', roll: Math.PI / 2 },
+    stamps: [{ on: 'tetra', motif: 'fevernova', size: 1.4 }],
+    pattern: 'honeycomb',
+    base: '#e8e6dc',
     seam: '#b4b1a6',
-    colors: ['#c9a54b', '#c4202a', '#4a4a3c', '#ecd389', '#8e1a1f'],
-    finish: { ...STITCHED, roughness: 0.3, clearcoat: 0.7 },
-    view: [0, -0.12],
+    colors: ['#c9a548', '#c8202a', '#2f7347', '#efd88e', '#8e1a1f'],
+    finish: { ...STITCHED, roughness: 0.28, clearcoat: 0.75 },
+    view: [0, 0],
     decals: [
       {
         kind: 'text',
+        text: 'OFFICIAL\nMATCH\nBALL\n2002',
+        font: 'grotesk',
+        dir: [-0.8, 0.1, 0.6],
+        width: 0.2,
+        color: '#f4f1e6',
+      },
+      {
+        kind: 'text',
         text: 'FEVERNOVA',
-        font: 'italic',
-        dir: [-0.03, 0.03, 1],
-        width: 0.12,
+        font: 'grotesk',
+        dir: [0.84, -0.12, 0.53],
+        width: 0.26,
+        tilt: -Math.PI / 2,
         color: '#f4f1e6',
       },
     ],
   },
-  // 6 hélices en reloj de arena con borde negro y filete dorado, y 8 turbinas blancas;
-  // de frente, una hélice vertical y los lóbulos de las vecinas a los lados.
+  // 6 hélices en reloj de arena y 8 turbinas: banda negra que engorda en los lóbulos, filetes
+  // dorados y líneas grises en las turbinas; el emblema "+TEAMGEIST" en el lóbulo de arriba de
+  // la hélice vertical, que queda a la derecha.
   'alemania-2006-teamgeist': {
     layout: { kind: 'propellers' },
     decor: 'teamgeist',
     orient: { front: 'cube-face', up: 'cube-face' },
     base: '#fbfbf9',
-    seam: '#b9b9b5',
-    colors: ['#151515', '#c9a64a'],
+    seam: '#c4c4c0',
+    colors: ['#111111', '#c5a24a'],
     finish: BONDED,
-    view: [0, 0],
+    view: [0, 0.5],
     decals: [
       {
-        kind: 'text',
-        text: '+teamgeist',
-        font: 'heavy',
-        dir: [0.6, -0.5, 0.62],
-        width: 0.11,
-        tilt: 0.5,
-        color: '#151515',
+        kind: 'teamgeist',
+        dir: [0, 0.36, 0.93],
+        width: 0.17,
+        color: '#111111',
+        fill: '#c5a24a',
       },
     ],
   },
-  // Cuatro anillos triangulares oscuros con rayado de colores (los 11 colores de las 11 lenguas)
-  // y filete dorado; de frente, el hueco blanco entre tres de ellos, con el nombre.
+  // Anillos triangulares de esquinas redondeadas con rayado de colores (los 11 colores de las 11
+  // lenguas) y filete amarillo; de frente, el hueco blanco entre tres de ellos, con el nombre.
   'sudafrica-2010-jabulani': {
     layout: { kind: 'cells', seeds: 'cube-vertices', twist: 0.16 },
     decor: 'jabulani',
@@ -716,7 +961,16 @@ const DESIGNS: Record<string, BallDesign> = {
     stamps: [{ on: 'tetra', motif: 'jabulani', size: 0.98 }],
     base: '#ffffff',
     seam: '#c4c4c0',
-    colors: ['#160f12', '#e0a24c', '#7a1a2c', '#3e2556', '#93401c', '#262e60', '#a3284d'],
+    colors: [
+      '#141012',
+      '#e8b520',
+      '#2f8a3a',
+      '#c8341f',
+      '#e8781e',
+      '#e8c22a',
+      '#7a1a2c',
+      '#2f8a3a',
+    ],
     finish: BONDED,
     view: [0, 0],
     decals: [
@@ -724,17 +978,17 @@ const DESIGNS: Record<string, BallDesign> = {
         kind: 'text',
         text: 'JABULANI',
         font: 'rounded',
-        dir: [0, 0.23, 1],
-        width: 0.12,
-        color: '#3c3c3c',
+        dir: [0, 0.05, 1],
+        width: 0.16,
+        color: '#2c2c2c',
       },
       {
         kind: 'text',
         text: 'OFFICIAL MATCH BALL',
         font: 'condensed',
-        dir: [0, 0.135, 1],
-        width: 0.14,
-        color: '#555555',
+        dir: [0, -0.07, 1],
+        width: 0.12,
+        color: '#444444',
       },
     ],
   },
@@ -776,7 +1030,7 @@ const DESIGNS: Record<string, BallDesign> = {
     layout: { kind: 'cells', seeds: 'cube-faces', twist: 0.13 },
     decor: 'telstar18',
     orient: { front: 'icosa-vertex', up: 'icosa-vertex', roll: -Math.PI / 2 },
-    stamps: [{ on: 'icosahedron', motif: 'telstar18', size: 0.52 }],
+    stamps: [{ on: 'icosahedron', motif: 'telstar18', size: 0.56 }],
     base: '#ffffff',
     seam: '#c4c4c0',
     colors: ['#121212', '#3b3b3b', '#6e6e6e', '#a5a5a5', '#d0d0d0'],
@@ -786,18 +1040,19 @@ const DESIGNS: Record<string, BallDesign> = {
       {
         kind: 'text',
         text: 'TELSTAR',
-        font: 'condensed',
-        dir: [-0.26, -0.42, 0.87],
-        width: 0.14,
-        color: '#b1844e',
+        font: 'pixel',
+        dir: [0.3, -0.5, 0.81],
+        width: 0.3,
+        color: '#b1744a',
       },
       {
         kind: 'text',
-        text: 'OFFICIAL MATCH BALL',
-        font: 'condensed',
-        dir: [-0.26, -0.5, 0.83],
-        width: 0.1,
-        color: '#b1844e',
+        text: '18\nOFFICIAL\nMATCH BALL',
+        font: 'pixel',
+        sub: 1,
+        dir: [0.3, -0.68, 0.67],
+        width: 0.2,
+        color: '#b1744a',
       },
     ],
   },
@@ -842,7 +1097,7 @@ const DESIGNS: Record<string, BallDesign> = {
     ],
   },
   // 4 paneles con costuras en S; en cada uno, una ola roja, verde o azul (Canadá, México,
-  // Estados Unidos) con filete blanco y dorado, que se abre en las puntas en un campo de estrellas.
+  // Estados Unidos) con filete blanco y dorado y su dibujo: hojas de arce, grecas o estrellas.
   'norteamerica-2026-trionda': {
     layout: { kind: 'cells', seeds: 'tetrahedron', twist: 0.2 },
     decor: 'trionda',
@@ -850,12 +1105,12 @@ const DESIGNS: Record<string, BallDesign> = {
     base: '#fbfbfa',
     seam: '#b9b9b6',
     colors: [
-      '#d3262d',
-      '#1d8a43',
-      '#2357b5',
-      '#ec6a5e',
-      '#5cbf73',
-      '#76b4ec',
+      '#c81f2c',
+      '#23864a',
+      '#2a74cf',
+      '#e2584f',
+      '#4fb46c',
+      '#6fb3ee',
       '#ffffff',
       '#c9a227',
     ],

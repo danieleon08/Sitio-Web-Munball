@@ -177,6 +177,8 @@ interface TriadShape {
 const CIRCLES: TriadShape = { center: HEX_TO_PENTAGON, radius: 0.5, margin: 0.016 };
 const QUESTRA: TriadShape = { ...CIRCLES, radius: 0.525 };
 const TRICOLORE: TriadShape = { ...CIRCLES, radius: 0.515 };
+/** Tango (1978, 1982): tríadas gruesas que dejan círculos blancos alrededor de los pentágonos. */
+const TANGO: TriadShape = { center: HEX_TO_PENTAGON, radius: 0.535, margin: 0.011 };
 /** Azteca: lados casi rectos y puntas romas. */
 const AZTECA: TriadShape = { center: 1.1, radius: 0.935, margin: 0.02 };
 
@@ -237,6 +239,27 @@ function hexagonPath(ctx: Ctx, margin: number): void {
     true,
   );
 }
+
+/**
+ * Tango: tríada negra y, dentro de cada círculo blanco, una línea fina paralela a su lado
+ * cóncavo (junto con las de los hexágonos vecinos dibuja los 12 círculos del balón).
+ */
+const tango: Motif = (ctx, [ink]) => {
+  ctx.save();
+  hexagonPath(ctx, TANGO.margin);
+  ctx.clip();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 0.017;
+  rotated(ctx, 3, () => {
+    ctx.beginPath();
+    ctx.arc(TANGO.center, 0, TANGO.radius - 0.043, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+  ctx.restore();
+  ctx.fillStyle = ink;
+  triadPath(ctx, TANGO);
+  ctx.fill();
+};
 
 /** Azteca: tríada negra con grecas escalonadas blancas, triángulo al centro y pirámides en las puntas. */
 const azteca: Motif = (ctx, [ink, paper]) => {
@@ -311,40 +334,69 @@ const azteca: Motif = (ctx, [ink, paper]) => {
   ctx.fill();
 };
 
-/** Etrusco Unico: tríada negra, friso gris con dibujo negro a lo largo de los lados y un león al centro. */
-const etrusco: Motif = (ctx, [ink, paper, gray]) => {
-  const triad = () => triadPath(ctx, CIRCLES);
+/** Etrusco: tríada algo más fina que la del Tango. */
+const ETRUSCO: TriadShape = { center: HEX_TO_PENTAGON, radius: 0.44, margin: 0.012 };
+
+/**
+ * Etrusco Unico: tríada negra con un friso blanco de espirales (ola etrusca) a lo largo de cada
+ * lado cóncavo y tres cabezas de león blancas, una en cada brazo, mirando hacia la punta.
+ */
+const etrusco: Motif = (ctx, [ink, paper]) => {
+  const shape = ETRUSCO;
+  const triad = () => triadPath(ctx, shape);
   ctx.fillStyle = ink;
   triad();
   ctx.fill();
-  // Friso: banda gris de 0,012 a 0,044 del borde con una hilera de trazos negros.
   ctx.save();
   triad();
   ctx.clip();
-  const stroke = (width: number, color: string, dash: number[] = []) => {
-    triad();
-    ctx.setLineDash(dash);
-    ctx.lineWidth = width;
-    ctx.strokeStyle = color;
+  // Friso: banda blanca paralela a cada lado, entre dos filetes negros, con espirales encadenadas.
+  const inner = shape.radius + 0.01;
+  const outer = shape.radius + 0.056;
+  const mid = (inner + outer) / 2;
+  const curl = (outer - inner) * 0.36;
+  rotated(ctx, 3, () => {
+    ctx.beginPath();
+    ctx.arc(shape.center, 0, mid, 0, Math.PI * 2);
+    ctx.lineWidth = outer - inner;
+    ctx.strokeStyle = paper;
     ctx.stroke();
-  };
-  ctx.lineCap = 'butt';
-  stroke(0.088, gray);
-  stroke(0.064, ink, [0.007, 0.007]);
-  stroke(0.05, gray);
-  stroke(0.036, ink, [0.004, 0.01]);
-  stroke(0.028, gray);
-  stroke(0.024, ink);
-  ctx.setLineDash([]);
+    // Ola: una espiral cada `step` radianes a lo largo del arco.
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 0.0058;
+    const step = (curl * 2.6) / mid;
+    for (let a = Math.PI - 1.1; a < Math.PI + 1.1; a += step) {
+      const cx = shape.center + Math.cos(a) * mid;
+      const cy = Math.sin(a) * mid;
+      const tangentAngle = a + Math.PI / 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, curl, tangentAngle, tangentAngle + Math.PI * 1.5);
+      ctx.arc(cx, cy, curl * 0.45, tangentAngle + Math.PI * 1.5, tangentAngle + Math.PI * 2.6);
+      ctx.stroke();
+      // Cola que lleva a la espiral siguiente.
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(tangentAngle) * curl, cy + Math.sin(tangentAngle) * curl);
+      const nx = shape.center + Math.cos(a + step) * mid;
+      const ny = Math.sin(a + step) * mid;
+      ctx.quadraticCurveTo(
+        (cx + nx) / 2 - Math.cos(a) * curl * 1.4,
+        (cy + ny) / 2 - Math.sin(a) * curl * 1.4,
+        nx - Math.cos(tangentAngle) * curl,
+        ny - Math.sin(tangentAngle) * curl,
+      );
+      ctx.stroke();
+    }
+  });
   ctx.restore();
-  // Un poco más claro en el canto exterior del friso.
-  insetLine(ctx, triad, 0.0425, 0.003, paper, gray);
-
-  ctx.save();
-  upright(ctx);
-  ctx.scale(0.92, 0.92);
-  drawLion(ctx, ink, paper);
-  ctx.restore();
+  // Leones: uno por brazo (a 60°, 180° y 300°), mirando hacia la punta.
+  rotated(ctx, 3, () => {
+    ctx.save();
+    ctx.rotate(60 * DEG);
+    ctx.translate(0.085, 0);
+    ctx.scale(1.12, 1.12);
+    drawLion(ctx, ink, paper);
+    ctx.restore();
+  });
 };
 
 /** Cabeza de león de perfil mirando a la derecha, con la melena en mechones (≈ 0,2 rad de ancho). */
@@ -600,8 +652,11 @@ function feverBites(): { center: [number, number]; radius: number }[] {
   });
 }
 
-/** Fevernova: triángulo dorado con garras, el interior gris verdoso y una turbina de llamas rojas. */
-const fevernova: Motif = (ctx, [gold, red, dark, shine, deep]) => {
+/**
+ * Fevernova: triángulo con garras de interior verde, borde dorado ancho con un filete verde por
+ * fuera y llamas rojas que salen del centro y cruzan el dorado hacia cada garra.
+ */
+const fevernova: Motif = (ctx, [gold, red, green, shine, deep]) => {
   const bites = feverBites();
   ctx.save();
   feverTriangle(ctx);
@@ -615,12 +670,12 @@ const fevernova: Motif = (ctx, [gold, red, dark, shine, deep]) => {
   ctx.clip('evenodd');
 
   const interior = ctx.createRadialGradient(0, 0, 0.02, 0, 0, FEVER_TIP * 0.7);
-  interior.addColorStop(0, '#66675a');
-  interior.addColorStop(1, dark);
+  interior.addColorStop(0, '#4f9a62');
+  interior.addColorStop(1, green);
   ctx.fillStyle = interior;
   ctx.fillRect(-1, -1, 2, 2);
 
-  // Borde dorado (por dentro del triángulo y alrededor de los mordiscos), con un filete oscuro.
+  // Bordes (por dentro del triángulo y alrededor de los mordiscos): dorado y, por fuera, verde.
   const edges = (width: number, color: string | CanvasGradient) => {
     ctx.lineWidth = width;
     ctx.strokeStyle = color;
@@ -632,33 +687,33 @@ const fevernova: Motif = (ctx, [gold, red, dark, shine, deep]) => {
       ctx.stroke();
     }
   };
-  edges(2 * FEVER_GOLD + 0.012, '#2f2e25');
   const metal = ctx.createLinearGradient(-FEVER_TIP, FEVER_TIP, FEVER_TIP, -FEVER_TIP);
   metal.addColorStop(0, '#a8842f');
   metal.addColorStop(0.45, gold);
   metal.addColorStop(0.55, shine);
   metal.addColorStop(0.7, gold);
   metal.addColorStop(1, '#957329');
-  edges(2 * FEVER_GOLD, metal);
+  edges(2 * FEVER_GOLD + 0.03, metal);
+  edges(0.03, green);
 
   // Llamas: pinceladas que salen del centro y se curvan hacia cada garra (giro horario).
   const rand = random(2002);
-  const flames = [red, red, deep, '#e0412f'];
+  const palette = [red, red, deep, '#e0412f'];
   rotated(ctx, 3, () => {
     const tip = 60;
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 16; i++) {
       const j = () => (rand() - 0.5) * 0.07;
-      const from = polar(0.05 + rand() * 0.08, (tip + 115 + (rand() - 0.5) * 50) * DEG);
-      const control = polar(0.34 + j(), (tip + 40 + (rand() - 0.5) * 18) * DEG);
-      const to = polar(0.5 + rand() * 0.22, (tip + (rand() - 0.5) * 16) * DEG);
-      ctx.fillStyle = flames[Math.floor(rand() * flames.length)];
-      ctx.globalAlpha = 0.35 + rand() * 0.45;
+      const from = polar(0.08 + rand() * 0.12, (tip + 115 + (rand() - 0.5) * 50) * DEG);
+      const control = polar(0.4 + j(), (tip + 40 + (rand() - 0.5) * 18) * DEG);
+      const to = polar(0.6 + rand() * 0.22, (tip + (rand() - 0.5) * 16) * DEG);
+      ctx.fillStyle = palette[Math.floor(rand() * palette.length)];
+      ctx.globalAlpha = 0.55 + rand() * 0.4;
       taperedStroke(
         ctx,
         [from[0] + j(), from[1] + j()],
         control,
         to,
-        0.01 + rand() * 0.035,
+        0.012 + rand() * 0.04,
         0.2 + rand() * 0.4,
       );
     }
@@ -667,8 +722,12 @@ const fevernova: Motif = (ctx, [gold, red, dark, shine, deep]) => {
   ctx.restore();
 };
 
-/** Jabulani: anillo triangular oscuro con las puntas hacia los otros triángulos. */
-const JABULANI = { tip: 0.92, side: 0.6, innerTip: 0.8, innerSide: 0.28 };
+/**
+ * Jabulani: anillo triangular de esquinas redondeadas que rodea un gran hueco blanco; la banda,
+ * oscura, va rayada en diagonal con los colores de las 11 lenguas y lleva un filete amarillo
+ * por fuera y uno negro por dentro.
+ */
+const JABULANI = { tip: 0.9, side: 0.62, innerTip: 0.6, innerSide: 0.38 };
 
 function roundedTrianglePath(ctx: Ctx, tip: number, side: number, ccw = false): void {
   // Lados abombados: el medio del lado queda a `side` del centro.
@@ -690,56 +749,55 @@ const jabulani: Motif = (ctx, [ink, gold, ...stripes]) => {
     ctx.beginPath();
     roundedTrianglePath(ctx, JABULANI.tip, JABULANI.side);
   };
+  const inner = () => {
+    ctx.beginPath();
+    roundedTrianglePath(ctx, JABULANI.innerTip, JABULANI.innerSide);
+  };
   const ring = () => {
     ctx.beginPath();
     roundedTrianglePath(ctx, JABULANI.tip, JABULANI.side);
     roundedTrianglePath(ctx, JABULANI.innerTip, JABULANI.innerSide, true);
   };
-  // Línea en zigzag fina por fuera del anillo.
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(-2, -2, 4, 4);
-  roundedTrianglePath(ctx, JABULANI.tip, JABULANI.side, true);
-  ctx.clip('evenodd');
-  outer();
-  ctx.setLineDash([0.006, 0.005]);
-  ctx.lineWidth = 0.062;
-  ctx.strokeStyle = stripes[0];
-  ctx.globalAlpha = 0.8;
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.globalAlpha = 1;
-  ctx.globalCompositeOperation = 'destination-out';
-  outer();
-  ctx.lineWidth = 0.046;
-  ctx.stroke();
-  ctx.restore();
-
-  // Banda oscura con rayado diagonal de colores (como fibra de carbono).
+  // Banda oscura con rayado diagonal de colores, en tramos de color que cambian a lo largo.
   ctx.fillStyle = ink;
   ring();
   ctx.fill('evenodd');
   ctx.save();
   ring();
   ctx.clip('evenodd');
-  ctx.lineWidth = 0.006;
   ctx.lineCap = 'butt';
-  const step = 0.016;
+  const step = 0.011;
   let i = 0;
-  for (let d = -1.3; d < 1.3; d += step, i++) {
-    ctx.strokeStyle = stripes[i % stripes.length];
+  for (let d = -1.4; d < 1.4; d += step, i++) {
+    const tone = stripes[Math.floor((i / 9) % stripes.length)];
+    ctx.strokeStyle = tone;
     ctx.globalAlpha = 0.42;
+    ctx.lineWidth = 0.0042;
     ctx.beginPath();
-    ctx.moveTo(d - 1.3, -1.3);
-    ctx.lineTo(d + 1.3, 1.3);
+    ctx.moveTo(d - 1.4, -1.4);
+    ctx.lineTo(d + 1.4, 1.4);
+    ctx.stroke();
+  }
+  // Contrarrayado fino que forma la espiga.
+  ctx.globalAlpha = 0.35;
+  for (let d = -1.4; d < 1.4; d += step * 2, i++) {
+    ctx.strokeStyle = stripes[(i + 3) % stripes.length];
+    ctx.lineWidth = 0.004;
+    ctx.beginPath();
+    ctx.moveTo(d - 1.4, 1.4);
+    ctx.lineTo(d + 1.4, -1.4);
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
   ctx.restore();
-  // Filete dorado en el borde exterior.
+  // Filetes: amarillo por fuera y negro por dentro.
   outer();
-  ctx.lineWidth = 0.014;
+  ctx.lineWidth = 0.03;
   ctx.strokeStyle = gold;
+  ctx.stroke();
+  inner();
+  ctx.lineWidth = 0.014;
+  ctx.strokeStyle = ink;
   ctx.stroke();
 };
 
@@ -774,6 +832,7 @@ const telstar18: Motif = (ctx, tones) => {
 // ---------------------------------------------------------------------------
 
 const MOTIFS: Record<MotifName, Motif> = {
+  tango,
   azteca,
   etrusco,
   questra,

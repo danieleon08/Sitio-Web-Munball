@@ -55,13 +55,14 @@ uniform vec4 uFinish2;  // ancho de costura, grano, (sin uso), válvula (0/1)
 uniform float uWear;    // desgaste del cuero (0 a 1)
 uniform vec2 uLace;     // cordón: estilo (0 no, 1 escalera, 2 cruzado), cara (2 arriba, 4 frente)
 uniform vec4 uStrips;   // gajos por cara, zigzag, dientes, curvatura
+uniform vec2 uStrips2;  // puntas redondeadas, gajo central partido (0/1)
 uniform float uTwist;
 uniform vec4 uSeeds[NSEEDS];  // xyz: centro del panel; w: peso (radianes)
 uniform vec4 uRefs[NSEEDS];   // xyz: tangente de referencia; w: simetría de la costura en S
 uniform sampler2D uDecals;
 uniform vec2 uDecalSize;
 uniform vec4 uDecalC[NDECALS]; // xyz: centro; w: medio ancho angular (0 = sin texto)
-uniform vec4 uDecalU[NDECALS]; // xyz: arriba; w: alto / ancho
+uniform vec4 uDecalU[NDECALS]; // xyz: arriba; w: alto / ancho (negativo = curvado)
 uniform vec4 uDecalR[NDECALS]; // rectángulo en el atlas (uv)
 #if NSTAMPS > 0
 uniform sampler2D uStampTex;   // motivos (alfa premultiplicado), 2 × 2 celdas
@@ -139,21 +140,48 @@ struct Panels {
   vec3 local;   // gajos: (coordenada a través, coordenada a lo largo, cara)
 };
 
-Panels stripPanels(vec3 p) {
-  vec3 a = abs(p);
-  float m;
-  float s;
-  float t;
-  float face;
+// Marco de una cara del cubo: m = componente dominante, s = a través de los gajos, t = a lo largo.
+void stripFrame(vec3 p, int axis, out float m, out float s, out float t, out float face) {
   // Caras vecinas alternan la dirección de los gajos (como un balón de voleibol).
-  if (a.x >= a.y && a.x >= a.z) {
-    m = a.x; s = p.z; t = p.y; face = p.x > 0.0 ? 0.0 : 1.0;
-  } else if (a.y >= a.z) {
-    m = a.y; s = p.x; t = p.z; face = p.y > 0.0 ? 2.0 : 3.0;
+  if (axis == 0) {
+    m = abs(p.x); s = p.z; t = p.y; face = p.x > 0.0 ? 0.0 : 1.0;
+  } else if (axis == 1) {
+    m = abs(p.y); s = p.x; t = p.z; face = p.y > 0.0 ? 2.0 : 3.0;
   } else {
-    m = a.z; s = p.y; t = p.x; face = p.z > 0.0 ? 4.0 : 5.0;
+    m = abs(p.z); s = p.y; t = p.x; face = p.z > 0.0 ? 4.0 : 5.0;
   }
-  float faceEdge = (m - max(abs(s), abs(t))) * 0.70710678;
+}
+
+// Peso de una cara en un punto: su componente, más la punta redondeada de cada gajo junto a sus
+// extremos (así el extremo del gajo se mete en la cara vecina, como la "T" de los balones de cuero).
+float stripScore(float m, float s, float t) {
+  if (uStrips2.x <= 0.0) return m;
+  float mm = max(m, 1e-4);
+  float gs = clamp(s / mm, -1.0, 1.0);
+  float f = fract((gs + 1.0) * uStrips.x * 0.5);
+  float hump = pow(sin(PI * f), 0.6);
+  return m * (1.0 + uStrips2.x * hump * smoothstep(0.5, 1.0, abs(t) / mm));
+}
+
+Panels stripPanels(vec3 p) {
+  float m0; float s0; float t0; float f0;
+  float m1; float s1; float t1; float f1;
+  float m2; float s2; float t2; float f2;
+  stripFrame(p, 0, m0, s0, t0, f0);
+  stripFrame(p, 1, m1, s1, t1, f1);
+  stripFrame(p, 2, m2, s2, t2, f2);
+  float a0 = stripScore(m0, s0, t0);
+  float a1 = stripScore(m1, s1, t1);
+  float a2 = stripScore(m2, s2, t2);
+  float m; float s; float t; float face; float top; float second;
+  if (a0 >= a1 && a0 >= a2) {
+    m = m0; s = s0; t = t0; face = f0; top = a0; second = max(a1, a2);
+  } else if (a1 >= a2) {
+    m = m1; s = s1; t = t1; face = f1; top = a1; second = max(a0, a2);
+  } else {
+    m = m2; s = s2; t = t2; face = f2; top = a2; second = max(a0, a1);
+  }
+  float faceEdge = (top - second) * 0.70710678;
   float gs = s / m;
   float gt = t / m;
   float n = uStrips.x;
@@ -169,6 +197,11 @@ Panels stripPanels(vec3 p) {
     if (gs > cc) k += 1.0;
     float d = abs(s - cc * m) / sqrt(1.0 + cc * cc) / sqrt(1.0 + slope * slope);
     best = min(best, d);
+  }
+  // Gajo central partido en dos a lo largo (Top Star de 1958).
+  if (uStrips2.y > 0.5 && abs(k - (n - 1.0) * 0.5) < 0.1) {
+    best = min(best, abs(t));
+    if (t > 0.0) k += 4.0;
   }
   Panels r;
   r.id = face * 8.0 + k;
@@ -217,6 +250,7 @@ Panels cellPanels(vec3 p) {
 Panels propellerPanels(vec3 p) {
   float s1 = 1e3;
   int i1 = 0;
+  vec2 q1 = vec2(0.0);
   for (int i = 0; i < 6; i++) {
     vec3 n = uSeeds[i].xyz;
     float c = dot(p, n);
@@ -230,7 +264,7 @@ Panels propellerPanels(vec3 p) {
     float bar = length(max(bd, 0.0)) + min(max(bd.x, bd.y), 0.0);
     float k = clamp(0.5 + 0.5 * (bar - lobe) / PROP_SMOOTH, 0.0, 1.0);
     float sd = mix(bar, lobe, k) - PROP_SMOOTH * k * (1.0 - k);
-    if (sd < s1) { s1 = sd; i1 = i; }
+    if (sd < s1) { s1 = sd; i1 = i; q1 = q; }
   }
   Panels r;
   if (s1 < 0.0) {
@@ -240,7 +274,8 @@ Panels propellerPanels(vec3 p) {
   }
   r.id2 = float(i1);
   r.edge = abs(s1);
-  r.local = vec3(0.0);
+  // Posición en la hélice más cercana: a lo largo de su eje y a través.
+  r.local = vec3(q1, 0.0);
   return r;
 }
 
@@ -255,27 +290,14 @@ struct Surf {
   float rough;
 };
 
-// Tríadas del Tango: anillos alrededor de los 12 pentágonos, solo en los hexágonos.
-// (Sus herederos, 1986–1998, se dibujan como motivos estampados.)
-void tangoFamily(vec3 p, int id, inout vec3 col) {
-  if (id < 12) return;
-  float best = 10.0;
-  vec3 P5 = uSeeds[0].xyz;
-  for (int k = 0; k < 12; k++) {
-    float d = angleTo(p, uSeeds[k].xyz);
-    if (d < best) { best = d; P5 = uSeeds[k].xyz; }
-  }
-  vec3 H = uSeeds[id].xyz;
-  vec2 pol = polar(p, P5, H);
-  float r = pol.x;
-  float az = pol.y;
-  float t = clamp(abs(az) / 0.6283, 0.0, 1.0);
-  float Rc = 0.46;
-  // Media luna gruesa al centro y en punta hacia las costuras entre hexágonos.
-  float hw = 0.082 * (1.0 - 0.72 * t * t);
-  float blade = band(r - Rc, hw);
-
-  col = mix(col, uC[0], blade);
+// Distancia al borde de la celda de una malla hexagonal de celdas de ancho 1 (0 en el borde).
+float hexCellEdge(vec2 q) {
+  const vec2 r = vec2(1.0, 1.7320508);
+  vec2 a = mod(q, r) - r * 0.5;
+  vec2 b = mod(q - r * 0.5, r) - r * 0.5;
+  vec2 g = dot(a, a) < dot(b, b) ? a : b;
+  vec2 h = abs(g);
+  return 0.5 - max(dot(h, vec2(0.5, 0.8660254)), h.x);
 }
 
 Surf shade(vec3 p) {
@@ -317,20 +339,28 @@ Surf shade(vec3 p) {
   // Telstar: 12 pentágonos negros y 20 hexágonos blancos.
   if (id < 12) col = uC[0];
   h += (vnoise(p * 300.0) - 0.5) * uFinish2.y;
-#elif DECOR == 2
-  tangoFamily(p, id, col);
-  h += (vnoise(p * 300.0) - 0.5) * uFinish2.y;
-#elif DECOR >= 3 && DECOR <= 6
-  // Herederos del Tango: las tríadas vienen de los motivos estampados.
+#elif DECOR >= 2 && DECOR <= 6
+  // Tango y sus herederos: las tríadas vienen de los motivos estampados.
   h += (vnoise(p * 300.0) - 0.5) * uFinish2.y;
 #elif DECOR == 7 || DECOR == 9 || DECOR == 11
   // Fevernova, Jabulani y Telstar 18: el dibujo viene de los motivos estampados.
   h += (vnoise(p * 300.0) - 0.5) * uFinish2.y;
 #elif DECOR == 8
-  // +Teamgeist: borde negro por dentro de cada hélice, con un filete dorado junto a la costura.
+  // +Teamgeist: por dentro de cada hélice, filete dorado junto a la costura y una banda negra que
+  // engorda en los lóbulos y se afina en la cintura, con otro filete dorado por dentro. En las
+  // turbinas, finas líneas grises paralelas a las hélices que se desvanecen hacia el centro.
   if (id < 6) {
-    col = mix(col, uC[1], band(e - 0.0095, 0.0042));
-    col = mix(col, uC[0], smoothstep(0.0135 - AA, 0.0135 + AA, e) * (1.0 - smoothstep(0.125 - AA, 0.125 + AA, e)));
+    float along = abs(P.local.x);
+    float w = mix(0.06, 0.2, smoothstep(0.12, 0.8, along));
+    col = mix(col, uC[1], band(e - 0.009, 0.0035));
+    col = mix(col, uC[0], smoothstep(0.0135 - AA, 0.0135 + AA, e) * (1.0 - smoothstep(w - AA, w + AA, e)));
+    col = mix(col, uC[1], band(e - w - 0.011, 0.0022));
+  } else {
+    float fade = 1.0 - smoothstep(0.02, 0.11, e);
+    float f = abs(fract(e / 0.0115 + 0.5) - 0.5);
+    float pin = (1.0 - smoothstep(0.07, 0.16, f)) * step(0.008, e);
+    col = mix(col, vec3(0.6, 0.61, 0.62), pin * fade * 0.75);
+    col *= 1.0 - 0.07 * fade;
   }
 #elif DECOR == 10
   // Brazuca: a cada lado de la costura en hélice, banda azul marino moteada, franja del color
@@ -340,10 +370,10 @@ Surf shade(vec3 p) {
   vec3 light = uC[pc + 3];
   vec2 pol = polar(p, uSeeds[id].xyz, uRefs[id].xyz);
   float wm = 0.5 + 0.5 * sin(4.0 * pol.y + 0.9);
-  float navyW = 0.022 + 0.085 * wm;
-  float mainW = navyW + 0.018 + 0.08 * wm;
-  float lightW = mainW + 0.006 + 0.02 * wm;
-  float speck = step(0.965, hash13(floor(p * 520.0)));
+  float navyW = 0.06 + 0.2 * wm;
+  float mainW = navyW + 0.035 + 0.13 * wm;
+  float lightW = mainW + 0.01 + 0.03 * wm;
+  float speck = step(0.955, hash13(floor(p * 520.0)));
   vec3 navy = mix(uC[6], vec3(0.85), speck * 0.7);
   col = mix(col, light, 1.0 - smoothstep(lightW - AA, lightW + AA, e));
   col = mix(col, tint, 1.0 - smoothstep(mainW - AA, mainW + AA, e));
@@ -363,15 +393,15 @@ Surf shade(vec3 p) {
     float et = (bestT - (angleTo(p, E) - uSeeds[id].w)) * 0.5;
     vec2 pol = polar(p, uSeeds[ti].xyz, E);
     float s = clamp(abs(pol.y) / (PI / 3.0), 0.0, 1.0);
-    float row = et / 0.023;
+    float row = et / 0.019;
     float n = floor(row);
     float fr = fract(row);
     float line = smoothstep(0.12, 0.22, fr) * (1.0 - smoothstep(0.72, 0.82, fr));
-    float along = pol.y * sin(pol.x) / 0.03 + hash11(n * 3.1 + float(id) * 1.7) * 9.0;
+    float along = pol.y * sin(pol.x) / 0.045 + hash11(n * 3.1 + float(id) * 1.7) * 9.0;
     float di = floor(along);
     float dash = smoothstep(0.0, 0.08, fract(along)) * (1.0 - smoothstep(0.5 + 0.35 * hash11(di * 1.3 + n), 0.58 + 0.35 * hash11(di * 1.3 + n), fract(along)));
     float feather = 1.0 - smoothstep(0.55, 1.0, s);
-    float density = (1.0 - smoothstep(0.04, 0.12 + 0.2 * feather, et)) * (0.35 + 0.65 * feather);
+    float density = (1.0 - smoothstep(0.05, 0.1 + 0.08 * feather, et)) * (0.75 + 0.25 * feather);
     float alive = step(hash11(di * 1.71 + n * 13.1 + float(id) * 5.3), density);
     int wi = int(min(floor(n * 0.7 + hash11(di + n) * 1.5), 7.0));
     vec3 warm = wi < 2 ? uC[0] : (wi < 3 ? uC[1] : (wi < 5 ? uC[2] : (wi < 6 ? uC[3] : (wi < 7 ? uC[4] : uC[5]))));
@@ -380,32 +410,71 @@ Surf shade(vec3 p) {
     col = mix(col, c, line * dash * alive);
     // Lomo azul junto al lado del triángulo, más ancho hacia las esquinas.
     vec3 spine = mix(mix(uC[0], uC[1], smoothstep(0.004, 0.016, et)), mix(uC[5], uC[4], smoothstep(0.004, 0.02, et)), smoothstep(0.45, 0.75, s));
-    col = mix(col, spine, 1.0 - smoothstep(0.012 + 0.02 * s - AA, 0.012 + 0.02 * s + AA, et));
+    col = mix(col, spine, 1.0 - smoothstep(0.026 + 0.022 * s - AA, 0.026 + 0.022 * s + AA, et));
+    // Resplandor azul claro hacia las esquinas de los triángulos.
+    col = mix(col, mix(uC[4], vec3(1.0), 0.35), smoothstep(0.6, 0.95, s) * (1.0 - smoothstep(0.03, 0.16, et)) * 0.7);
+  }
+  // Speedshell: micro-triángulos en relieve en todo el balón.
+  {
+    vec2 tq = vec2(p.x + p.z * 0.5, p.y + p.z * 0.866) / 0.012;
+    vec2 tf = fract(vec2(tq.x + tq.y * 0.5, tq.y));
+    float tri = min(min(tf.x, tf.y), abs(1.0 - tf.x - tf.y));
+    float ridge = 1.0 - smoothstep(0.0, 0.12, tri);
+    float amount = smoothstep(1200.0, 3000.0, uTexWidth);
+    col *= 1.0 - 0.05 * ridge * amount;
+    h += 0.0004 * ridge;
   }
   col = mix(col, uC[6], band(e, 0.0022));
 #elif DECOR == 13
   // Trionda: en cada panel, una ola ancha del color de un país anfitrión a lo largo de la
   // costura (con filete blanco y dorado) que se ensancha en las puntas en un campo de estrellas.
   // Rojo, verde y azul en tres paneles; el cuarto, verde otra vez (en la foto se ven los tres).
-  int pc = id < 3 ? id : 1;
+  int pc = id < 3 ? id : 2;
   vec3 tint = uC[pc];
   vec3 light = uC[pc + 3];
   vec2 pol = polar(p, uSeeds[id].xyz, uRefs[id].xyz);
   float arm = 0.5 + 0.5 * sin(3.0 * pol.y + 1.2);
-  float wave = 0.09 + 0.025 * sin(pol.y * 7.0) + 0.36 * pow(arm, 2.0);
+  float wave = 0.11 + 0.03 * sin(pol.y * 7.0) + 0.42 * pow(arm, 1.6);
   float inside = 1.0 - smoothstep(wave - AA, wave + AA, e);
-  vec3 field = mix(tint, light, smoothstep(0.02, wave, e) * 0.55);
-  // Estrellas de cinco puntas más claras dentro del campo.
-  vec2 g = vec2(pol.y * sin(pol.x), pol.x) / 0.1;
-  vec2 gi = floor(g);
-  vec2 gf = fract(g) - 0.5;
+  vec3 field = mix(tint, light, smoothstep(0.02, wave, e) * 0.45);
+  // Líneas finas paralelas al borde del campo (chevrones) y un rayado diagonal más tenue.
+  vec2 g = vec2(pol.y * sin(pol.x), pol.x);
+  field *= 1.0 - 0.1 * (1.0 - smoothstep(0.12, 0.3, abs(fract((wave - e) / 0.011) - 0.5)));
+  field *= 1.0 - 0.05 * (1.0 - smoothstep(0.15, 0.35, abs(fract((g.x + g.y) / 0.014) - 0.5)));
+  // Dibujo de cada país: hojas de arce (Canadá), estrellas (Estados Unidos) y grecas (México).
+  vec2 cell = g / 0.42;
+  vec2 gi = floor(cell);
+  vec2 gf = fract(cell) - 0.5;
   float hs = hash13(vec3(gi, float(id)));
-  float ang = atan(gf.y, gf.x) + hs * 6.0;
-  float star = 0.2 + 0.1 * cos(5.0 * ang);
-  field = mix(field, light, (1.0 - smoothstep(star - 0.03, star + 0.03, length(gf) * (1.1 + 0.6 * hs))) * step(0.45, hs) * step(0.05, e) * 0.9);
+  float ang = atan(gf.x, gf.y);
+  float r = length(gf);
+  float mark = 0.0;
+  if (pc == 0) {
+    // Hoja de arce: lóbulos en punta y un tallo corto.
+    float leaf = 0.27 * (0.6 + 0.4 * pow(abs(cos(1.5 * ang)), 0.6)) * (1.0 + 0.14 * cos(11.0 * ang));
+    mark = 1.0 - smoothstep(leaf - 0.02, leaf + 0.02, r);
+    mark = max(mark, band(gf.x, 0.02) * step(-0.42, gf.y) * step(gf.y, -0.2));
+  } else if (pc == 2) {
+    // Estrella de cinco puntas con lados rectos (no una flor).
+    float a5 = mod(ang + PI / 5.0, 2.0 * PI / 5.0) - PI / 5.0;
+    float big = 0.85 + 0.35 * hs;
+    float star = big * (0.12 + 0.2 * pow(1.0 - abs(a5) / (PI / 5.0), 2.2));
+    mark = 1.0 - smoothstep(star - 0.02, star + 0.02, r);
+    mark *= step(0.35, hs);
+  } else {
+    // Greca escalonada en diagonal.
+    vec2 q = abs(gf);
+    mark = band(max(q.x, q.y) - 0.3, 0.035) + band(max(q.x, q.y) - 0.15, 0.03);
+  }
+  // Símbolo grande en un tono más claro del campo, con filete dorado.
+  float markIn = clamp(mark, 0.0, 1.0) * smoothstep(0.03, 0.05, e) * smoothstep(wave, wave - 0.04, e);
+  field = mix(field, mix(tint, light, 0.85), markIn * 0.92);
+  field = mix(field, uC[7], markIn * (1.0 - markIn) * 3.2 * step(0.035, e));
   col = mix(col, field, inside);
-  col = mix(col, uC[7], band(e - wave - 0.012, 0.004));
+  col = mix(col, uC[7], band(e - wave - 0.012, 0.005));
   col = mix(col, vec3(1.0), band(e - 0.024, 0.0035) * inside);
+  // Línea fina oscura que acompaña cada ola por fuera, en el blanco.
+  col = mix(col, tint * 0.55, band(e - wave - 0.045, 0.0022) * step(0.55, arm));
   // Relieve de olas en el blanco.
   col *= 1.0 - 0.035 * (1.0 - inside) * smoothstep(0.6, 1.0, sin(e * 90.0 + pol.y * 2.0));
 #elif DECOR == 14
@@ -420,8 +489,10 @@ Surf shade(vec3 p) {
   // Motivos estampados (proyección azimutal equidistante alrededor de cada centro).
   for (int k = 0; k < NSTAMPS; k++) {
     vec4 C = uStampC[k];
-    float d = angleTo(p, C.xyz);
-    if (d > C.w * 1.415) continue;
+    float cdot = dot(p, C.xyz);
+    // Descarte barato antes del arcocoseno: fuera del cuadrado del motivo.
+    if (cdot < cos(min(C.w * 1.415, 3.1))) continue;
+    float d = acos(clamp(cdot, -1.0, 1.0));
     vec3 X = uStampX[k].xyz;
     vec3 Y = cross(C.xyz, X);
     vec3 t = p - C.xyz * dot(p, C.xyz);
@@ -436,27 +507,62 @@ Surf shade(vec3 p) {
   }
 #endif
 
-  // Textos impresos (proyección gnomónica sobre el punto central de cada uno).
+#if DECOR == 0
+  // En el cuero, la tinta se gasta y se cuartea con el uso.
+  float inkWear = 1.0 - uWear * 0.75 * smoothstep(0.38, 0.7, fbm(p * 14.0 + 11.0))
+    - uWear * 0.35 * step(0.6, vnoise(p * 260.0));
+#else
+  float inkWear = 1.0;
+#endif
+  // Textos impresos: proyección gnomónica sobre su punto central o, si van curvados, a lo
+  // largo del círculo máximo que pasa por el centro (como impresos sobre un gajo).
   for (int k = 0; k < NDECALS; k++) {
     vec4 C = uDecalC[k];
     if (C.w <= 0.0) continue;
     float cd = dot(p, C.xyz);
-    if (cd < 0.25) continue;
-    vec3 q = p / cd - C.xyz;
     vec3 up = uDecalU[k].xyz;
     vec3 right = normalize(cross(up, C.xyz));
-    float hx = tan(C.w);
-    vec2 l = vec2(dot(q, right) / hx, dot(q, up) / (hx * uDecalU[k].w));
+    float aspect = abs(uDecalU[k].w);
+    vec2 l;
+    if (uDecalU[k].w < 0.0) {
+      if (cd < -0.2) continue;
+      float lon = atan(dot(p, right), cd);
+      float lat = asin(clamp(dot(p, up), -1.0, 1.0));
+      l = vec2(lon / C.w, lat / (C.w * aspect));
+    } else {
+      if (cd < 0.25) continue;
+      vec3 q = p / cd - C.xyz;
+      float hx = tan(C.w);
+      l = vec2(dot(q, right) / hx, dot(q, up) / (hx * aspect));
+    }
     if (abs(l.x) > 1.0 || abs(l.y) > 1.0) continue;
     vec4 R = uDecalR[k];
     float src = R.z * uDecalSize.x;
     float dst = 2.0 * C.w * uTexWidth / TAU;
     float lod = max(0.0, log2(src / max(dst, 1.0)));
     vec4 ink = textureLod(uDecals, R.xy + (l * 0.5 + 0.5) * R.zw, lod);
+    ink.a *= clamp(inkWear, 0.0, 1.0);
     col = mix(col, ink.rgb, ink.a);
     rough = mix(rough, rough * 0.7, ink.a);
     h += ink.a * 0.0005;
   }
+
+#ifdef PATTERN_HONEYCOMB
+  // Malla de hexágonos diminutos en relieve, sobre el plano tangente de cada panel. Se apaga en
+  // las texturas pequeñas, donde solo haría muaré.
+  {
+    vec3 c = uSeeds[id].xyz;
+    vec3 t0 = normalize(uRefs[id].xyz - c * dot(uRefs[id].xyz, c));
+    vec3 t1 = cross(c, t0);
+    float cdp = max(dot(p, c), 0.3);
+    vec2 q = vec2(dot(p, t0), dot(p, t1)) / cdp / 0.0135;
+    float he = hexCellEdge(q);
+    float line = 1.0 - smoothstep(0.035, 0.11, he);
+    float amount = smoothstep(1200.0, 3000.0, uTexWidth);
+    col *= 1.0 - 0.2 * line * amount;
+    h -= 0.0006 * line;
+  }
+#endif
 
   // Costuras y abombado de cada panel.
   float gw = uFinish2.x;

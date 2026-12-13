@@ -12,7 +12,7 @@ import { MOTIF_ATLAS_CELLS, drawMotifAtlas } from './motifs';
 /** Radio del balón en unidades de la escena (diámetro 1 = la réplica de ≈ 8 cm). */
 export const BALL_RADIUS = 0.5;
 
-const MAX_DECALS = 6;
+const MAX_DECALS = 8;
 const PHI = (1 + Math.sqrt(5)) / 2;
 const FRONT = new THREE.Vector3(0, 0, 1);
 
@@ -100,6 +100,9 @@ function seedsFor(set: SeedSet): Seed[] {
       return [...make(cubeVertices(), -0.06, 3), ...make(cubeEdges(), 0.04, 2)];
     case 'tetrahedron':
       return make(tetrahedron(), 0, 3);
+    case 'cube-faces-edges':
+      // Las caras pesan más: quedan como cuadrados de esquinas cortadas y las aristas, como hexágonos.
+      return [...make(cubeFaces(), 0.08, 4), ...make(cubeEdges(), -0.08, 2)];
   }
 }
 
@@ -122,6 +125,8 @@ function orientation(design: BallDesign, seeds: Seed[], tet: THREE.Vector3[]): T
         return tet.map((dir) => dir.clone().negate());
       case 'cube-face':
         return cubeFaces();
+      case 'cube-edge':
+        return cubeEdges();
       case 'cube-vertex':
         return cubeVertices();
       case 'icosa-vertex':
@@ -131,6 +136,27 @@ function orientation(design: BallDesign, seeds: Seed[], tet: THREE.Vector3[]): T
   const fronts = pool(orient.front);
   if (fronts.length === 0) return rotation;
   const front = nearest(fronts, v(0, 0.2, 1));
+
+  if (orient.at && orient.toward) {
+    // Calco de la foto: el panel del frente a `at` y el vecino que mejor encaje hacia `toward`.
+    const at = v(...orient.at);
+    rotation.setFromUnitVectors(front, at);
+    const goal = tangent(v(...orient.toward), at);
+    const candidates = pool(orient.up).filter((dir) => Math.abs(dir.dot(front)) < 0.999);
+    const closest = Math.max(...candidates.map((dir) => dir.dot(front)));
+    let best = 0;
+    let bestDot = -Infinity;
+    for (const dir of candidates.filter((d) => d.dot(front) > closest - 0.05)) {
+      const t = tangent(dir.clone().applyQuaternion(rotation), at);
+      const angle = Math.atan2(t.clone().cross(goal).dot(at), t.dot(goal));
+      if (t.dot(goal) > bestDot) {
+        bestDot = t.dot(goal);
+        best = angle;
+      }
+    }
+    return new THREE.Quaternion().setFromAxisAngle(at, best).multiply(rotation);
+  }
+
   rotation.setFromUnitVectors(front, FRONT);
 
   // Vecinos más cercanos del frente; se gira alrededor del eje de la vista para dejar uno arriba.
@@ -410,7 +436,8 @@ function prepareBall(
     up.normalize();
     if (decal.tilt) up.applyAxisAngle(center, decal.tilt);
     decalCenters.push(new THREE.Vector4(center.x, center.y, center.z, decal.width));
-    decalUps.push(new THREE.Vector4(up.x, up.y, up.z, cell.aspect));
+    // Alto / ancho; negativo = texto curvado a lo largo del paralelo.
+    decalUps.push(new THREE.Vector4(up.x, up.y, up.z, decal.curve ? -cell.aspect : cell.aspect));
     decalRects.push(new THREE.Vector4(...cell.rect));
   }
 
@@ -442,6 +469,10 @@ function prepareBall(
     layout.kind === 'strips'
       ? new THREE.Vector4(layout.perFace, layout.zigzag ?? 0, layout.zigFreq ?? 0, layout.bow ?? 0)
       : new THREE.Vector4(1, 0, 0, 0);
+  const strips2 =
+    layout.kind === 'strips'
+      ? new THREE.Vector2(layout.tongue ?? 0, layout.split ? 1 : 0)
+      : new THREE.Vector2(0, 0);
   const palette = Array.from({ length: 8 }, (_, i) =>
     color(design.colors[i] ?? design.colors[0] ?? '#000000'),
   );
@@ -462,6 +493,7 @@ function prepareBall(
       DECOR: DECOR_CODES[design.decor],
       ...(layout.kind === 'strips' ? { LAYOUT_STRIPS: 1 } : {}),
       ...(layout.kind === 'propellers' ? { LAYOUT_PROPELLERS: 1 } : {}),
+      ...(design.pattern === 'honeycomb' ? { PATTERN_HONEYCOMB: 1 } : {}),
     },
     uniforms: {
       uPass: { value: 0 },
@@ -484,6 +516,7 @@ function prepareBall(
       uWear: { value: design.wear ?? 0 },
       uLace: { value: lace },
       uStrips: { value: strips },
+      uStrips2: { value: strips2 },
       uTwist: { value: layout.kind === 'cells' ? (layout.twist ?? 0) : 0 },
       uSeeds: { value: seedUniform },
       uRefs: { value: refUniform },
