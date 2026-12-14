@@ -22,7 +22,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: '¿Qué diferencia hay entre la caja plástica y la de acrílico?',
     answer:
-      'Cambia la ficha técnica. La caja plástica la trae impresa: sede, año, campeón y resultado de la final de ese Mundial. La caja de acrílico lleva un sticker con chip inteligente NFC y un código QR: acercas el celular o lo escaneas con la cámara y abres la ficha técnica avanzada del balón (historia, datos curiosos y ficha completa) cuando quieras.',
+      'Las dos traen un código QR que abre la ficha técnica completa del balón (historia, datos curiosos y ficha técnica) en el celular. La caja plástica trae además la ficha básica impresa: sede, año, campeón y resultado de la final; su QR se escanea con la cámara. La caja de acrílico es un poco más grande, trae soporte y un sticker con chip inteligente NFC y código QR: basta con acercar el celular a la caja para abrir la ficha, sin escanear nada.',
   },
   {
     question: '¿Son balones oficiales?',
@@ -39,7 +39,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: '¿Puedo comprar varios balones o la colección completa?',
-    answer: `Claro. Puedes pedir los balones que quieras en un solo pedido o la colección completa: ${COLLECTIONS.map((c) => `${c.name.toLowerCase()} (${formatCop(collectionPrice(c))})`).join(' o ')}. La vitrina de madera incluye un balón de obsequio.`,
+    answer: `Claro. Puedes pedir los balones que quieras en un solo pedido o la colección completa: ${COLLECTIONS.map((c) => `${c.name.toLowerCase()} (${formatCop(collectionPrice(c))})`).join(' o ')}. La vitrina de madera incluye un balón de obsequio y una placa con código QR y chip NFC que abre la colección en 3D y la ficha de cada balón.`,
+  },
+  {
+    question: '¿Qué pasa si el balón que quiero no está en stock?',
+    answer:
+      'Lo pedimos para ti: para hacer el pedido del balón se deja abonado el 50 % de su valor, y el otro 50 % se paga cuando llegue el producto.',
   },
   {
     question: '¿Sirve como regalo?',

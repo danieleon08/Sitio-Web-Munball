@@ -5,8 +5,9 @@
       heading="El mismo balón, dos formas de exhibirlo"
       headingId="presentaciones-title"
     >
-      Cada réplica se vende en caja de plástico transparente, con su ficha técnica básica impresa, o
-      en caja de acrílico con soporte y chip inteligente NFC. Mismo precio para todos los Mundiales.
+      Cada réplica se vende en caja de plástico transparente, con su ficha técnica básica impresa y
+      un código QR, o en caja de acrílico con soporte y chip inteligente NFC. Las dos abren la ficha
+      técnica del balón en el celular. Mismo precio para todos los Mundiales.
       {{ ballSize }}.
     </app-section-heading>
 
@@ -57,10 +58,7 @@
             </ul>
             <p class="datasheet" [class.datasheet--nfc]="item.datasheet.kind === 'avanzada'">
               <span class="datasheet__icon">
-                <app-icon
-                  [name]="item.datasheet.kind === 'avanzada' ? 'nfc' : 'card'"
-                  [size]="18"
-                />
+                <app-icon [name]="item.datasheet.kind === 'avanzada' ? 'nfc' : 'qr'" [size]="18" />
               </span>
               <span class="datasheet__copy">
                 <strong class="datasheet__label">{{ item.datasheet.label }}</strong>

@@ -31,7 +31,7 @@ export const HOME_META = {
     ],
     TITLE_MAX,
   ),
-  description: `Réplicas mini de los 23 balones de los Mundiales desde ${FROM}: caja plástica con ficha impresa o acrílica con chip NFC. Envíos a toda Colombia.`,
+  description: `Réplicas mini de los 23 balones de los Mundiales desde ${FROM}: caja plástica con ficha impresa y QR o acrílica con chip NFC. Envíos a toda Colombia.`,
 };
 
 export const GIFTS_META = {
@@ -56,8 +56,8 @@ export function ballDescription(ball: Ball): string {
   const { host, year } = ball.worldCup;
   return fit(
     [
-      `Réplica mini del balón ${ball.name} (${host} ${year}) desde ${FROM}: caja plástica con ficha impresa o acrílica con chip NFC. Envíos a Colombia.`,
-      `Réplica mini del balón ${ball.name} del Mundial ${year} desde ${FROM}: caja plástica con ficha impresa o acrílica con chip NFC.`,
+      `Réplica mini del balón ${ball.name} (${host} ${year}) desde ${FROM}: caja plástica con ficha impresa y QR o acrílica con chip NFC. Envíos a Colombia.`,
+      `Réplica mini del balón ${ball.name} del Mundial ${year} desde ${FROM}: caja plástica con ficha impresa y QR o acrílica con chip NFC.`,
       `Réplica mini del balón ${ball.name} (${host} ${year}) desde ${FROM}, en caja plástica o de acrílico con soporte. Envíos a toda Colombia.`,
       `Réplica mini del balón ${ball.name} del Mundial ${year} desde ${FROM}, en caja plástica o de acrílico con soporte. Envíos a toda Colombia.`,
       `Réplica mini del balón ${ball.name} del Mundial ${year} desde ${FROM}, en caja plástica o de acrílico. Envíos a toda Colombia.`,

@@ -8,7 +8,8 @@ export type PresentationId = 'plastico' | 'acrilico';
 
 /**
  * Ficha técnica que trae cada presentación:
- * - `basica`: impresa en la caja (sede, campeón y resultado de la final).
+ * - `basica`: impresa en la caja (sede, campeón y resultado de la final) y un código QR, sin
+ *   chip, que abre la ficha completa del balón al escanearlo (`/detail/:mundial/info?caja=plastico`).
  * - `avanzada`: sticker con chip NFC inteligente y código QR que abren la ficha completa
  *   del balón en el celular (`/detail/:mundial/info`), en cualquier momento.
  */
@@ -41,16 +42,18 @@ export const PRESENTATIONS: readonly Presentation[] = [
     name: 'Caja de plástico transparente',
     shortName: 'Caja plástica',
     description:
-      'La réplica protegida en una caja de plástico transparente, con la ficha básica del Mundial impresa al frente. Lista para exhibir o regalar.',
+      'La réplica protegida en una caja de plástico transparente, con la ficha básica del Mundial impresa al frente y un código QR para ver la ficha técnica del balón en el celular. Lista para exhibir o regalar.',
     includes: [
       'Réplica mini del balón',
       'Caja de plástico transparente',
       'Ficha técnica básica impresa en la caja',
+      'Código QR con la ficha técnica del balón',
     ],
     datasheet: {
       kind: 'basica',
-      label: 'Ficha técnica básica impresa',
-      detail: 'Impresa en la caja: sede, año, campeón y resultado de la final de ese Mundial.',
+      label: 'Ficha técnica impresa y código QR',
+      detail:
+        'Impresa en la caja: sede, año, campeón y resultado de la final de ese Mundial. Y un código QR en un costado: escanéalo con la cámara del celular y abre la ficha completa del balón (historia, datos curiosos y ficha técnica).',
     },
     price: 39_500,
   },
@@ -64,7 +67,7 @@ export const PRESENTATIONS: readonly Presentation[] = [
       'Réplica mini del balón',
       'Caja de acrílico, un poco más grande',
       'Soporte de plástico',
-      'Chip inteligente NFC con la ficha técnica del balón',
+      'Sticker con chip inteligente NFC y código QR con la ficha técnica del balón',
     ],
     datasheet: {
       kind: 'avanzada',
@@ -112,20 +115,22 @@ export const COLLECTIONS: readonly Collection[] = [
     id: 'madera',
     name: 'Caja de colección de madera',
     shortName: 'Caja de colección',
-    description: `Los ${BALLS.length} balones en una caja de colección de madera de 24 casillas, cada uno sobre la placa de su Mundial, más un balón de obsequio.`,
+    description: `Los ${BALLS.length} balones en una caja de colección de madera de 24 casillas, cada uno sobre la placa de su Mundial, más un balón de obsequio. Su placa con código QR y chip NFC abre la colección en 3D y la ficha de cada balón.`,
     includes: [
       `Los ${BALLS.length} balones de los Mundiales`,
       'Caja de colección de madera de 24 casillas',
       'Placa por Mundial: sede, año, campeón y finalistas',
+      'Placa con código QR y chip NFC para ver los detalles de la colección',
       'Un balón de obsequio',
     ],
     datasheet: {
-      kind: 'basica',
-      label: 'Ficha básica en cada placa',
-      detail: 'Cada casilla lleva la placa de su Mundial con sede, año, campeón y finalistas.',
+      kind: 'avanzada',
+      label: 'Detalles de la colección con QR y chip NFC',
+      detail:
+        'Cada casilla lleva la placa de su Mundial con sede, año, campeón y finalistas. Y la placa de la colección trae un código QR y un chip NFC: acerca el celular o escanéalo y abre la colección en 3D; toca cualquier balón para ver su ficha completa.',
     },
     giftBall: true,
-    price: 845_000,
+    price: 349_500,
   },
   {
     id: 'acrilico',

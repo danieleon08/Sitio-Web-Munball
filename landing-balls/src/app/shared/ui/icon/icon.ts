@@ -19,6 +19,7 @@ const ICONS = {
   play: 'M8 5v14l11-7Z',
   pause: 'M9 5v14M15 5v14',
   'chevron-down': 'M6 9l6 6 6-6',
+  qr: 'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM7 7h.01M17 7h.01M7 17h.01M14 14h2v2h-2ZM18 14h2M14 18v2M18 18h2v2h-2Z',
   nfc: 'M12 12h.01M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8',
   share: 'M12 15V3M7 8l5-5 5 5M5 12v7h14v-7',
   clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18ZM12 7v5l3 2',
