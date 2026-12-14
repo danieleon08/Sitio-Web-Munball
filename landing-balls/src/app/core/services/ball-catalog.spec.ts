@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { BallCatalog, ballPath, normalize, ownerPath } from './ball-catalog';
+import { BallCatalog, ballPath, normalize, ownerLink, ownerPath } from './ball-catalog';
 
 describe('BallCatalog', () => {
   let catalog: BallCatalog;
@@ -26,6 +26,9 @@ describe('BallCatalog', () => {
     expect(ball?.slug).toBe('brasil-2014-brazuca');
     expect(ballPath(ball!)).toBe('/detail/mundial-2014');
     expect(ownerPath(ball!)).toBe('/detail/mundial-2014/info');
+    // El sticker NFC + QR del acrílico abre la ficha tal cual; el QR de la caja plástica la marca.
+    expect(ownerLink(ball!, 'acrilico')).toBe('/detail/mundial-2014/info');
+    expect(ownerLink(ball!, 'plastico')).toBe('/detail/mundial-2014/info?caja=plastico');
     expect(catalog.byDetailKey('mundial-2015')).toBeUndefined();
     expect(catalog.byDetailKey('2014')).toBeUndefined();
     catalog.all.forEach((item) =>

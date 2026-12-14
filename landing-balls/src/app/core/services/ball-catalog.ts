@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { PresentationId } from '../config/presentations';
 import { BALLS, ERAS } from '../data/balls.data';
 import { Ball, BallEra, EraInfo } from '../models/ball.model';
 
@@ -18,6 +19,18 @@ export function ballPath(ball: Ball): string {
  */
 export function ownerPath(ball: Ball): string {
   return `${ballPath(ball)}/info`;
+}
+
+/** Parámetro de la ficha del dueño que dice de qué caja viene: `?caja=plastico`. */
+export const OWNER_BOX_PARAM = 'caja';
+
+/**
+ * Dirección que lleva el código de cada caja. La del acrílico (sticker NFC + QR) es la ficha del
+ * dueño tal cual; la del QR de la caja plástica añade `?caja=plastico` para que la ficha muestre
+ * esa caja y lo que trae.
+ */
+export function ownerLink(ball: Ball, box: PresentationId): string {
+  return box === 'plastico' ? `${ownerPath(ball)}?${OWNER_BOX_PARAM}=plastico` : ownerPath(ball);
 }
 
 /** Segmento de las fichas de un balón: `mundial-2014`. */

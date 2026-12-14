@@ -17,7 +17,7 @@
           <app-collector-box
             class="visual__box visual__box--acrilico"
             [ball]="ball()"
-            [variant]="variant"
+            [variant]="variant()"
           />
         } @else if (!viewerReady()) {
           <app-ball-loader
@@ -32,7 +32,7 @@
             class="visual__3d"
             [class.is-ready]="viewerReady()"
             [ball]="ball()"
-            [variant]="variant"
+            [variant]="variant()"
             (ready)="viewerReady.set(true)"
             (failed)="viewerFailed.set(true)"
           />
@@ -73,7 +73,7 @@
           <div class="kit">
             <p class="kit__title">Tu caja incluye</p>
             <ul class="kit__list" role="list">
-              @for (item of presentation.includes; track item) {
+              @for (item of presentation().includes; track item) {
                 <li>
                   <app-icon name="check" [size]="16" />
                   {{ item }}

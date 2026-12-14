@@ -4,13 +4,13 @@ import { PresentationId } from '../../../core/config/presentations';
 import { BRAND_FONTS } from '../../../core/config/brand';
 import { Ball } from '../../../core/models/ball.model';
 import { absoluteUrl } from '../../../core/seo/seo';
-import { ownerPath } from '../../../core/services/ball-catalog';
+import { ownerLink } from '../../../core/services/ball-catalog';
 import { SHADOWLESS_LAYER } from '../model-viewer/contact-shadows';
 import { BALL_RADIUS } from './ball-model';
 import { designFor } from './ball-designs';
 import { LABEL_HEIGHT, LABEL_WIDTH, drawLabel } from './label-card';
 import { progressiveBall } from './progressive-ball';
-import { STICKER_ASPECT, drawSmartSticker } from './stickers';
+import { SCAN_STICKER_ASPECT, STICKER_ASPECT, drawScanSticker, drawSmartSticker } from './stickers';
 
 /**
  * Modelo 3D de una presentación, construido a partir de las fotos del producto.
@@ -21,7 +21,8 @@ import { STICKER_ASPECT, drawSmartSticker } from './stickers';
  *   negra, con un cuadro de césped sintético, un aro transparente que sostiene el balón y, al
  *   frente abajo a la derecha, el sticker inteligente: chip NFC y código QR con el logo de FutGallery.
  * - Plástico: caja de PVC delgado, apenas más grande que el balón, con solapa superior,
- *   césped sintético en el piso y la tarjeta impresa de la final al frente.
+ *   césped sintético en el piso, la tarjeta impresa de la final al frente y, en la cara lateral
+ *   derecha abajo a la izquierda, la etiqueta con el código QR (sin chip) de la ficha del balón.
  */
 export async function buildPresentation(
   ball: Ball,
@@ -38,10 +39,9 @@ export async function buildPresentation(
   const [viewX, viewY] = design.view ?? [0, 0];
   mesh.rotation.set(viewX - 0.24, viewY, 0);
 
-  if (variant === 'acrilico') {
-    await brandFontsReady();
-    buildAcrylic(group, mesh, ball, renderer);
-  } else buildPlastic(group, mesh, ball, design.base, renderer);
+  await brandFontsReady();
+  if (variant === 'acrilico') buildAcrylic(group, mesh, ball, renderer);
+  else buildPlastic(group, mesh, ball, design.base, renderer);
   return group;
 }
 
@@ -167,7 +167,7 @@ function buildAcrylic(
 }
 
 /** Espera las tipografías de la marca para dibujar el sticker (si tardan, sigue sin ellas). */
-async function brandFontsReady(): Promise<void> {
+export async function brandFontsReady(): Promise<void> {
   const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
   if (!fonts) return;
   const load = Promise.all([
@@ -236,7 +236,7 @@ function addFrontSticker(
   const sticker = new THREE.Mesh(
     geometry,
     new THREE.MeshPhysicalMaterial({
-      map: stickerTexture(drawSmartSticker(absoluteUrl(ownerPath(ball))), renderer),
+      map: stickerTexture(drawSmartSticker(absoluteUrl(ownerLink(ball, 'acrilico'))), renderer),
       roughness: 0.45,
       clearcoat: 0.8,
       clearcoatRoughness: 0.18,
@@ -251,6 +251,52 @@ function addFrontSticker(
   );
   back.rotation.y = Math.PI;
   back.position.set(x, y, z - 0.0006);
+
+  group.add(sticker, back);
+}
+
+/**
+ * Etiqueta QR de la caja plástica (≈ 2,5 × 3 cm), pegada por fuera de la cara lateral derecha,
+ * abajo a la izquierda (junto a la arista de la tarjeta impresa). Solo lleva el código QR, sin chip
+ * NFC, hacia la ficha del dueño con `?caja=plastico`. Desde dentro se ve el respaldo blanco.
+ */
+function addSideQr(
+  group: THREE.Group,
+  ball: Ball,
+  renderer: THREE.WebGLRenderer,
+  /** Medio lado de la caja: la cara derecha está en x = half y la frontal en z = half. */
+  half: number,
+  floor: number,
+): void {
+  const width = 0.25;
+  const height = width / SCAN_STICKER_ASPECT;
+  // Margen desde las aristas, fuera del redondeo del PVC.
+  const margin = 0.07;
+  const z = half - margin - width / 2;
+  const y = floor + margin + height / 2;
+  const x = half + 0.0025;
+
+  const geometry = roundedPlane(width, height, width * 0.07);
+  const sticker = new THREE.Mesh(
+    geometry,
+    new THREE.MeshPhysicalMaterial({
+      map: stickerTexture(drawScanSticker(absoluteUrl(ownerLink(ball, 'plastico'))), renderer),
+      roughness: 0.5,
+      clearcoat: 0.6,
+      clearcoatRoughness: 0.2,
+    }),
+  );
+  sticker.name = 'sticker-qr';
+  // De cara a +x: el borde izquierdo de la etiqueta (visto de frente) queda hacia la tarjeta.
+  sticker.rotation.y = Math.PI / 2;
+  sticker.position.set(x, y, z);
+
+  const back = new THREE.Mesh(
+    geometry,
+    new THREE.MeshStandardMaterial({ color: '#e6e8e4', roughness: 0.6 }),
+  );
+  back.rotation.y = -Math.PI / 2;
+  back.position.set(x - 0.0006, y, z);
 
   group.add(sticker, back);
 }
@@ -390,6 +436,8 @@ function buildPlastic(
   ]);
   label.position.set(0.02, 0.035 + labelHeight / 2, W / 2 - 0.012);
   group.add(label);
+
+  addSideQr(group, ball, renderer, W / 2, 0);
 
   // Césped sintético en el piso, como en la caja de acrílico. El balón se hunde un poco en el pasto.
   group.add(turf(W - 0.09, 0.004));

@@ -3,17 +3,18 @@ import {
   Component,
   DOCUMENT,
   DestroyRef,
+  afterNextRender,
   computed,
   inject,
   input,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { presentationById } from '../../../../core/config/presentations';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PresentationId, presentationById } from '../../../../core/config/presentations';
 import { SITE } from '../../../../core/config/site.config';
 import { Ball } from '../../../../core/models/ball.model';
 import { absoluteUrl } from '../../../../core/seo/seo';
-import { BallCatalog, ballPath } from '../../../../core/services/ball-catalog';
+import { BallCatalog, OWNER_BOX_PARAM, ballPath } from '../../../../core/services/ball-catalog';
 import { toRoman } from '../../../../core/utils/format';
 import { CollectorBox } from '../../../../shared/ui/collector-box/collector-box';
 import { BallLoader } from '../../../../shared/ui/ball-loader/ball-loader';
@@ -46,9 +47,13 @@ export class OwnerHero {
 
   readonly ball = input.required<Ball>();
 
-  /** El sticker NFC solo va en la caja de acrílico: la ficha siempre la muestra. */
-  protected readonly variant = 'acrilico' as const;
-  protected readonly presentation = presentationById(this.variant);
+  /**
+   * Caja de la que viene el visitante: la de acrílico (sticker NFC + QR, la dirección sin
+   * parámetros) o la plástica (su QR añade `?caja=plastico`). La ficha es estática, así que el
+   * parámetro se lee en el navegador, después de hidratar: el HTML del servidor es el del acrílico.
+   */
+  protected readonly variant = signal<PresentationId>('acrilico');
+  protected readonly presentation = computed(() => presentationById(this.variant()));
   protected readonly ballSize = SITE.ballSize;
   protected readonly viewerReady = signal(false);
   /** Sin WebGL o con error de carga: se muestra la ilustración de respaldo. */
@@ -75,6 +80,12 @@ export class OwnerHero {
   private resetTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
+    const route = inject(ActivatedRoute);
+    afterNextRender(() => {
+      if (route.snapshot.queryParamMap.get(OWNER_BOX_PARAM) === 'plastico') {
+        this.variant.set('plastico');
+      }
+    });
     this.destroyRef.onDestroy(() => clearTimeout(this.resetTimer));
   }
 

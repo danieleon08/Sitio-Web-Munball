@@ -1,9 +1,11 @@
 /**
- * Sticker inteligente de la caja de acrílico (textura en canvas), en la cara frontal abajo a la
- * derecha. Una sola pieza que une el chip NFC y el código QR:
- * - Arriba, el símbolo de lectura sin contacto con la palabra NFC: ahí va el chip.
- * - Debajo, un código QR real (corrección Q) con los colores de la marca y el logo de FutGallery al
- *   centro. Ambos abren la ficha del dueño; el QR también se lee desde la pantalla al acercar.
+ * Stickers de las cajas (texturas en canvas):
+ * - Caja de acrílico: sticker inteligente en la cara frontal abajo a la derecha. Une el chip NFC y el
+ *   código QR: arriba el símbolo de lectura sin contacto con la palabra NFC (ahí va el chip) y debajo
+ *   un código QR real (corrección Q) con los colores de la marca y el logo de FutGallery al centro.
+ * - Caja plástica: solo código QR, sin chip, en una etiqueta clara con esquinas de encuadre doradas
+ *   y la leyenda "Escanéame · Ficha técnica", para que no se confunda con el sticker NFC.
+ * Todos abren la ficha del dueño; el QR también se lee desde la pantalla al acercar.
  */
 
 import { BRAND_COLORS, BRAND_FONTS, BRAND_TONES } from '../../../core/config/brand';
@@ -25,7 +27,12 @@ const GOLD = BRAND_COLORS.gold;
 const INK = BRAND_COLORS.black;
 
 /** Logo de FutGallery (mismo trazo que `layout/brand-logo`, en un lienzo de 32 × 32). */
-function drawBrandMark(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number): void {
+export function drawBrandMark(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  size: number,
+): void {
   ctx.save();
   ctx.translate(cx - size / 2, cy - size / 2);
   ctx.scale(size / 32, size / 32);
@@ -48,7 +55,12 @@ function drawBrandMark(ctx: CanvasRenderingContext2D, cx: number, cy: number, si
 }
 
 /** Símbolo de lectura sin contacto: un punto y tres ondas que se abren hacia la derecha. */
-function drawContactless(ctx: CanvasRenderingContext2D, x: number, cy: number, r: number): void {
+export function drawContactless(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  cy: number,
+  r: number,
+): void {
   ctx.save();
   ctx.strokeStyle = GOLD;
   ctx.fillStyle = GOLD;
@@ -84,6 +96,57 @@ function drawFinder(ctx: CanvasRenderingContext2D, x: number, y: number, cell: n
   ctx.beginPath();
   ctx.roundRect(x + cell * 2, y + cell * 2, cell * 3, cell * 3, cell * 0.6);
   ctx.fill();
+}
+
+/** Cuadro donde va el código QR (incluida su zona de silencio clara). */
+export interface QrPanel {
+  x: number;
+  y: number;
+  size: number;
+}
+
+/**
+ * Código QR real (corrección Q) con los patrones de posición de la marca y, al centro, el logo de
+ * FutGallery sobre un halo claro. Se dibuja sobre un fondo claro que ya ocupa `panel`.
+ */
+export function drawQr(ctx: CanvasRenderingContext2D, url: string, panel: QrPanel): void {
+  const modules = encodeQr(url, 'Q');
+  const n = modules.length;
+  // Dos módulos y medio de margen claro alrededor del código (zona de silencio).
+  const cell = Math.floor(panel.size / (n + 5));
+  const qrX = panel.x + Math.round((panel.size - cell * n) / 2);
+  const qrY = panel.y + Math.round((panel.size - cell * n) / 2);
+
+  // Logo al centro: se despejan los módulos bajo su halo (la corrección Q los recupera).
+  const center = { x: qrX + (cell * n) / 2, y: qrY + (cell * n) / 2 };
+  const logoRadius = cell * 3.6;
+  const haloRadius = logoRadius + cell * 0.9;
+  const underLogo = (x: number, y: number) =>
+    Math.hypot(qrX + (x + 0.5) * cell - center.x, qrY + (y + 0.5) * cell - center.y) <
+    haloRadius + cell * 0.5;
+
+  ctx.fillStyle = PITCH_950;
+  modules.forEach((row, y) =>
+    row.forEach((dark, x) => {
+      // Módulos cuadrados y contiguos: es lo que mejor lee la cámara a distancia.
+      if (dark && !inFinder(x, y, n) && !underLogo(x, y)) {
+        ctx.fillRect(qrX + x * cell, qrY + y * cell, cell, cell);
+      }
+    }),
+  );
+  drawFinder(ctx, qrX, qrY, cell);
+  drawFinder(ctx, qrX + (n - 7) * cell, qrY, cell);
+  drawFinder(ctx, qrX, qrY + (n - 7) * cell, cell);
+
+  ctx.fillStyle = CHALK;
+  ctx.beginPath();
+  ctx.arc(center.x, center.y, haloRadius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = PITCH_900;
+  ctx.beginPath();
+  ctx.arc(center.x, center.y, logoRadius, 0, Math.PI * 2);
+  ctx.fill();
+  drawBrandMark(ctx, center.x, center.y, logoRadius * 1.75);
 }
 
 /**
@@ -134,43 +197,89 @@ export function drawSmartSticker(url: string): HTMLCanvasElement {
   ctx.roundRect(panel.x, panel.y, panel.size, panel.size, 44);
   ctx.fill();
 
-  const modules = encodeQr(url, 'Q');
-  const n = modules.length;
-  // Dos módulos y medio de margen claro alrededor del código (zona de silencio).
-  const cell = Math.floor(panel.size / (n + 5));
-  const qrX = panel.x + Math.round((panel.size - cell * n) / 2);
-  const qrY = panel.y + Math.round((panel.size - cell * n) / 2);
+  drawQr(ctx, url, panel);
 
-  // Logo al centro: se despejan los módulos bajo su halo (la corrección Q los recupera).
-  const center = { x: qrX + (cell * n) / 2, y: qrY + (cell * n) / 2 };
-  const logoRadius = cell * 3.6;
-  const haloRadius = logoRadius + cell * 0.9;
-  const underLogo = (x: number, y: number) =>
-    Math.hypot(qrX + (x + 0.5) * cell - center.x, qrY + (y + 0.5) * cell - center.y) <
-    haloRadius + cell * 0.5;
+  return canvas;
+}
 
-  ctx.fillStyle = PITCH_950;
-  modules.forEach((row, y) =>
-    row.forEach((dark, x) => {
-      // Módulos cuadrados y contiguos: es lo que mejor lee la cámara a distancia.
-      if (dark && !inFinder(x, y, n) && !underLogo(x, y)) {
-        ctx.fillRect(qrX + x * cell, qrY + y * cell, cell, cell);
-      }
-    }),
-  );
-  drawFinder(ctx, qrX, qrY, cell);
-  drawFinder(ctx, qrX + (n - 7) * cell, qrY, cell);
-  drawFinder(ctx, qrX, qrY + (n - 7) * cell, cell);
+/** Tamaño del lienzo de la etiqueta QR de la caja plástica (proporción = SCAN_STICKER_ASPECT). */
+export const SCAN_STICKER_WIDTH = 640;
+export const SCAN_STICKER_HEIGHT = 780;
+export const SCAN_STICKER_ASPECT = SCAN_STICKER_WIDTH / SCAN_STICKER_HEIGHT;
+
+/** Esquinas de encuadre de cámara alrededor de un cuadro. */
+function drawScanFrame(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  arm: number,
+): void {
+  ctx.save();
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 12;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const corners: [number, number, number, number][] = [
+    [x, y, 1, 1],
+    [x + size, y, -1, 1],
+    [x, y + size, 1, -1],
+    [x + size, y + size, -1, -1],
+  ];
+  for (const [cx, cy, dx, dy] of corners) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + dy * arm);
+    ctx.lineTo(cx, cy);
+    ctx.lineTo(cx + dx * arm, cy);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
+ * Etiqueta de la caja plástica: solo código QR (sin chip NFC). Tarjeta clara con filete verde,
+ * "ESCANÉAME" arriba, el QR enmarcado con esquinas de cámara doradas y "FICHA TÉCNICA" en una
+ * franja verde abajo.
+ */
+export function drawScanSticker(url: string): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = SCAN_STICKER_WIDTH;
+  canvas.height = SCAN_STICKER_HEIGHT;
+  const ctx = canvas.getContext('2d')!;
+  const W = SCAN_STICKER_WIDTH;
+  const H = SCAN_STICKER_HEIGHT;
 
   ctx.fillStyle = CHALK;
   ctx.beginPath();
-  ctx.arc(center.x, center.y, haloRadius, 0, Math.PI * 2);
+  ctx.roundRect(0, 0, W, H, 40);
   ctx.fill();
+  ctx.strokeStyle = PITCH_900;
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.roundRect(14, 14, W - 28, H - 28, 30);
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = PITCH_900;
+  ctx.font = `600 50px ${FONT_MONO}`;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '8px';
+  ctx.fillText('ESCANÉAME', W / 2, 86);
+
+  // QR enmarcado: las esquinas doradas dicen "apunta la cámara aquí".
+  const frame = { x: 70, y: 140, size: W - 140 };
+  drawScanFrame(ctx, frame.x, frame.y, frame.size, 70);
+  drawQr(ctx, url, { x: frame.x + 22, y: frame.y + 22, size: frame.size - 44 });
+
+  // Franja inferior verde con la leyenda.
+  const band = { y: frame.y + frame.size + 36, height: H - (frame.y + frame.size + 36) - 34 };
   ctx.fillStyle = PITCH_900;
   ctx.beginPath();
-  ctx.arc(center.x, center.y, logoRadius, 0, Math.PI * 2);
+  ctx.roundRect(34, band.y, W - 68, band.height, 22);
   ctx.fill();
-  drawBrandMark(ctx, center.x, center.y, logoRadius * 1.75);
-
+  ctx.fillStyle = GOLD;
+  ctx.font = `600 40px ${FONT_MONO}`;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '6px';
+  ctx.fillText('FICHA TÉCNICA', W / 2, band.y + band.height / 2 + 2);
   return canvas;
 }
