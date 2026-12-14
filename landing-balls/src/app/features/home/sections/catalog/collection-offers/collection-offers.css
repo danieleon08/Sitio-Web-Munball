@@ -303,9 +303,68 @@
   }
 }
 
+.showcase__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  min-block-size: 3rem;
+}
+
 .showcase__hint {
   font-size: var(--step--1);
   color: var(--on-dark-muted);
+}
+
+/* Balón destacado en la caja 3D */
+.pick__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card);
+}
+
+.pick__name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.pick__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  padding-inline: 1rem;
+  border: 1.5px solid var(--card);
+  border-radius: 999px;
+  color: var(--card);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.pick__link:hover {
+  background: color-mix(in srgb, var(--card) 14%, transparent);
+}
+
+.pick__link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pick--in {
+  animation: pick-in 260ms var(--ease-out);
+}
+
+@keyframes pick-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
 }
 
 .showcase__price {
@@ -361,7 +420,8 @@
   .showcase__close {
     transition: none;
   }
-  .showcase__loader.is-leaving {
+  .showcase__loader.is-leaving,
+  .pick--in {
     animation-duration: 0.01s;
   }
 }

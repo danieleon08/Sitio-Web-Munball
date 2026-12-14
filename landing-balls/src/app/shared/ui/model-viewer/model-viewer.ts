@@ -27,6 +27,8 @@ import { ContactShadows, SHADOWLESS_LAYER } from './contact-shadows';
  *   (la usan los balones, cuyas texturas se generan en la GPU).
  * - `label`: texto alternativo del visor para lectores de pantalla.
  * - Al cambiar de modelo, el anterior se mantiene hasta que el nuevo está listo.
+ * - Piezas elegibles: si el modelo trae un `InteractiveModel` en `userData['interactive']`, el
+ *   visor le pasa el rayo del puntero, emite `itemHover` / `itemPick` y le aplica `activeItem`.
  *
  * Solo funciona en el navegador: úsalo dentro de un bloque `@defer`.
  */
@@ -48,6 +50,30 @@ export type ModelViewerIntro = 'rise' | 'spin' | 'fade' | 'none';
 
 /** Construye el modelo con el renderer del visor. */
 export type ModelLoader = (renderer: THREE.WebGLRenderer) => Promise<THREE.Object3D>;
+
+/**
+ * Modelo con piezas que se pueden señalar y elegir (los balones de la caja de colección).
+ * Va en `object.userData['interactive']`.
+ */
+export interface InteractiveModel {
+  /** Id de la pieza bajo el rayo (en coordenadas de mundo) o `null`. */
+  pick(ray: THREE.Ray): string | null;
+  /** Pieza destacada (o ninguna). */
+  setActive(id: string | null): void;
+  /** Avanza sus animaciones; devuelve `true` mientras necesite más cuadros. */
+  animate(delta: number): boolean;
+}
+
+/** Clic o toque sobre el modelo (sin arrastrar): la pieza elegida y con qué se eligió. */
+export interface ModelItemPick {
+  id: string | null;
+  pointerType: string;
+}
+
+/** Más movimiento que esto (en px) entre presionar y soltar ya es arrastrar, no un clic. */
+const CLICK_SLOP = 8;
+/** Y más tiempo que esto (en ms) tampoco es un clic. */
+const CLICK_MS = 600;
 
 type Bounds = { scale: number; center: THREE.Vector3; radius: number; floor: number };
 
@@ -201,6 +227,8 @@ export class ModelViewer {
   readonly fit = input(0.8);
   readonly resetOnDoubleClick = input(true);
   readonly label = input('');
+  /** Pieza destacada del modelo interactivo (ver `InteractiveModel`). */
+  readonly activeItem = input<string | null>(null);
 
   /** Se emite cada vez que un modelo termina de cargar y se muestra. */
   readonly modelLoaded = output<void>();
@@ -209,6 +237,10 @@ export class ModelViewer {
    * su imagen de respaldo en lugar de quedarse en el indicador de carga.
    */
   readonly loadFailed = output<void>();
+  /** Pieza bajo el ratón o el lápiz (o `null` al salir de ella). */
+  readonly itemHover = output<string | null>();
+  /** Clic o toque sin arrastrar sobre el modelo interactivo. */
+  readonly itemPick = output<ModelItemPick>();
 
   protected readonly ready = signal(false);
   protected readonly cssWidth = computed(() => cssSize(this.width()));
@@ -245,6 +277,9 @@ export class ModelViewer {
   private studioTexture: THREE.Texture | null = null;
   private hdrTexture: THREE.Texture | null = null;
   private environmentToken = 0;
+  private hoverId: string | null = null;
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly pointer = new THREE.Vector2();
   private readonly cleanup: (() => void)[] = [];
   private readonly reducedMotion =
     typeof window !== 'undefined' &&
@@ -335,6 +370,16 @@ export class ModelViewer {
     );
     effect(
       () => {
+        const id = this.activeItem();
+        untracked(() => {
+          this.interactive()?.setActive(id);
+          this.invalidate();
+        });
+      },
+      { injector: this.injector },
+    );
+    effect(
+      () => {
         // Cualquier otro ajuste: basta con pintar de nuevo.
         this.fit();
         this.offsetX();
@@ -394,6 +439,8 @@ export class ModelViewer {
     this.fitGroup.scale.setScalar(scale);
     this.fitGroup.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
     this.fitGroup.add(object);
+    this.hoverId = null;
+    this.interactive()?.setActive(this.activeItem());
 
     if (!this.motion) {
       this.motion = {
@@ -575,6 +622,7 @@ export class ModelViewer {
     this.floatGroup.scale.setScalar(grow);
     this.tiltGroup.rotation.set(m.tiltX, m.tiltY, 0);
     this.spinGroup.rotation.set(m.pitch, m.yaw + twist, 0, 'YXZ');
+    const animating = this.interactive()?.animate(dt) ?? false;
 
     // La intro "fade" funde el modelo con la opacidad del lienzo (ver CSS).
     const settling =
@@ -585,6 +633,7 @@ export class ModelViewer {
       Math.abs(m.zoomGoal - m.zoom) > 0.0005 ||
       Math.abs(m.tiltGoalX - m.tiltX) + Math.abs(m.tiltGoalY - m.tiltY) > 0.0005 ||
       m.spinSpeed > 0.0005 ||
+      animating ||
       (autoRotate && !reduce) ||
       (float > 0 && !reduce);
     if (settling && this.visible) this.invalidate();
@@ -646,8 +695,35 @@ export class ModelViewer {
   // Interacción: arrastrar, inercia, pellizco, Ctrl/Cmd + rueda, doble clic
   // ---------------------------------------------------------------------------
 
+  private interactive(): InteractiveModel | null {
+    return (this.object?.userData['interactive'] as InteractiveModel | undefined) ?? null;
+  }
+
+  /** Pieza del modelo interactivo bajo un punto de la pantalla. */
+  private pickAt(element: HTMLCanvasElement, clientX: number, clientY: number): string | null {
+    const model = this.interactive();
+    if (!model) return null;
+    const rect = element.getBoundingClientRect();
+    this.pointer.set(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+    return model.pick(this.raycaster.ray);
+  }
+
+  private setHover(element: HTMLCanvasElement, id: string | null): void {
+    if (id === this.hoverId) return;
+    this.hoverId = id;
+    // Cursor de mano sobre un balón: así se descubre que se puede elegir.
+    element.style.cursor = id ? 'pointer' : '';
+    this.itemHover.emit(id);
+  }
+
   private listen(element: HTMLCanvasElement): void {
     const pointers = new Map<number, { x: number; y: number; t: number }>();
+    /** Dónde y cuándo empezó la pulsación actual, para distinguir un clic de un arrastre. */
+    let press: { id: number; x: number; y: number; t: number } | null = null;
     let pinchStart = 0;
     let zoomStart = 1;
     const motion = () => this.motion;
@@ -656,6 +732,10 @@ export class ModelViewer {
       const m = motion();
       if (!m) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, t: event.timeStamp });
+      press =
+        pointers.size === 1 && (event.pointerType !== 'mouse' || event.button === 0)
+          ? { id: event.pointerId, x: event.clientX, y: event.clientY, t: event.timeStamp }
+          : null;
       if (pointers.size === 2 && this.zoom()) {
         const [a, b] = [...pointers.values()];
         pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
@@ -671,6 +751,7 @@ export class ModelViewer {
         m.pitchVelocity = 0;
         element.setPointerCapture?.(event.pointerId);
         element.classList.add('is-dragging');
+        element.style.cursor = '';
       }
       m.idle = 0;
       this.invalidate();
@@ -686,6 +767,9 @@ export class ModelViewer {
         const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
         m.tiltGoalX = ny * hoverTilt * 0.6;
         m.tiltGoalY = nx * hoverTilt;
+        if (pointers.size === 0 && this.interactive()) {
+          this.setHover(element, this.pickAt(element, event.clientX, event.clientY));
+        }
       }
       const last = pointers.get(event.pointerId);
       if (last) {
@@ -728,15 +812,33 @@ export class ModelViewer {
       if (pointers.size === 0) {
         m.dragging = false;
         element.classList.remove('is-dragging');
+        if (this.hoverId) element.style.cursor = 'pointer';
+      }
+      // Clic o toque sin arrastrar: elige la pieza que haya debajo (o ninguna).
+      const tap =
+        press &&
+        press.id === event.pointerId &&
+        event.type === 'pointerup' &&
+        pointers.size === 0 &&
+        Math.hypot(event.clientX - press.x, event.clientY - press.y) < CLICK_SLOP &&
+        event.timeStamp - press.t < CLICK_MS;
+      press = null;
+      if (tap && this.interactive()) {
+        this.itemPick.emit({
+          id: this.pickAt(element, event.clientX, event.clientY),
+          pointerType: event.pointerType,
+        });
       }
       this.invalidate();
     };
 
-    const onLeave = () => {
+    const onLeave = (event: PointerEvent) => {
       const m = motion();
       if (!m) return;
       m.tiltGoalX = 0;
       m.tiltGoalY = 0;
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen')
+        this.setHover(element, null);
       this.invalidate();
     };
 

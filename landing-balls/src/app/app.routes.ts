@@ -6,6 +6,13 @@ import { Home } from './features/home/home';
 export const routes: Routes = [
   { path: '', component: Home },
   {
+    // QR y chip NFC de la placa de la caja de colección: la página de inicio con la colección en 3D
+    // ya abierta. Va impresa en la caja: no cambiarla. Canonical a `/` (misma página).
+    path: 'coleccion',
+    component: Home,
+    data: { showcase: true },
+  },
+  {
     // Ficha de un balón, con precios y pedido. `:mundial` es `mundial-2014`, etc.
     path: 'detail/:mundial',
     loadComponent: () => import('./features/ball-detail/ball-detail').then((m) => m.BallDetail),

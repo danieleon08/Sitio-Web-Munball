@@ -3,6 +3,8 @@ import { BALLS } from './core/data/balls.data';
 
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
+  // QR / NFC de la caja de colección: estática, así abre al instante en el celular.
+  { path: 'coleccion', renderMode: RenderMode.Prerender },
   {
     // Una página estática por balón: rápida y lista para Google y las IA.
     path: 'detail/:mundial',

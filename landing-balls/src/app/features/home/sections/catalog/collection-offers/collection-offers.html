@@ -1,4 +1,4 @@
-<aside class="collection on-dark" aria-labelledby="collection-title">
+<aside #offersEl class="collection on-dark" aria-labelledby="collection-title">
   <div class="collection__head">
     <p class="eyebrow">Para el coleccionista completo</p>
     <h3 id="collection-title" class="collection__title">Los {{ total() }} balones, de una vez</h3>
@@ -28,7 +28,7 @@
         </ul>
 
         <p class="offer__sheet">
-          <app-icon [name]="item.datasheet.kind === 'avanzada' ? 'nfc' : 'card'" [size]="18" />
+          <app-icon [name]="item.datasheet.kind === 'avanzada' ? 'nfc' : 'qr'" [size]="18" />
           {{ item.datasheet.label }}
         </p>
 
@@ -84,6 +84,7 @@
             [balls]="balls"
             (ready)="showcaseReady.set(true)"
             (failed)="showcaseFailed.set(true)"
+            (activeChange)="picked.set($event)"
           />
         }
       }
@@ -104,9 +105,24 @@
     </div>
 
     <div class="showcase__foot">
-      <p class="showcase__hint">
-        Arrastra para girar la caja. Acércate con Ctrl + rueda del ratón o pellizcando la pantalla.
-      </p>
+      <div class="showcase__info" aria-live="polite">
+        @if (picked(); as ball) {
+          <div class="pick" animate.enter="pick--in">
+            <p class="pick__meta">Mundial {{ ball.worldCup.year }} · {{ ball.worldCup.host }}</p>
+            <p class="pick__name">{{ ball.name }}</p>
+          </div>
+          <a class="pick__link" [routerLink]="ownerPathOf(ball)">
+            Ver ficha
+            <span class="visually-hidden">del balón {{ ball.name }}</span>
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
+        } @else {
+          <p class="showcase__hint">
+            Arrastra para girar la caja y acércate con Ctrl + rueda o pellizcando. Pasa el cursor o
+            toca un balón para destacarlo y ábrelo para ver su ficha.
+          </p>
+        }
+      </div>
       <p class="showcase__price">
         <span class="showcase__price-label">{{ total() }} balones + obsequio</span>
         {{ wood.total | cop }}
