@@ -52,7 +52,7 @@ export function storeSchema(): JsonLd {
       closes: store.openingHours.closes,
     },
     areaServed: { '@type': 'Country', name: 'Colombia' },
-    sameAs: [`https://instagram.com/${contact.instagram}`],
+    sameAs: [contact.instagramUrl],
   };
 }
 

@@ -27,7 +27,10 @@ export const SITE = {
     whatsapp: '573182018778',
     whatsappDisplay: '+57 318 201 8778',
     email: 'dflp2005@gmail.com',
-    instagram: 'futgallery', // placeholder, sin @
+    /** Usuario de Instagram, sin @. */
+    instagram: '_futgallery_',
+    /** Perfil de Instagram (enlaces del sitio y `sameAs` de schema.org). */
+    instagramUrl: 'https://www.instagram.com/_futgallery_',
     city: 'Bogotá, Colombia',
     hours: 'Lunes a sábado, 9:00 a. m. – 7:00 p. m.', // supuesto
   },

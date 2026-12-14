@@ -83,7 +83,7 @@ ${collections}
 - Envíos: ${shipping.coverage}, ${shipping.time}. También se puede recoger en la tienda.
 - Cambios: ${returns.summary}
 - Punto de venta: ${store.display}. Horario: ${contact.hours}
-- Contacto: ${contact.email} · Instagram @${contact.instagram}
+- Contacto: ${contact.email} · Instagram @${contact.instagram} (${contact.instagramUrl})
 - Nota: son réplicas de colección; ${SITE.name} no está afiliado a la FIFA ni a los fabricantes de los balones originales.
 
 ## Páginas principales
