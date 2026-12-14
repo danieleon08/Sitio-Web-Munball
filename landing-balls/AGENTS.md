@@ -46,9 +46,9 @@ src/app/
 │   └── ui/         ball-art, ball-card, collector-box, icon, model-viewer, presentation-3d, presentation-picker, section-heading, whatsapp-fab
 ├── layout/         header, footer, brand-logo
 ├── features/
-│   ├── home/sections/  hero, catalog, collector-box-section, gift-band, steps, about, faq, contact
+│   ├── home/sections/  hero, catalog, collector-box-section, gift-band, steps, about, faq, contact (`/coleccion` = inicio con la caja de colección 3D abierta: QR + NFC de la caja)
 │   ├── ball-detail/    /detail/:mundial (ficha con precios y pedido)
-│   ├── ball-owner/     /detail/:mundial/info (ficha del dueño vía sticker NFC, sin precios)
+│   ├── ball-owner/     /detail/:mundial/info (ficha del dueño vía sticker NFC o QR, sin precios; `?caja=plastico` desde el QR de la caja plástica)
 │   ├── gifts/          /regalos-para-hinchas
 │   ├── og-card/        /og/:slug (interna, imágenes OG)
 │   ├── ball-snapshot/  /render/balon/:slug (interna, fotos del catálogo)
@@ -107,7 +107,7 @@ specs/   NNN-nombre/{spec,plan,tasks}.md
 - Corre sobre el SSR local en el puerto 4310 (`allowedHosts` solo acepta `localhost`, no `127.0.0.1`). Tarda unos 7 minutos.
 
 ## No tocar
-- **URLs `/detail/:mundial` y `/detail/:mundial/info`.** Están impresas en los stickers NFC de las cajas y compartidas en redes; si cambian, se rompen enlaces físicos.
+- **URLs `/detail/:mundial`, `/detail/:mundial/info` (con `?caja=plastico` en el QR de la caja plástica) y `/coleccion`.** Están impresas en los stickers NFC y QR de las cajas y en la placa de la caja de colección, y compartidas en redes; si cambian, se rompen enlaces físicos.
 - La redirección 301 de `/balon/:slug`, que mantiene vivos los enlaces antiguos.
 - La política de bots de `public/robots.txt`: permite los bots de búsqueda y citación de IA y bloquea los de entrenamiento.
 - El evento de conversión `whatsapp_click` (analytics).
@@ -116,4 +116,4 @@ specs/   NNN-nombre/{spec,plan,tasks}.md
 ## Notas del cliente
 - FIFA y adidas son marcas registradas: los nombres de los balones y torneos se usan solo como referencia histórica.
 - Cambios de producto solo por defecto de fábrica o daño en el envío. No hay devolución de dinero por cambio de opinión.
-- Supuestos pendientes: dominio, Instagram, horario del punto físico y plazo de cambios (ver `docs/seo-brief.md`).
+- Supuestos pendientes: dominio, horario del punto físico y plazo de cambios (ver `docs/seo-brief.md`).
