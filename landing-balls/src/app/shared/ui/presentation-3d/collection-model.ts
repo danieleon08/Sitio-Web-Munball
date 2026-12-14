@@ -87,6 +87,9 @@ export async function buildCollection(
   await brandFontsReady();
 
   const slots: (Ball | GiftSlot)[] = [...balls.slice(0, COLUMNS * ROWS - 1), { label: 'Obsequio' }];
+  // Todas las placas miden lo mismo: comparten la geometría.
+  const plaqueWidth = CELL - 0.1;
+  const plaqueGeometry = new THREE.PlaneGeometry(plaqueWidth, plaqueWidth * (PLAQUE_H / PLAQUE_W));
   // Una sola esfera para los 24 balones; las texturas horneadas se descargan en paralelo.
   const sphere = new THREE.SphereGeometry(BALL_RADIUS, 72, 48);
   const meshes = await Promise.all(
@@ -102,7 +105,7 @@ export async function buildCollection(
     const holder = new THREE.Group();
     holder.position.set(x, shelfTop + BALL_RADIUS, 0.02);
     holder.add(mesh);
-    group.add(holder, plaque(slot, x, shelfTop, renderer));
+    group.add(holder, plaque(slot, plaqueGeometry, x, shelfTop, renderer));
     if ('slug' in slot) {
       const material = mesh.material as THREE.MeshPhysicalMaterial;
       // El brillo del destacado multiplica la propia textura (sin lavar los colores). Se deja
@@ -139,6 +142,8 @@ function interactiveShelf(items: SlotItem[], cabinet: THREE.Object3D[]): Interac
   const hit = new THREE.Vector3();
   const scale = new THREE.Vector3();
   let active: string | null = null;
+  /** Hay algo por animar: se apaga cuando todo llega a su sitio y se enciende al cambiar `active`. */
+  let awake = false;
 
   return {
     pick(ray) {
@@ -160,9 +165,12 @@ function interactiveShelf(items: SlotItem[], cabinet: THREE.Object3D[]): Interac
       return blocker && blocker.distance < bestDistance ? null : best.id;
     },
     setActive(id) {
-      active = id && items.some((item) => item.id === id) ? id : null;
+      const next = id && items.some((item) => item.id === id) ? id : null;
+      if (next !== active) awake = true;
+      active = next;
     },
     animate(delta) {
+      if (!awake) return false;
       const ease = 1 - Math.exp(-delta * (reducedMotion ? 30 : 10));
       let moving = false;
       for (const item of items) {
@@ -193,6 +201,7 @@ function interactiveShelf(items: SlotItem[], cabinet: THREE.Object3D[]): Interac
         item.material.color.setScalar(1 - 0.55 * item.dim);
         item.material.emissive.setScalar(0.25 * t);
       }
+      awake = moving;
       return moving;
     },
   };
@@ -340,6 +349,7 @@ function buildCabinet(group: THREE.Group, renderer: THREE.WebGLRenderer): THREE.
 const PLAQUE_W = 720;
 const PLAQUE_H = 170;
 
+/** Escribe `text` en `size` px y, si no cabe en `max`, reduce la letra hasta que quepa. */
 function fit(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -348,15 +358,16 @@ function fit(
   max: number,
   size: number,
   weight: string,
+  family = FONT,
 ): void {
-  ctx.font = `${weight} ${size}px ${FONT}`;
+  ctx.font = `${weight} ${size}px ${family}`;
   const width = ctx.measureText(text).width;
-  if (width > max) ctx.font = `${weight} ${Math.floor((size * max) / width)}px ${FONT}`;
+  if (width > max) ctx.font = `${weight} ${Math.floor((size * max) / width)}px ${family}`;
   ctx.fillText(text, x, y);
 }
 
-/** Placa de un Mundial (como las de la foto) o de la casilla de obsequio. */
-function drawPlaque(slot: Ball | GiftSlot): HTMLCanvasElement {
+/** Placa de un Mundial, como las de la foto. */
+function drawPlaque(slot: Ball): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = PLAQUE_W;
   canvas.height = PLAQUE_H;
@@ -368,8 +379,6 @@ function drawPlaque(slot: Ball | GiftSlot): HTMLCanvasElement {
   ctx.strokeRect(2, 2, PLAQUE_W - 4, PLAQUE_H - 4);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-
-  if (!('slug' in slot)) return drawCollectionPlaque();
 
   const { worldCup } = slot;
   // Cartel del Mundial a la izquierda.
@@ -463,43 +472,26 @@ function drawCollectionPlaque(): HTMLCanvasElement {
   const max = W - left - 40;
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = BRAND_COLORS.gold;
-  fitFont(ctx, 'VER DETALLES', left, H / 2 - 12, max, 118, `900`, BRAND_FONTS.display);
+  fit(ctx, 'VER DETALLES', left, H / 2 - 12, max, 118, '900', BRAND_FONTS.display);
   ctx.fillStyle = BRAND_COLORS.chalk;
-  fitFont(ctx, 'COLECCIÓN', left, H / 2 + 108, max, 118, `900`, BRAND_FONTS.display);
+  fit(ctx, 'COLECCIÓN', left, H / 2 + 108, max, 118, '900', BRAND_FONTS.display);
   return canvas;
-}
-
-/** Como `fit`, con otra tipografía y alineado a la izquierda. */
-function fitFont(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  max: number,
-  size: number,
-  weight: string,
-  family: string,
-): void {
-  ctx.textAlign = 'left';
-  ctx.font = `${weight} ${size}px ${family}`;
-  const width = ctx.measureText(text).width;
-  if (width > max) ctx.font = `${weight} ${Math.floor((size * max) / width)}px ${family}`;
-  ctx.fillText(text, x, y);
 }
 
 function plaque(
   slot: Ball | GiftSlot,
+  geometry: THREE.PlaneGeometry,
   x: number,
   shelfTop: number,
   renderer: THREE.WebGLRenderer,
 ): THREE.Mesh {
-  const texture = new THREE.CanvasTexture(drawPlaque(slot));
+  const texture = new THREE.CanvasTexture(
+    'slug' in slot ? drawPlaque(slot) : drawCollectionPlaque(),
+  );
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const width = CELL - 0.1;
-  const height = width * (PLAQUE_H / PLAQUE_W);
   const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(width, height),
+    geometry,
     new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }),
   );
   mesh.position.set(x, shelfTop - LIP / 2, DEPTH / 2 + 0.002);

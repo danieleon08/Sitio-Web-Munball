@@ -91,6 +91,11 @@ export class Collection3d {
       `Caja de colección de madera con los ${this.balls().length} balones de los Mundiales y el balón de obsequio, en 3D. Arrastra para girarla. Pasa el cursor o toca un balón para destacarlo y ábrelo para ver su ficha; con el teclado, usa las flechas y Enter.`,
   );
 
+  /** Posición de cada balón en la caja, por su slug. */
+  private readonly indexBySlug = computed(
+    () => new Map(this.balls().map((ball, index) => [ball.slug, index])),
+  );
+
   protected readonly loader = computed<ModelLoader>(() => {
     const balls = this.balls();
     return (renderer) => buildCollection(balls, renderer);
@@ -114,7 +119,8 @@ export class Collection3d {
   protected onKey(event: KeyboardEvent): void {
     const balls = this.balls();
     if (!balls.length) return;
-    const current = balls.findIndex((ball) => ball.slug === this.active());
+    const active = this.active();
+    const current = active === null ? -1 : (this.indexBySlug().get(active) ?? -1);
     const last = balls.length - 1;
     let next: number | null = null;
     switch (event.key) {
@@ -153,11 +159,16 @@ export class Collection3d {
   private setActive(id: string | null): void {
     if (id === this.active()) return;
     this.active.set(id);
-    this.activeChange.emit(this.balls().find((ball) => ball.slug === id) ?? null);
+    this.activeChange.emit(this.ballOf(id));
   }
 
   private open(id: string): void {
-    const ball = this.balls().find((item) => item.slug === id);
+    const ball = this.ballOf(id);
     if (ball) void this.router.navigateByUrl(ownerPath(ball));
+  }
+
+  private ballOf(id: string | null): Ball | null {
+    const index = id === null ? undefined : this.indexBySlug().get(id);
+    return index === undefined ? null : this.balls()[index];
   }
 }
