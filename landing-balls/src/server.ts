@@ -4,6 +4,7 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
+import compression from 'compression';
 import express from 'express';
 import { join } from 'node:path';
 import { buildLlmsTxt, buildSitemap } from './app/core/seo/site-files';
@@ -12,6 +13,12 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+
+/**
+ * Compresión gzip/brotli de todas las respuestas (HTML renderizado, JS, CSS, SVG, sitemap...).
+ * Las imágenes y fuentes ya vienen comprimidas y el middleware las deja pasar tal cual.
+ */
+app.use(compression());
 
 /**
  * Archivos para buscadores e IA, generados desde el catálogo (src/app/core/seo/site-files.ts).
