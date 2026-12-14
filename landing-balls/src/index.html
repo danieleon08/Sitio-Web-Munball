@@ -14,13 +14,123 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Tipografías de marca (--font-display, --font-body, --font-mono en src/styles.css) -->
+    <!-- Tipografías de marca desde el propio sitio (familias --font-* en src/styles.css): se precargan
+         para que lleguen junto con el HTML y el texto no cambie de fuente al cargar. -->
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="preload"
+      href="fonts/big-shoulders-display-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    <link
+      rel="preload"
+      href="fonts/instrument-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      /* Fuentes variables de Google Fonts (licencia SIL OFL), subconjuntos latin y latin-ext.
+         Van aquí y no en styles.css: esa hoja se carga sin bloquear y las fuentes llegarían tarde. */
+      @font-face {
+        font-family: 'Big Shoulders Display';
+        font-style: normal;
+        font-weight: 700 900;
+        font-display: swap;
+        src: url('/fonts/big-shoulders-display-latin.woff2') format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Big Shoulders Display';
+        font-style: normal;
+        font-weight: 700 900;
+        font-display: swap;
+        src: url('/fonts/big-shoulders-display-latin-ext.woff2') format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url('/fonts/ibm-plex-mono-latin.woff2') format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url('/fonts/ibm-plex-mono-latin-ext.woff2') format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Instrument Sans';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('/fonts/instrument-sans-latin.woff2') format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Instrument Sans';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('/fonts/instrument-sans-latin-ext.woff2') format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      /* Respaldos con las métricas de cada fuente (medidas en Chrome sobre Arial y Courier New): mientras
+         la fuente carga, el texto ocupa casi lo mismo y no salta al cambiar (CLS). */
+      @font-face {
+        font-family: 'Big Shoulders Display Fallback';
+        src: local('Arial');
+        size-adjust: 69.28%;
+        ascent-override: 141.46%;
+        descent-override: 30.31%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Instrument Sans Fallback';
+        src: local('Arial');
+        size-adjust: 102.36%;
+        ascent-override: 94.77%;
+        descent-override: 24.42%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono Fallback';
+        src: local('Courier New');
+        size-adjust: 99.98%;
+        ascent-override: 103.02%;
+        descent-override: 28%;
+        line-gap-override: 0%;
+      }
+    </style>
   </head>
   <body>
     <app-root></app-root>

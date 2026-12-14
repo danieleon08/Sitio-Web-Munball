@@ -7,8 +7,8 @@
       textos atenuados, sombras) se calculan solas con color-mix().
       Las texturas 3D en canvas leen los mismos colores desde src/app/core/config/brand.ts:
       si cambias un --brand-* aquí, cámbialo también allí.
-   2. Tipografías: edita las 3 familias (--font-*) y el <link> de Google Fonts en
-      src/index.html (familias y pesos).
+   2. Tipografías: edita las 3 familias (--font-*) y sus @font-face y precargas en
+      src/index.html (archivos en public/fonts/).
    3. Nombre, eslogan, dominio y textos SEO: src/app/core/config/site.config.ts.
    ========================================================================== */
 
@@ -49,11 +49,11 @@
 
   /* ---------- 4. Tipografía de marca (3 familias) ---------- */
   /* Títulos y cifras grandes: condensada, de cartel de estadio. Pesos 700, 800 y 900. */
-  --font-display: 'Big Shoulders Display', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --font-display: 'Big Shoulders Display', 'Big Shoulders Display Fallback', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   /* Texto corrido, botones y formularios. Pesos 400, 500, 600 y 700. */
-  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* Etiquetas, años, fichas técnicas y datos. Peso 500. */
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, 'Cascadia Mono', monospace;
 
   /* Escala tipográfica fluida (de 360 px a escritorio) */
   --step--1: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
