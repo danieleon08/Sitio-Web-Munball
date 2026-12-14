@@ -64,18 +64,12 @@
   </div>
 
   <div class="container" aria-live="polite">
-    @if (suggestion(); as result) {
+    @if (picks().length) {
       <ul class="finder__results" role="list">
-        @if (result.first; as ball) {
-          <li class="finder__result">
-            <p class="finder__why">El primer Mundial de su vida</p>
-            <app-ball-card [ball]="ball" />
-          </li>
-        }
-        @if (result.memory; as ball) {
-          <li class="finder__result">
-            <p class="finder__why">El primer Mundial que seguramente recuerda</p>
-            <app-ball-card [ball]="ball" />
+        @for (pick of picks(); track pick.why + pick.ball.slug; let i = $index) {
+          <li class="finder__result" animate.enter="finder__result--in" [style.--i]="i">
+            <p class="finder__why">{{ pick.why }}</p>
+            <app-ball-card class="roll-in" [ball]="pick.ball" />
           </li>
         }
       </ul>

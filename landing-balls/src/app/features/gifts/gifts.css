@@ -125,14 +125,40 @@
 
 .finder__results {
   display: grid;
+  /* Columnas iguales y dos filas compartidas (motivo y tarjeta): todas miden lo mismo */
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 20rem));
-  gap: 1.25rem;
+  grid-auto-rows: auto 1fr;
+  column-gap: 1.25rem;
+  row-gap: 0;
   margin-block-start: 2rem;
 }
 
 .finder__result {
   display: grid;
-  gap: 0.6rem;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.6rem;
+  margin-block-end: 1.25rem;
+}
+
+/* Entrada: la tarjeta sube y se aclara; la segunda, un poco después */
+.finder__result--in {
+  animation: finder-in 520ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+@keyframes finder-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finder__result--in {
+    animation: none;
+  }
 }
 
 .finder__why {

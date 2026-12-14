@@ -37,7 +37,7 @@ export const GIFT_FAQ = [
   },
   {
     question: '¿En qué caja viene?',
-    answer: `En dos presentaciones: ${PRESENTATIONS.map((p) => `${p.name.toLowerCase()} (${formatCop(p.price)})`).join(' o ')}. La caja plástica trae una ficha técnica básica impresa; la de acrílico, un sticker con chip NFC que abre la ficha técnica avanzada del balón en el celular. Para regalo, la de acrílico luce más en una repisa.`,
+    answer: `En dos presentaciones: ${PRESENTATIONS.map((p) => `${p.name.toLowerCase()} (${formatCop(p.price)})`).join(' o ')}. Las dos traen un código QR que abre la ficha completa del balón en el celular; la plástica trae además la ficha básica impresa, y la de acrílico, soporte y un chip NFC: basta con acercar el celular. Para regalo, la de acrílico luce más en una repisa.`,
   },
   {
     question: '¿Cuánto tarda en llegar el regalo?',
@@ -120,6 +120,15 @@ export class Gifts {
     const first = firstFrom(year);
     const memory = firstFrom(year + 8);
     return { first, memory: memory && memory.slug !== first?.slug ? memory : undefined };
+  });
+  /** Tarjetas del buscador, en orden. Cada una entra con su balón rodando (ver gifts.css). */
+  protected readonly picks = computed(() => {
+    const result = this.suggestion();
+    if (!result) return [];
+    return [
+      { why: 'El primer Mundial de su vida', ball: result.first },
+      { why: 'El primer Mundial que seguramente recuerda', ball: result.memory },
+    ].filter((pick): pick is { why: string; ball: Ball } => !!pick.ball);
   });
   protected readonly yearError = computed(() => {
     const year = this.birthYear();

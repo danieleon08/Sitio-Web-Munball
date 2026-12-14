@@ -91,6 +91,22 @@
   scale: 1.04;
 }
 
+/* Entrada con el balón rodando hasta su casilla (buscador "el balón de su año"). Solo rellena
+   hacia atrás: al terminar, el hover vuelve a mandar. `--i` escalona varias tarjetas. */
+:host(.roll-in) .slot__ball {
+  animation: ball-roll-in 900ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+}
+
+@keyframes ball-roll-in {
+  from {
+    opacity: 0;
+    translate: -70% 0;
+    rotate: -220deg;
+    scale: 0.86;
+  }
+}
+
 .body {
   display: grid;
   align-content: start;
@@ -180,6 +196,9 @@
   .card,
   .slot__ball {
     transition: none;
+  }
+  :host(.roll-in) .slot__ball {
+    animation: none;
   }
   .card:hover {
     translate: none;
