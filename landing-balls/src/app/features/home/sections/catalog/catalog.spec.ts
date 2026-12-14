@@ -19,6 +19,15 @@ describe('Catalog', () => {
   const cards = (el: HTMLElement) => el.querySelectorAll('.grid app-ball-card');
   const next = (el: HTMLElement) => el.querySelector<HTMLButtonElement>('.pager__step--next')!;
 
+  it('los botones Anterior y Siguiente tienen nombre aunque en móvil solo muestren la flecha', () => {
+    const { el } = render();
+    const steps = [...el.querySelectorAll<HTMLButtonElement>('.pager__step')];
+    expect(steps.map((step) => step.getAttribute('aria-label'))).toEqual([
+      'Página anterior',
+      'Página siguiente',
+    ]);
+  });
+
   it('pagina los 23 balones (8 por página sin medir la pantalla)', async () => {
     const { fixture, el } = render();
     expect(cards(el).length).toBe(SSR_PAGE_SIZE);
