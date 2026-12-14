@@ -32,7 +32,7 @@
                 [label]="'Cargando la ' + item.shortName.toLowerCase() + ' en 3D'"
               />
             }
-            @defer (on viewport; prefetch on idle) {
+            @defer (on viewport) {
               <app-presentation-3d
                 class="option__3d"
                 [class.is-ready]="isReady(item.id)"
