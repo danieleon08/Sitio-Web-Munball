@@ -1,19 +1,20 @@
 /**
- * Stickers de las cajas (texturas en canvas):
- * - Caja de acrílico: sticker inteligente en la cara frontal abajo a la derecha. Une el chip NFC y el
- *   código QR: arriba el símbolo de lectura sin contacto con la palabra NFC (ahí va el chip) y debajo
- *   un código QR real (corrección Q) con los colores de la marca y el logo de FutGallery al centro.
- * - Caja plástica: solo código QR, sin chip, en una etiqueta clara con esquinas de encuadre doradas
- *   y la leyenda "Escanéame · Ficha técnica", para que no se confunda con el sticker NFC.
+ * Stickers de las cajas (texturas en canvas). El código QR de las dos cajas es el de la marca
+ * (`drawBrandQr`): módulos claros sobre verde cancha y el isotipo dorado al centro.
+ * - Caja de acrílico: sticker inteligente en el centro de la tapa, con el código QR y debajo un
+ *   símbolo pequeño de lectura sin contacto (ahí va el chip NFC).
+ * - Caja plástica: solo el código QR, sin chip, textos ni bordes.
  * Todos abren la ficha del dueño; el QR también se lee desde la pantalla al acercar.
+ * La placa de la caja de colección usa `drawQr` (módulos oscuros sobre fondo claro).
  */
 
 import { BRAND_COLORS, BRAND_FONTS, BRAND_TONES } from '../../../core/config/brand';
-import { encodeQr } from '../../../core/utils/qr-code';
+import { QrMatrix, encodeQr } from '../../../core/utils/qr-code';
+import { LOGO_MARK } from '../../../layout/brand-logo/brand-logo-paths';
 
 /** Tamaño del lienzo del sticker (proporción ancho / alto = STICKER_ASPECT). */
 export const STICKER_WIDTH = 768;
-export const STICKER_HEIGHT = 900;
+export const STICKER_HEIGHT = 872;
 export const STICKER_ASPECT = STICKER_WIDTH / STICKER_HEIGHT;
 
 const FONT_MONO = BRAND_FONTS.mono;
@@ -149,9 +150,117 @@ export function drawQr(ctx: CanvasRenderingContext2D, url: string, panel: QrPane
   drawBrandMark(ctx, center.x, center.y, logoRadius * 1.75);
 }
 
+/** Radios de un módulo, en módulos: arriba izquierda, arriba derecha, abajo derecha, abajo izquierda. */
+export type ModuleCorners = [number, number, number, number];
+
+/** Curva amplia de las puntas y curva leve de las esquinas, en módulos. */
+const TIP = 0.8;
+const SOFT = 0.2;
+
 /**
- * Sticker único NFC + QR. Fuera de las esquinas redondeadas el lienzo queda transparente
- * (el material usa alphaTest para recortarlas).
+ * Forma de un módulo del QR de marca según sus vecinos: suelto es una hoja, en el extremo de un
+ * trazo termina en punta, en una esquina se redondea apenas y en medio de un trazo queda recto.
+ */
+export function moduleCorners(
+  up: boolean,
+  right: boolean,
+  down: boolean,
+  left: boolean,
+): ModuleCorners {
+  const neighbors = [up, right, down, left].filter(Boolean).length;
+  if (neighbors === 0) return [0.35, 0.6, 0.35, 0.6];
+  if (neighbors === 1) {
+    if (down) return [SOFT, TIP, 0, 0];
+    if (left) return [0, SOFT, TIP, 0];
+    if (up) return [0, 0, SOFT, TIP];
+    return [TIP, 0, 0, SOFT];
+  }
+  return [
+    up || left ? 0 : SOFT,
+    up || right ? 0 : SOFT,
+    down || right ? 0 : SOFT,
+    down || left ? 0 : SOFT,
+  ];
+}
+
+/** Hueco del isotipo al centro del QR de marca, en módulos (la corrección Q lo recupera). */
+const LOGO_CLEAR_WIDTH = 9;
+const LOGO_CLEAR_HEIGHT = 11;
+
+/**
+ * Código QR de la marca (corrección Q): módulos claros con forma de hoja, patrones de posición
+ * cuadrados y el isotipo dorado al centro. Se dibuja sobre un fondo verde que ya ocupa `panel`.
+ */
+export function drawBrandQr(ctx: CanvasRenderingContext2D, url: string, panel: QrPanel): void {
+  const modules: QrMatrix = encodeQr(url, 'Q');
+  const n = modules.length;
+  // Dos módulos y medio de margen verde alrededor del código (zona de silencio).
+  const cell = Math.floor(panel.size / (n + 5));
+  const qrX = panel.x + Math.round((panel.size - cell * n) / 2);
+  const qrY = panel.y + Math.round((panel.size - cell * n) / 2);
+
+  const middle = (n - 1) / 2;
+  const underLogo = (x: number, y: number) =>
+    Math.abs(x - middle) < LOGO_CLEAR_WIDTH / 2 && Math.abs(y - middle) < LOGO_CLEAR_HEIGHT / 2;
+  const filled = (x: number, y: number) =>
+    !!modules[y]?.[x] && !inFinder(x, y, n) && !underLogo(x, y);
+
+  ctx.fillStyle = CHALK;
+  ctx.beginPath();
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      if (!filled(x, y)) continue;
+      const corners = moduleCorners(
+        filled(x, y - 1),
+        filled(x + 1, y),
+        filled(x, y + 1),
+        filled(x - 1, y),
+      );
+      ctx.roundRect(
+        qrX + x * cell,
+        qrY + y * cell,
+        cell,
+        cell,
+        corners.map((radius) => radius * cell),
+      );
+    }
+  }
+  ctx.fill();
+
+  // Patrones de posición: marco y centro cuadrados.
+  for (const [x, y] of [
+    [0, 0],
+    [n - 7, 0],
+    [0, n - 7],
+  ]) {
+    const left = qrX + x * cell;
+    const top = qrY + y * cell;
+    ctx.beginPath();
+    ctx.rect(left, top, 7 * cell, 7 * cell);
+    ctx.rect(left + cell, top + cell, 5 * cell, 5 * cell);
+    ctx.rect(left + 2 * cell, top + 2 * cell, 3 * cell, 3 * cell);
+    ctx.fill('evenodd');
+  }
+
+  // Isotipo (vitrina con balón) en dorado, con medio módulo de aire arriba y abajo.
+  const scale = ((LOGO_CLEAR_HEIGHT - 1) * cell) / LOGO_MARK.height;
+  ctx.save();
+  ctx.translate(
+    qrX + (n * cell - LOGO_MARK.width * scale) / 2,
+    qrY + (n * cell - LOGO_MARK.height * scale) / 2,
+  );
+  ctx.scale(scale, scale);
+  ctx.fillStyle = GOLD;
+  ctx.globalAlpha = 0.5;
+  ctx.fill(new Path2D(LOGO_MARK.glass));
+  ctx.globalAlpha = 1;
+  ctx.fill(new Path2D(LOGO_MARK.solid), 'evenodd');
+  ctx.restore();
+}
+
+/**
+ * Sticker NFC + QR de la tapa de acrílico: el QR de marca y, debajo, el símbolo pequeño de lectura
+ * sin contacto. Las esquinas redondeadas las recorta la geometría.
  */
 export function drawSmartSticker(url: string): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
@@ -160,126 +269,40 @@ export function drawSmartSticker(url: string): HTMLCanvasElement {
   const ctx = canvas.getContext('2d')!;
   const W = STICKER_WIDTH;
 
-  // Tarjeta verde de cancha con filete dorado.
-  const fill = ctx.createLinearGradient(0, 0, W, STICKER_HEIGHT);
-  fill.addColorStop(0, '#123a2b');
-  fill.addColorStop(0.6, PITCH_900);
-  fill.addColorStop(1, PITCH_950);
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.roundRect(0, 0, W, STICKER_HEIGHT, 72);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(245, 197, 24, 0.8)';
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.roundRect(16, 16, W - 32, STICKER_HEIGHT - 32, 58);
-  ctx.stroke();
+  ctx.fillStyle = PITCH_900;
+  ctx.fillRect(0, 0, W, STICKER_HEIGHT);
+  drawBrandQr(ctx, url, { x: 0, y: 0, size: W });
 
-  // Encabezado: símbolo NFC y la palabra.
-  const headerY = 112;
-  ctx.font = `600 60px ${FONT_MONO}`;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '10px';
-  const label = 'NFC';
-  const labelWidth = ctx.measureText(label).width;
-  const iconWidth = 90;
+  // Símbolo NFC con su palabra, centrados bajo el código.
+  const rowY = 792;
+  const waves = 62;
   const gap = 22;
-  const start = (W - (iconWidth + gap + labelWidth)) / 2;
-  drawContactless(ctx, start + 4, headerY, 92);
-  ctx.fillStyle = CHALK;
+  ctx.font = `600 46px ${FONT_MONO}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label, start + iconWidth + gap, headerY + 3);
-
-  // Panel claro con el código QR.
-  const panel = { x: 56, y: 186, size: W - 112 };
-  ctx.fillStyle = CHALK;
-  ctx.beginPath();
-  ctx.roundRect(panel.x, panel.y, panel.size, panel.size, 44);
-  ctx.fill();
-
-  drawQr(ctx, url, panel);
+  const label = 'NFC';
+  const start = (W - (waves + gap + ctx.measureText(label).width)) / 2;
+  drawContactless(ctx, start + 4, rowY, waves);
+  ctx.fillStyle = GOLD;
+  ctx.fillText(label, start + waves + gap, rowY + 3);
 
   return canvas;
 }
 
-/** Tamaño del lienzo de la etiqueta QR de la caja plástica (proporción = SCAN_STICKER_ASPECT). */
-export const SCAN_STICKER_WIDTH = 640;
-export const SCAN_STICKER_HEIGHT = 780;
-export const SCAN_STICKER_ASPECT = SCAN_STICKER_WIDTH / SCAN_STICKER_HEIGHT;
-
-/** Esquinas de encuadre de cámara alrededor de un cuadro. */
-function drawScanFrame(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  size: number,
-  arm: number,
-): void {
-  ctx.save();
-  ctx.strokeStyle = GOLD;
-  ctx.lineWidth = 12;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  const corners: [number, number, number, number][] = [
-    [x, y, 1, 1],
-    [x + size, y, -1, 1],
-    [x, y + size, 1, -1],
-    [x + size, y + size, -1, -1],
-  ];
-  for (const [cx, cy, dx, dy] of corners) {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy + dy * arm);
-    ctx.lineTo(cx, cy);
-    ctx.lineTo(cx + dx * arm, cy);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
+/** Lado del lienzo de la etiqueta QR de la caja plástica (es cuadrada). */
+export const SCAN_STICKER_SIZE = 640;
 
 /**
- * Etiqueta de la caja plástica: solo código QR (sin chip NFC). Tarjeta clara con filete verde,
- * "ESCANÉAME" arriba, el QR enmarcado con esquinas de cámara doradas y "FICHA TÉCNICA" en una
- * franja verde abajo.
+ * Etiqueta de la caja plástica: solo el QR de marca sobre verde cancha (sin chip NFC). Las esquinas
+ * redondeadas las recorta la geometría.
  */
 export function drawScanSticker(url: string): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
-  canvas.width = SCAN_STICKER_WIDTH;
-  canvas.height = SCAN_STICKER_HEIGHT;
+  canvas.width = SCAN_STICKER_SIZE;
+  canvas.height = SCAN_STICKER_SIZE;
   const ctx = canvas.getContext('2d')!;
-  const W = SCAN_STICKER_WIDTH;
-  const H = SCAN_STICKER_HEIGHT;
-
-  ctx.fillStyle = CHALK;
-  ctx.beginPath();
-  ctx.roundRect(0, 0, W, H, 40);
-  ctx.fill();
-  ctx.strokeStyle = PITCH_900;
-  ctx.lineWidth = 8;
-  ctx.beginPath();
-  ctx.roundRect(14, 14, W - 28, H - 28, 30);
-  ctx.stroke();
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
   ctx.fillStyle = PITCH_900;
-  ctx.font = `600 50px ${FONT_MONO}`;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '8px';
-  ctx.fillText('ESCANÉAME', W / 2, 86);
-
-  // QR enmarcado: las esquinas doradas dicen "apunta la cámara aquí".
-  const frame = { x: 70, y: 140, size: W - 140 };
-  drawScanFrame(ctx, frame.x, frame.y, frame.size, 70);
-  drawQr(ctx, url, { x: frame.x + 22, y: frame.y + 22, size: frame.size - 44 });
-
-  // Franja inferior verde con la leyenda.
-  const band = { y: frame.y + frame.size + 36, height: H - (frame.y + frame.size + 36) - 34 };
-  ctx.fillStyle = PITCH_900;
-  ctx.beginPath();
-  ctx.roundRect(34, band.y, W - 68, band.height, 22);
-  ctx.fill();
-  ctx.fillStyle = GOLD;
-  ctx.font = `600 40px ${FONT_MONO}`;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '6px';
-  ctx.fillText('FICHA TÉCNICA', W / 2, band.y + band.height / 2 + 2);
+  ctx.fillRect(0, 0, SCAN_STICKER_SIZE, SCAN_STICKER_SIZE);
+  drawBrandQr(ctx, url, { x: 0, y: 0, size: SCAN_STICKER_SIZE });
   return canvas;
 }
