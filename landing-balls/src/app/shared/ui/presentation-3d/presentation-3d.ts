@@ -23,7 +23,7 @@ import { buildPresentation } from './presentation-model';
       [exposure]="1.05"
       [fit]="fit()"
       [startAngle]="startAngle()"
-      [tilt]="14"
+      [tilt]="tilt()"
       [autoRotateSpeed]="0.35"
       [float]="0.18"
       [shadowOpacity]="0.5"
@@ -50,8 +50,10 @@ export class Presentation3d {
   /** Se emite si el 3D no está disponible (sin WebGL o error de carga). */
   readonly failed = output<void>();
 
-  /** El acrílico se gira un poco más para que se vea la cara derecha, con el QR y el NFC. */
-  protected readonly startAngle = computed(() => (this.variant() === 'acrilico' ? -40 : -28));
+  protected readonly startAngle = computed(() => (this.variant() === 'acrilico' ? -22 : -28));
+
+  /** El acrílico se inclina un poco más hacia el frente para que se vea la tapa, con el QR y el NFC. */
+  protected readonly tilt = computed(() => (this.variant() === 'acrilico' ? 18 : 14));
 
   protected readonly fit = computed(
     () => (this.variant() === 'acrilico' ? 0.86 : 0.72) * this.scale(),

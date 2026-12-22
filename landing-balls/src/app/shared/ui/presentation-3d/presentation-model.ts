@@ -10,7 +10,7 @@ import { BALL_RADIUS } from './ball-model';
 import { designFor } from './ball-designs';
 import { LABEL_HEIGHT, LABEL_WIDTH, drawLabel } from './label-card';
 import { progressiveBall } from './progressive-ball';
-import { SCAN_STICKER_ASPECT, STICKER_ASPECT, drawScanSticker, drawSmartSticker } from './stickers';
+import { STICKER_ASPECT, drawScanSticker, drawSmartSticker } from './stickers';
 
 /**
  * Modelo 3D de una presentación, construido a partir de las fotos del producto.
@@ -18,8 +18,8 @@ import { SCAN_STICKER_ASPECT, STICKER_ASPECT, drawScanSticker, drawSmartSticker 
  * son aproximadas, a razón de 0,01 ≈ 1 mm.
  *
  * - Acrílico: cubo de acrílico de 3 mm con tapa, limpio (sin clips a la vista), sobre una base
- *   negra, con un cuadro de césped sintético, un aro transparente que sostiene el balón y, al
- *   frente abajo a la derecha, el sticker inteligente: chip NFC y código QR con el logo de FutGallery.
+ *   negra, con un cuadro de césped sintético, un aro transparente que sostiene el balón y, en el
+ *   centro de la tapa, el sticker inteligente: código QR con el logo de FutGallery y chip NFC.
  * - Plástico: caja de PVC delgado, apenas más grande que el balón, con solapa superior,
  *   césped sintético en el piso, la tarjeta impresa de la final al frente y, en la cara lateral
  *   derecha abajo a la izquierda, la etiqueta con el código QR (sin chip) de la ficha del balón.
@@ -136,8 +136,8 @@ function buildAcrylic(
   lid.position.set(0, floor + wallHeight + t / 2, 0);
   group.add(front, back, left, right, lid);
 
-  // Sticker inteligente (NFC + QR) al frente, abajo a la derecha.
-  addFrontSticker(group, ball, renderer, S / 2, floor);
+  // Sticker inteligente (QR + NFC) en el centro de la tapa.
+  addTopSticker(group, ball, renderer, floor + S);
 
   group.add(turf(S - 2 * t - 0.12, floor));
 
@@ -211,28 +211,21 @@ function roundedPlane(width: number, height: number, radius: number): THREE.Shap
 }
 
 /**
- * Sticker inteligente (3 × 3,5 cm) pegado por fuera de la cara frontal, abajo a la derecha:
- * el símbolo NFC arriba (ahí va el chip) y el código QR con el logo de FutGallery, ambos hacia la
- * ficha del dueño. Es opaco y va apenas delante del acrílico; desde dentro de la caja se ve el
- * respaldo blanco del vinilo.
+ * Sticker inteligente (≈ 4 × 4,5 cm) pegado por fuera de la tapa, en todo el centro: el código QR
+ * con el logo de FutGallery y el símbolo NFC (ahí va el chip), ambos hacia la ficha del dueño. Se
+ * lee de pie desde el frente de la caja; desde dentro se ve el respaldo blanco del vinilo.
  */
-function addFrontSticker(
+function addTopSticker(
   group: THREE.Group,
   ball: Ball,
   renderer: THREE.WebGLRenderer,
-  /** Medio lado del cubo: la cara frontal está en z = half y el borde derecho en x = half. */
-  half: number,
-  floor: number,
+  /** Altura de la cara exterior de la tapa. */
+  top: number,
 ): void {
-  const width = 0.3;
-  const height = width / STICKER_ASPECT;
-  // Margen desde los bordes de la cara, para que el canto del acrílico no lo cruce.
-  const margin = 0.085;
-  const x = half - margin - width / 2;
-  const y = floor + margin + height / 2;
-  const z = half + 0.0016;
+  const width = 0.4;
+  const y = top + 0.0016;
 
-  const geometry = roundedPlane(width, height, width * 0.094);
+  const geometry = roundedPlane(width, width / STICKER_ASPECT, width * 0.06);
   const sticker = new THREE.Mesh(
     geometry,
     new THREE.MeshPhysicalMaterial({
@@ -243,20 +236,21 @@ function addFrontSticker(
     }),
   );
   sticker.name = 'sticker-nfc-qr';
-  sticker.position.set(x, y, z);
+  sticker.rotation.x = -Math.PI / 2;
+  sticker.position.y = y;
 
   const back = new THREE.Mesh(
     geometry,
     new THREE.MeshStandardMaterial({ color: '#e6e8e4', roughness: 0.6 }),
   );
-  back.rotation.y = Math.PI;
-  back.position.set(x, y, z - 0.0006);
+  back.rotation.x = Math.PI / 2;
+  back.position.y = y - 0.0006;
 
   group.add(sticker, back);
 }
 
 /**
- * Etiqueta QR de la caja plástica (≈ 2,5 × 3 cm), pegada por fuera de la cara lateral derecha,
+ * Etiqueta QR de la caja plástica (≈ 2,5 × 2,5 cm), pegada por fuera de la cara lateral derecha,
  * abajo a la izquierda (junto a la arista de la tarjeta impresa). Solo lleva el código QR, sin chip
  * NFC, hacia la ficha del dueño con `?caja=plastico`. Desde dentro se ve el respaldo blanco.
  */
@@ -268,15 +262,14 @@ function addSideQr(
   half: number,
   floor: number,
 ): void {
-  const width = 0.25;
-  const height = width / SCAN_STICKER_ASPECT;
+  const size = 0.25;
   // Margen desde las aristas, fuera del redondeo del PVC.
   const margin = 0.07;
-  const z = half - margin - width / 2;
-  const y = floor + margin + height / 2;
+  const z = half - margin - size / 2;
+  const y = floor + margin + size / 2;
   const x = half + 0.0025;
 
-  const geometry = roundedPlane(width, height, width * 0.07);
+  const geometry = roundedPlane(size, size, size * 0.06);
   const sticker = new THREE.Mesh(
     geometry,
     new THREE.MeshPhysicalMaterial({
